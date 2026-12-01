@@ -8,12 +8,20 @@
 @{
     string smallLogoUrl = $"{ViewData["BaseURL"]}/img/yw-logo-small.png";
     string logoUrl = $"{ViewData["BaseURL"]}/img/yw-logo.png";
+    // Load Google Tag Manager only on the production site, so staging, local and test
+    // traffic never reaches analytics. Staging also runs as ASPNETCORE_ENVIRONMENT=Production,
+    // so the environment name can't tell them apart; the host can (nginx forwards it).
+    string host = Context.Request.Host.Host;
+    bool loadAnalytics = string.Equals(host, "yorubaword.com", StringComparison.OrdinalIgnoreCase)
+        || string.Equals(host, "www.yorubaword.com", StringComparison.OrdinalIgnoreCase);
 }
 
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    @if (loadAnalytics)
+    {
     <script>
         (function (w, d, s, l, i) {
             w[l] = w[l] || [];
@@ -26,6 +34,7 @@
             f.parentNode.insertBefore(j, f);
         })(window, document, 'script', 'dataLayer', 'GTM-5C8F82L7');
     </script>
+    }
     <meta charset="UTF-8" name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
     <meta name="description" content="@ViewData["Description"]">
 
@@ -87,10 +96,13 @@
 </head>
 
 <body>
+    @if (loadAnalytics)
+    {
     <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5C8F82L7" height="0" width="0"
             style="display:none;visibility:hidden"></iframe>
     </noscript>
+    }
     <!-- Header -->
     <header>
         <div class="universal-nav">
