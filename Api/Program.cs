@@ -1,4 +1,4 @@
-using Application.Validation;
+﻿using Application.Validation;
 using Core.StringObjectConverters;
 using FluentValidation;
 using Infrastructure.Twitter;
@@ -136,6 +136,7 @@ services.Configure<WordsConfig>(configuration.GetSection("Words"));
 services.Configure<WordsApiConfig>(configuration.GetSection("WordsApi"));
 services.Configure<NameEtymologyDefinitionsSyncConfig>(configuration.GetSection("NameEtymologyDefinitionsSync"));
 services.Configure<WordEtymologyDefinitionsSyncConfig>(configuration.GetSection("WordEtymologyDefinitionsSync"));
+services.Configure<InactiveUsersConfig>(configuration.GetSection("InactiveUsers"));
 services.AddHttpClient("WordsApiClient", (serviceProvider, client) =>
 {
     var wordsApiConfig = serviceProvider.GetRequiredService<IOptions<WordsApiConfig>>().Value;
@@ -156,7 +157,8 @@ services
     .AddScoped<WordEtymologyDefinitionsSyncService>()
     .AddScoped<WordEtymologyDefinitionsSyncJob>()
     .AddScoped<NameEtymologyDefinitionsSyncService>()
-    .AddScoped<NameEtymologyDefinitionsSyncJob>();
+    .AddScoped<NameEtymologyDefinitionsSyncJob>()
+    .AddScoped<DisableInactiveUsersJob>();
 
 services
     .AddScoped<IRecentIndexesCache, RedisRecentIndexesCache>()
@@ -205,6 +207,15 @@ app.MapControllers();
 if (app.Environment.IsDevelopment())
 {
     app.UseHangfireDashboard("/backJobMonitor");
+}
+
+if (!app.Environment.IsEnvironment("Test"))
+{
+    // Daily, plus once now so a restart applies a changed setting straight away.
+    app.Services.GetRequiredService<IRecurringJobManager>()
+        .AddOrUpdate<DisableInactiveUsersJob>(DisableInactiveUsersJob.RecurringJobId, job => job.ExecuteAsync(), Cron.Daily());
+    app.Services.GetRequiredService<IBackgroundJobClient>()
+        .Enqueue<DisableInactiveUsersJob>(job => job.ExecuteAsync());
 }
 
 app.Run();
