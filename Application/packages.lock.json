@@ -25,13 +25,13 @@
       "YorubaOrganization.Application": {
         "type": "Direct",
         "requested": "[7.*, )",
-        "resolved": "7.3.0",
-        "contentHash": "dCcwR0NVm0DoEJZQpsnhoQwc9ELy3ob3FF1XzfX9ypjvR5qyv/wNu/nl1W2G6x08rLeJ8wmIj6ZcKDywFSJVIA==",
+        "resolved": "7.4.0",
+        "contentHash": "qozUK+be75HJ6KEcHHz/DvboLgA7cj8rs/nxZEsOTIGFbMHiLkx3uiJx3LDvGLmI1dLZbM5arR2RHrZpablTpA==",
         "dependencies": {
           "Ardalis.GuardClauses": "5.0.0",
           "BCrypt.Net-Next": "4.2.0",
           "MediatR": "12.5.0",
-          "YorubaOrganization.Core": "7.3.0"
+          "YorubaOrganization.Core": "7.4.0"
         }
       },
       "Ardalis.GuardClauses": {
@@ -90,8 +90,8 @@
       },
       "YorubaOrganization.Core": {
         "type": "Transitive",
-        "resolved": "7.3.0",
-        "contentHash": "D0Fa1eNbYL9acNR6vr9jUQZwJg7K0dZRVph3G1A1ApVgrCKZIUEYjJrQtHPDV7xu5Tn+wHuWEZgEdB3fm9f2Qg==",
+        "resolved": "7.4.0",
+        "contentHash": "44mtys1HuEAoOPOhS58nw2RS24OpYsGAnPXqpdhi6wAet6lKo4gaDARLNKMGooU8DJfKxZU5nXTpEjSuEX0n+A==",
         "dependencies": {
           "MediatR.Contracts": "2.0.1"
         }
