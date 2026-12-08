@@ -1,8 +1,10 @@
-using Api.Utilities;
+﻿using Api.Utilities;
 using Api.Filters;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+using Api.Configuration;
 using System.Net;
 using YorubaOrganization.Application.Services;
 using YorubaOrganization.Core.Dto.Request;
@@ -19,12 +21,15 @@ namespace Api.Controllers.Names
         private readonly UserService _userService;
         private readonly IValidator<CreateUserDto> _userValidator;
         private readonly IValidator<UpdateUserDto> _updateUserValidator;
+        private readonly InactiveUsersConfig _inactiveUsersConfig;
 
         public AuthController(
             UserService userService, 
             IValidator<CreateUserDto> userValidator,
-            IValidator<UpdateUserDto> updateUserValidator)
+            IValidator<UpdateUserDto> updateUserValidator,
+            IOptions<InactiveUsersConfig> inactiveUsersConfig)
         {
+            _inactiveUsersConfig = inactiveUsersConfig.Value;
             _userService = userService;
             _userValidator = userValidator;
             _updateUserValidator = updateUserValidator;
@@ -36,7 +41,8 @@ namespace Api.Controllers.Names
         {
             Dictionary<string, int> result = new()
             {
-                { "totalUsers", await _userService.CountUsers() }
+                { "totalUsers", await _userService.CountUsers() },
+                { "disableAfterDays", _inactiveUsersConfig.DisableAfterDays }
             };
             return Ok(result);
         }
@@ -112,6 +118,38 @@ namespace Api.Controllers.Names
             return BadRequest(ResponseHelper.GetResponseDict("Update failed: User not found."));
         }
 
+        [HttpPost("users/disable")]
+        [ProducesResponseType(typeof(Dictionary<string, string>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType(typeof(Dictionary<string, string>), (int)HttpStatusCode.BadRequest)]
+        [Authorize(Policy = "AdminOnly")]
+        public async Task<IActionResult> Disable([FromBody] UserEmailsDto request)
+        {
+            if (request?.Emails == null || request.Emails.Length == 0)
+            {
+                return BadRequest(ResponseHelper.GetResponseDict("No users selected."));
+            }
+
+            var result = await _userService.Disable(request.Emails, User.Identity!.Name!);
+            return result.Ok
+                ? Ok(ResponseHelper.GetResponseDict($"{result.Changed} user(s) disabled."))
+                : BadRequest(ResponseHelper.GetResponseDict(result.Error!));
+        }
+
+        [HttpPost("users/enable")]
+        [ProducesResponseType(typeof(Dictionary<string, string>), (int)HttpStatusCode.OK)]
+        [ProducesResponseType(typeof(Dictionary<string, string>), (int)HttpStatusCode.BadRequest)]
+        [Authorize(Policy = "AdminOnly")]
+        public async Task<IActionResult> Enable([FromBody] UserEmailsDto request)
+        {
+            if (request?.Emails == null || request.Emails.Length == 0)
+            {
+                return BadRequest(ResponseHelper.GetResponseDict("No users selected."));
+            }
+
+            var result = await _userService.Enable(request.Emails, User.Identity!.Name!);
+            return Ok(ResponseHelper.GetResponseDict($"{result.Changed} user(s) enabled."));
+        }
+
         [HttpGet("users")]
         [ProducesResponseType(typeof(IEnumerable<UserDto>), (int)HttpStatusCode.OK)]
         public async Task<IActionResult> Get()
@@ -127,7 +165,7 @@ namespace Api.Controllers.Names
             var theUser = await _userService.GetUserByEmail(email);
             return theUser == null ?
                 NotFound(ResponseHelper.GetResponseDict("User was not found.")) :
-                Ok(new UserDto(theUser.Email!, theUser.Username, theUser.Roles.ToArray()));
+                Ok(new UserDto(theUser.Email!, theUser.Username, theUser.Roles.ToArray()) { Disabled = theUser.Disabled, DisabledAt = theUser.DisabledAt });
         }
     }
 }
