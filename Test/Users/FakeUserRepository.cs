@@ -6,26 +6,40 @@ using YorubaOrganization.Core.Dto.Request;
 using YorubaOrganization.Core.Dto.Response;
 using YorubaOrganization.Core.Entities;
 using YorubaOrganization.Core.Repositories;
+using YorubaOrganization.Core.Tenants;
 
 namespace Test.Users
 {
     /// <summary>
-    /// In-memory users for one tenant. Mirrors the state rules of UserRepository.SetDisabled.
+    /// In-memory users for one database. Mirrors the state rules of UserRepository.SetDisabled.
     /// </summary>
     public class FakeUserRepository(string currentTenant, params User[] users) : IUserRepository
     {
         public List<User> Users { get; } = [.. users];
+
+        /// <summary>Which tenants share a database; by default each tenant has its own.</summary>
+        public List<string[]> DatabaseGroups { get; set; } = [.. Tenants.All.Select(t => new[] { t })];
+
+        public IReadOnlyList<IReadOnlyList<string>> TenantsByDatabase() => DatabaseGroups;
 
         public string CurrentTenant { get; } = currentTenant;
 
         private User? Find(string email) =>
             Users.SingleOrDefault(u => string.Equals(u.Email, email, StringComparison.OrdinalIgnoreCase));
 
+        // The users live in the database of CurrentTenant's group; any other tenant's database is empty here.
+        private bool InThisDatabase(string tenant) =>
+            DatabaseGroups.Single(g => g.Contains(CurrentTenant)).Contains(tenant);
+
         public Task<List<User>> ListEnabledNonAdmins(string tenant) =>
-            Task.FromResult(Users.Where(u => !u.Disabled && !u.IsAdmin).ToList());
+            Task.FromResult(InThisDatabase(tenant) ? Users.Where(u => !u.Disabled && !u.IsAdmin).ToList() : []);
 
         public Task<long> SetDisabled(string tenant, IReadOnlyCollection<string> emails, bool disabled, string by)
         {
+            if (!InThisDatabase(tenant))
+            {
+                return Task.FromResult(0L);
+            }
             long changed = 0;
             foreach (var user in emails.Select(Find).Where(u => u != null && u.Disabled != disabled))
             {
