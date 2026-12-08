@@ -9,6 +9,8 @@ namespace Api.Jobs
     /// <summary>
     /// Disables non-admin users who have not been active in a dashboard for the configured number of days.
     /// Runs without an HTTP request, so it names every tenant explicitly instead of relying on the request host.
+    /// Tenants that share a database (in production, names and the dictionary) share each user's record, so they
+    /// are checked together: activity on any of them keeps the user enabled.
     /// </summary>
     public class DisableInactiveUsersJob(
         UserService userService,
@@ -27,16 +29,17 @@ namespace Api.Jobs
                 return;
             }
 
-            foreach (var tenant in YorubaOrganization.Core.Tenants.Tenants.All)
+            foreach (var tenants in userService.TenantsByDatabase())
             {
+                var names = string.Join("+", tenants);
                 try
                 {
-                    var count = await userService.DisableInactive(tenant, DateTime.UtcNow, days);
-                    logger.LogInformation("InactiveUsers.Disabled tenant={Tenant} count={Count} days={Days}", tenant, count, days);
+                    var count = await userService.DisableInactive(tenants, DateTime.UtcNow, days);
+                    logger.LogInformation("InactiveUsers.Disabled tenants={Tenants} count={Count} days={Days}", names, count, days);
                 }
                 catch (Exception ex) when (ex is KeyNotFoundException or MongoException)
                 {
-                    logger.LogWarning(ex, "InactiveUsers.TenantFailed tenant={Tenant}", tenant);
+                    logger.LogWarning(ex, "InactiveUsers.TenantFailed tenants={Tenants}", names);
                 }
             }
         }

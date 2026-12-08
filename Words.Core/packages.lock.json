@@ -5,8 +5,8 @@
       "YorubaOrganization.Core": {
         "type": "Direct",
         "requested": "[7.*, )",
-        "resolved": "7.3.0",
-        "contentHash": "D0Fa1eNbYL9acNR6vr9jUQZwJg7K0dZRVph3G1A1ApVgrCKZIUEYjJrQtHPDV7xu5Tn+wHuWEZgEdB3fm9f2Qg==",
+        "resolved": "7.4.0",
+        "contentHash": "44mtys1HuEAoOPOhS58nw2RS24OpYsGAnPXqpdhi6wAet6lKo4gaDARLNKMGooU8DJfKxZU5nXTpEjSuEX0n+A==",
         "dependencies": {
           "MediatR.Contracts": "2.0.1"
         }
