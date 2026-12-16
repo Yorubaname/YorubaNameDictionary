@@ -122,7 +122,17 @@ static class Commands
     const string EnFile = "Messages.resx", YoFile = "Messages.yo.resx", Site = "https://www.yorubaword.com";
 
     static readonly string[] Columns =
-        ["Key", "Page", "Where on the page", "Link", "English", "Current Yorùbá", "New Yorùbá translation", "Notes for the developer"];
+        ["Key", "Page", "Where on the page", "Link", "English", "Current Yorùbá", "Suggested Yorùbá", "New Yorùbá translation", "Notes for the developer"];
+
+    const string SuggestionMarker = " Suggested Yorùbá: ";
+
+    // A key's comment may end with "Suggested Yorùbá: …"; that part gets its own column.
+    static (string Where, string Suggestion) SplitComment(string? comment)
+    {
+        var c = (comment ?? "").Normalize(NormalizationForm.FormC);
+        var i = c.IndexOf(SuggestionMarker, StringComparison.Ordinal);
+        return i < 0 ? (c, "") : (c[..i].TrimEnd(), c[(i + SuggestionMarker.Length)..].Trim());
+    }
 
     // Where each key's text appears: by prefix for new keys, by name for the older un-prefixed ones.
     static readonly Dictionary<string, (string Page, string? Path)> Prefixes = new()
@@ -164,16 +174,16 @@ static class Commands
 
     static readonly string[] Instructions =
     [
-        "How to fill in this workbook",
+        "How to fill in this sheet",
         "",
-        "1. Open the Translations sheet. Each row is one piece of text from YorubaWord.com.",
-        "2. Columns A to F tell you which text it is, where it appears, the English, and any Yorùbá already on the site.",
-        "3. Write your Yorùbá in column G, \"New Yorùbá translation\". Leave a row blank to keep it as it is.",
-        "4. Use full tone marks.",
-        "5. Some texts contain {0}, {1} and so on. These are filled in by the website (a word, a date or a link). Keep each one, and put it where the meaning needs it.",
-        "6. If something is unclear, write a note in column H, \"Notes for the developer\".",
-        "7. You can send the file back part-filled, as often as you like. Only the rows you filled in are used.",
-        "8. Always fill in the latest file attached to the task.",
+        "1. Open the Translations tab. Each row is one piece of text from YorubaWord.com.",
+        "2. Columns A to F tell you which text it is, where it appears on the site, the English, and any Yorùbá the site already shows. Please don't change, delete or move these columns or any rows.",
+        "3. Write your Yorùbá in the column \"New Yorùbá translation\". If you're happy with the text the site already shows, leave that box empty. Empty boxes are skipped.",
+        "4. A few rows have a \"Suggested Yorùbá\". Use it, change it, or ignore it. It is only used if you write it in \"New Yorùbá translation\".",
+        "5. Use full tone marks.",
+        "6. Some texts contain {0}, {1} and so on. The website replaces each one with a word, a date, a number or a link. Keep each one exactly as written, and move it to wherever the sentence needs it. For example, the English \"Definition of {0}\" shows on the site as \"Definition of ààfin\"; in Yorùbá, \"Ìtumọ̀ {0}\" would show as \"Ìtumọ̀ ààfin\". Don't type any other curly brackets { }.",
+        "7. If something is unclear, write a note in \"Notes for the developer\".",
+        "8. You don't need to download or send anything. Work in this sheet, a bit at a time if you like. Whenever a batch is ready, add a comment on the task and tag Hafiz (type @Hafiz and pick his name), so he knows to put it on the website.",
         "9. The Terms of Use page is not included yet.",
     ];
 
@@ -195,19 +205,21 @@ static class Commands
             var current = yo.TryGetValue(e.Key, out var y) && y is not null && y != e.Value ? y : "";
             ws.Cell(row, 1).Value = e.Key;
             ws.Cell(row, 2).Value = page;
-            ws.Cell(row, 3).Value = e.Comment ?? "";
+            var (where, suggestion) = SplitComment(e.Comment);
+            ws.Cell(row, 3).Value = where;
             if (link is not null) { ws.Cell(row, 4).Value = link; ws.Cell(row, 4).SetHyperlink(new XLHyperlink(link)); }
             ws.Cell(row, 5).Value = e.Value ?? "";
             ws.Cell(row, 6).Value = current;
+            ws.Cell(row, 7).Value = suggestion;
             row++;
         }
 
         ws.SheetView.FreezeRows(1);
-        double[] widths = [26, 16, 40, 30, 50, 50, 50, 30];
+        double[] widths = [26, 16, 40, 30, 50, 50, 40, 50, 30];
         for (var c = 0; c < widths.Length; c++) ws.Column(c + 1).Width = widths[c];
         ws.Range(1, 1, Math.Max(row - 1, 1), Columns.Length).Style.Alignment.WrapText = true;
         ws.Range(1, 1, Math.Max(row - 1, 1), Columns.Length).Style.Alignment.Vertical = XLAlignmentVerticalValues.Top;
-        if (row > 2) ws.Range(2, 7, row - 1, 8).Style.Protection.Locked = false;
+        if (row > 2) ws.Range(2, 8, row - 1, 9).Style.Protection.Locked = false;
         ws.Protect();
 
         var info = wb.AddWorksheet("Instructions");
@@ -438,9 +450,9 @@ static class SelfTest
         var res = Path.Combine(dir, "Resources");
         Directory.CreateDirectory(res);
         File.WriteAllText(Path.Combine(res, "Messages.resx"),
-            Header + Data("a", "Hello {0}", "Home, greeting") + Data("b", "Bye", null) + "</root>", new UTF8Encoding(false));
+            Header + Data("a", "Hello {0}", "Home, greeting. Suggested Yorùbá: Báwo {0}") + Data("b", "Bye", null) + "</root>", new UTF8Encoding(false));
         File.WriteAllText(Path.Combine(res, "Messages.yo.resx"),
-            Header + Data("a", "Ẹ kú {0}", "Home, greeting") + (yoMissingB ? "" : Data("b", yoEmptyB ? "" : "Bye", null)) + "</root>", new UTF8Encoding(false));
+            Header + Data("a", "Ẹ kú {0}", "Home, greeting. Suggested Yorùbá: Báwo {0}") + (yoMissingB ? "" : Data("b", yoEmptyB ? "" : "Bye", null)) + "</root>", new UTF8Encoding(false));
         return res;
     }
 
@@ -460,10 +472,11 @@ static class SelfTest
     {
         var wb = new XLWorkbook(exported);
         var ws = wb.Worksheet("Translations");
+        var col = ws.Row(1).CellsUsed().First(c => c.GetString() == "New Yorùbá translation").Address.ColumnNumber;
         foreach (var row in ws.RowsUsed().Skip(1))
-            if (values.TryGetValue(row.Cell(1).GetString(), out var v)) row.Cell(7).Value = v;
+            if (values.TryGetValue(row.Cell(1).GetString(), out var v)) row.Cell(col).Value = v;
         var next = ws.LastRowUsed()!.RowNumber() + 1;
-        foreach (var (k, v) in extra) { ws.Cell(next, 1).Value = k; ws.Cell(next, 7).Value = v; next++; }
+        foreach (var (k, v) in extra) { ws.Cell(next, 1).Value = k; ws.Cell(next, col).Value = v; next++; }
         return wb;
     }
 
@@ -480,14 +493,20 @@ static class SelfTest
             {
                 var ws = wb.Worksheet("Translations");
                 var header = string.Join(" | ", ws.Row(1).CellsUsed().Select(c => c.GetString()));
-                Check(header == "Key | Page | Where on the page | Link | English | Current Yorùbá | New Yorùbá translation | Notes for the developer", "export header: " + header);
+                Check(header == "Key | Page | Where on the page | Link | English | Current Yorùbá | Suggested Yorùbá | New Yorùbá translation | Notes for the developer", "export header: " + header);
                 Check(ws.RowsUsed().Count() == 3, "export has two data rows");
                 Check(ws.Cell(2, 1).GetString() == "a" && ws.Cell(2, 6).GetString() == "Ẹ kú {0}", "row a shows current Yorùbá");
-                Check(ws.Cell(2, 3).GetString() == "Home, greeting", "row a shows its comment");
+                Check(ws.Cell(2, 3).GetString() == "Home, greeting.", "row a shows its comment without the suggestion");
+                Check(ws.Cell(2, 7).GetString() == "Báwo {0}", "row a shows its suggestion in its own column");
+                Check(ws.Cell(3, 7).GetString() == "", "row b has no suggestion");
                 Check(ws.Cell(3, 1).GetString() == "b" && ws.Cell(3, 6).GetString() == "", "row b: Yorùbá equal to English shows blank");
                 Check(wb.Worksheets.Contains("Instructions"), "Instructions sheet exists");
                 Check(ws.IsProtected, "Translations sheet is protected");
-                Check(!ws.Cell(2, 7).Style.Protection.Locked && !ws.Cell(2, 8).Style.Protection.Locked, "columns G-H are unlocked");
+                Check(!ws.Cell(2, 8).Style.Protection.Locked && !ws.Cell(2, 9).Style.Protection.Locked, "columns H-I are unlocked");
+                Check(ws.Cell(2, 7).Style.Protection.Locked, "the suggestion column is locked");
+                var info = string.Join("\n", wb.Worksheet("Instructions").Column(1).CellsUsed().Select(c => c.GetString()));
+                Check(!info.Contains("send the file back") && !info.Contains("attached"), "instructions are for a shared sheet");
+                Check(info.Contains("Suggested Yorùbá") && info.Contains("Ìtumọ̀ {0}") && info.Contains("@Hafiz"), "instructions cover suggestions, a placeholder example and tagging Hafiz");
                 Check(ws.Cell(2, 5).Style.Protection.Locked && ws.Cell(2, 1).Style.Protection.Locked, "key and English are locked");
             }
 
@@ -505,7 +524,7 @@ static class SelfTest
             Check(File.ReadAllBytes(Path.Combine(res, "Messages.resx")).SequenceEqual(enBytes), "import never touches English");
             var yoDoc = XDocument.Load(Path.Combine(res, "Messages.yo.resx"));
             Check(string.Join(",", yoDoc.Root!.Elements("data").Select(d => (string?)d.Attribute("name"))) == "a,b", "key order kept");
-            Check(yoDoc.Root.Elements("data").First().Element("comment")?.Value == "Home, greeting", "comments kept");
+            Check(yoDoc.Root.Elements("data").First().Element("comment")?.Value == "Home, greeting. Suggested Yorùbá: Báwo {0}", "comments kept");
 
             // import: placeholder mismatch and markup are rejected, nothing changes
             var bad = Path.Combine(root, "bad.xlsx");
@@ -513,6 +532,17 @@ static class SelfTest
             yoBytes = File.ReadAllBytes(Path.Combine(res, "Messages.yo.resx"));
             Check(Quiet(() => Commands.Import(bad, res, checkOnly: false)) == 1, "bad rows exit 1");
             Check(File.ReadAllBytes(Path.Combine(res, "Messages.yo.resx")).SequenceEqual(yoBytes), "bad rows change nothing");
+
+            // import: a filled suggestion column is never imported on its own
+            var suggestedOnly = Path.Combine(root, "suggested.xlsx");
+            using (var wb = new XLWorkbook(book))
+            {
+                wb.Worksheet("Translations").Cell(3, 7).Value = "Ó dàbọ̀";
+                wb.SaveAs(suggestedOnly);
+            }
+            yoBytes = File.ReadAllBytes(Path.Combine(res, "Messages.yo.resx"));
+            Check(Quiet(() => Commands.Import(suggestedOnly, res, checkOnly: false)) == 0, "a suggestion alone imports nothing and exits 0");
+            Check(File.ReadAllBytes(Path.Combine(res, "Messages.yo.resx")).SequenceEqual(yoBytes), "a suggestion alone changes nothing");
 
             // import: a stray brace would make string.Format throw on every page, so it is rejected
             var braces = Path.Combine(root, "braces.xlsx");
@@ -536,9 +566,9 @@ static class SelfTest
             {
                 var from = src.Worksheet("Translations");
                 var to = wb.AddWorksheet("Translations");
-                for (var c = 1; c <= 8; c++) to.Cell(1, c).Value = from.Cell(1, c).GetString();
+                for (var c = 1; c <= 9; c++) to.Cell(1, c).Value = from.Cell(1, c).GetString();
                 to.Cell(2, 1).Value = "b";
-                to.Cell(2, 7).Value = "Ó dìgbà";
+                to.Cell(2, 8).Value = "Ó dìgbà";
                 wb.SaveAs(shuffled);
             }
             Check(Quiet(() => Commands.Import(shuffled, res, checkOnly: false)) == 0, "shuffled import exits 0");
