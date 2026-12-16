@@ -3,7 +3,7 @@
 @using Words.Website.Resources
 @model Words.Website.Pages.ContactModel
 @{
-    ViewData["Title"] = "Contact Us";
+    ViewData["Title"] = Localizer["contact"];
 }
 
 @inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
@@ -31,9 +31,9 @@
 
                         </div>
 
-                        <h3 class="item-title">Phone</h3>
+                        <h3 class="item-title">@Localizer["contact.phone"]</h3>
 
-                        <span>+234-803-YorubaName</span>
+                        <span data-l10n-skip>+234-803-YorubaName</span>
 
                     </div>
 
@@ -50,9 +50,9 @@
 
                         </div>
 
-                        <h3 class="item-title">Address</h3>
+                        <h3 class="item-title">@Localizer["contact.address"]</h3>
 
-                        <span>2nd Floor, The Garnet Building, Lekki-Epe Express Road, Lekki, Lagos 101245,
+                        <span data-l10n-skip>2nd Floor, The Garnet Building, Lekki-Epe Express Road, Lekki, Lagos 101245,
                             Nigeria</span>
 
                     </div>
@@ -70,9 +70,9 @@
 
                         </div>
 
-                        <h3 class="item-title">Email</h3>
+                        <h3 class="item-title">@Localizer["contact.email"]</h3>
 
-                        <span><a href="#">contact_us@yorubaword.com</a></span>
+                        <span data-l10n-skip><a href="#">contact_us@yorubaword.com</a></span>
 
                     </div>
 
@@ -83,13 +83,13 @@
 
             <form action="" class="wpcf7-form" method="post">
 
-                <input type="text" class="form-control" name="name" placeholder="Your Name" required="">
+                <input type="text" class="form-control" name="name" placeholder="@Localizer["contact.your-name"]" required="">
 
-                <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                <input type="email" class="form-control" name="email" placeholder="@Localizer["contact.your-email"]" required="">
 
-                <textarea name="message" class="form-control" cols="30" rows="5" placeholder="Your Message"></textarea>
+                <textarea name="message" class="form-control" cols="30" rows="5" placeholder="@Localizer["contact.your-message"]"></textarea>
 
-                <input type="submit" class="btnz" value="Submit Message">
+                <input type="submit" class="btnz" value="@Localizer["entry.submit-message"]">
 
             </form>
 

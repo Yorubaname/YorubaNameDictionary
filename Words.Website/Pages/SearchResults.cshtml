@@ -4,7 +4,7 @@
 @using Words.Core.Dto.Response
 @model Words.Website.Pages.SearchResultsModel
 @{
-    ViewData["Title"] = "Search Results";
+    ViewData["Title"] = Localizer["search.title"];
 }
 
 @inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
@@ -31,7 +31,7 @@
                         <hr>
                         <h4 class="strong-text intonation"><a href="/entries/@word.Word">@word.Word</a></h4>
 
-                        <p><strong>Brief Meaning: </strong> @(word.Definitions?.FirstOrDefault()?.Content ?? "") </p>
+                        <p><strong>@Localizer["search.brief-meaning"] </strong> @(word.Definitions?.FirstOrDefault()?.Content ?? "") </p>
 
                         <!--<p class="small text-muted"><strong>@Localizer["lang.submitby"]</strong> @word.SubmittedBy</p>-->
                     }

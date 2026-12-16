@@ -7,6 +7,7 @@ using System.Globalization;
 using Words.Website.Config;
 using Words.Website.Middleware;
 using Words.Website.Services;
+using Words.Website.Utilities;
 
 namespace Words.Website
 {
@@ -31,15 +32,13 @@ namespace Words.Website
                 options.SupportedCultures = supportedCultures;
                 options.SupportedUICultures = supportedCultures;
 
-                options.RequestCultureProviders.Insert(0, new QueryStringRequestCultureProvider()
-                {
-                    QueryStringKey = "lang"
-                });
-
-                options.RequestCultureProviders.Insert(1, new CookieRequestCultureProvider
-                {
-                    CookieName = "culture"
-                });
+                // Only an explicit choice picks the language: ?lang= first, then the cookie it sets.
+                // The browser's Accept-Language is deliberately not used, so every first visit gets the default.
+                options.RequestCultureProviders =
+                [
+                    new QueryStringRequestCultureProvider { QueryStringKey = LanguageLinks.QueryKey },
+                    new CookieRequestCultureProvider { CookieName = LocalizationCookieMiddleware.CookieName },
+                ];
             });
 
             services.AddRazorPages().AddViewLocalization();

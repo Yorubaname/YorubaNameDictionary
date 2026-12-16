@@ -1,7 +1,7 @@
 @page "/terms"
 @using Words.Website.Resources
 @{
-    ViewData["Title"] = "Terms of Use";
+    ViewData["Title"] = Localizer["terms.title"];
 }
 
 @inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
@@ -12,10 +12,10 @@
             <div class="col-md-10 col-md-offset-1">
                 <div class="text-center">
                     <h1>@Localizer["terms-of-use"]</h1>
-                    <p class="text-muted small">Last Updated: January 4, 2025</p>
+                    <p class="text-muted small" lang="en" data-l10n-skip>Last Updated: January 4, 2025</p>
                 </div>
 
-                <div class="panel panel-default">
+                <div class="panel panel-default" lang="en" data-l10n-skip>
                     <div class="panel-body">
                         <h2 class="h3">Welcome</h2>
                         <p>Welcome to YorubaWord.com. Please read these Terms of Use ("Terms") carefully before using our website.</p>

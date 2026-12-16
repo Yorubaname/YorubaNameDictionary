@@ -63,7 +63,7 @@ namespace Words.Website.Pages
         {
             if (!ModelState.IsValid)
             {
-                ErrorMessage = "Please complete all required fields and try again.";
+                ErrorMessage = _localizer["submit.error-required"];
                 return RedirectToPage(new
                 {
                     missing = word,
@@ -76,7 +76,7 @@ namespace Words.Website.Pages
 
             if (!Enum.IsDefined(typeof(PartOfSpeech), partOfSpeech))
             {
-                ErrorMessage = "Please select a valid part of speech.";
+                ErrorMessage = _localizer["submit.error-part-of-speech"];
                 return RedirectToPage(new
                 {
                     missing = word,
@@ -110,12 +110,12 @@ namespace Words.Website.Pages
                 }
 
                 await _apiService.SuggestWordAsync(dto);
-                SuccessMessage = "Thank you! Your word has been submitted for review.";
+                SuccessMessage = _localizer["submit.success"];
                 return RedirectToPage();
             }
             catch (WordAlreadyExistsException)
             {
-                ErrorMessage = $"'{word}' already exists in the dictionary or has already been submitted for review.";
+                ErrorMessage = _localizer["submit.error-duplicate", word];
                 return RedirectToPage(new
                 {
                     missing = word,
@@ -127,8 +127,8 @@ namespace Words.Website.Pages
             }
             catch(Exception ex)
             {
-                ErrorMessage = "Something went wrong submitting your word. Please try again.";
-                logger.LogError(ex, ErrorMessage);
+                ErrorMessage = _localizer["submit.error-generic"];
+                logger.LogError(ex, "Submitting word {Word} failed", word);
                 return RedirectToPage(new
                 {
                     missing = word,

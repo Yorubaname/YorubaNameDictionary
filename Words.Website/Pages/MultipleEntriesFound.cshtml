@@ -1,9 +1,11 @@
 @page "/entries/multiple"
 @using Words.Website.Resources
 @using Words.Core.Dto.Response
+@using Words.Website.Utilities
+@using Microsoft.AspNetCore.Html
 @model Words.Website.Pages.MultipleEntriesFoundModel
 @{
-    ViewData["Title"] = "Multiple Entries Found";
+    ViewData["Title"] = Localizer["search.multiple-title"];
 }
 
 @inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
@@ -15,11 +17,9 @@
         <div class="row">
 
             <div class="col-sm-7 search-results">
-                <h4>
-                    Multiple entries found for
-                    <strong class="intonation"><i>@Model.Query</i></strong>
-                </h4>
-                <p>Select the exact word you meant from the options below.</p>
+                @{ Func<object?, IHtmlContent> query = @<strong class="intonation"><i>@Model.Query</i></strong>; }
+                <h4>@LocalizedHtml.Format(Localizer["search.multiple-found"], query(null))</h4>
+                <p>@Localizer["search.multiple-hint"]</p>
 
                 @foreach (WordEntryDto word in Model.Matches)
                 {

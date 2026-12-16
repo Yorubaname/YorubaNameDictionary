@@ -120,8 +120,8 @@ $(function () {
             success: function (resp) {
                 e.currentTarget.reset();
                 $.toast({
-                    heading: 'Success',
-                    text: 'Thanks for your feedback. We have received it.',
+                    heading: window.appStrings.feedbackHeading,
+                    text: window.appStrings.feedbackThanks,
                     showHideTransition: 'slide',
                     icon: 'success',
                     position: 'top-center'
@@ -310,7 +310,7 @@ $(function () {
             }).done(function () {
                 $('form#suggest-form').trigger("reset");
             }).success(function () {
-                $('.response').html(alert_success("Name was submitted successfully. Thank you.")).fadeIn();
+                $('.response').html(alert_success(window.appStrings.wordSubmitted)).fadeIn();
             }).fail(function (jqXHR) {
                 $('.response').html(alert_error(jqXHR.responseJSON.message || jqXHR.responseText)).fadeIn();
             });

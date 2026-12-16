@@ -17,7 +17,7 @@
 }
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 
 <head>
     @if (loadAnalytics)
@@ -77,6 +77,17 @@
         window.appConfig.ttsBaseUrl = "@ApiSettingsOptions.Value.TtsBaseUrl";
     </script>
 
+    <script>
+        window.appStrings = @Json.Serialize(new {
+            showEnglish = Localizer["js.show-english"].Value,
+            yorubaOnly = Localizer["js.yoruba-only"].Value,
+            showEnglishAria = Localizer["js.show-english-aria"].Value,
+            hideEnglishAria = Localizer["js.hide-english-aria"].Value,
+            feedbackHeading = Localizer["js.feedback-heading"].Value,
+            feedbackThanks = Localizer["js.feedback-thanks"].Value,
+            wordSubmitted = Localizer["js.word-submitted"].Value
+        });
+    </script>
     <script src="~/js/scripts.js" defer></script>
     <script>
         (function (d, s, id) {
@@ -101,6 +112,7 @@
                     <a href="https://www.ttsyoruba.com">TTSYoruba.com</a>
                     <a href="https://www.writeyoruba.com">WriteYoruba.com</a>
                 </div>
+                @await Html.PartialAsync("Partials/_LanguageSelector")
             </div>
         </div>
 
@@ -115,7 +127,7 @@
                 <div class="navbar-header">
                     <button type="button" class="navbar-toggle" data-toggle="collapse"
                         data-target=".navbar-main-collapse">
-                        <span class="sr-only">Toggle navigation</span>
+                        <span class="sr-only">@Localizer["layout.toggle-navigation"]</span>
                         <span class="icon-bar"></span>
                         <span class="icon-bar"></span>
                         <span class="icon-bar"></span>
@@ -144,17 +156,11 @@
                     <div class="single-footer-widget">
                         <h6>@Localizer["about-us"]</h6>
                         <p>
-                            YorubaWord.com is a multimedia dictionary project of the Yoruba Names Project. It will be
-                            the
-                            first free, open, crowdsourced, multimedia, and monolingual lexical dictionary of Yorùbá
-                            language on the internet, aimed at helping to better document the language for the use of
-                            learners, students, and native speakers across the world, but also to improve the presence
-                            of
-                            Yorùbá on the internet generally as a way to help it survive into the next century
+                            @Localizer["layout.footer-blurb"]
                             <a href="/about-us">...</a>
                         </p>
                         <p class="footer-text">
-                            Copyright &copy; @DateTime.Now.Year. All rights reserved YorubaWord
+                            @Localizer["layout.copyright", DateTime.Now.Year] YorubaWord
                         </p>
                         <p class="footer-text"><a href="/terms">@Localizer["terms-of-use"]</a></p>
                     </div>
