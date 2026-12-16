@@ -1,4 +1,6 @@
 @model Words.Website.Pages.Shared.Partials.SearchFormWithAlphabetModel
+@using Words.Website.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
 
 <section id="searchform">
     <div class="jumbotron" id="home-banner">
@@ -8,11 +10,11 @@
                 <div class="col-md-8">
                     @if (Model.ShowTagline)
                     {
-                        <h1>A Definitive Yorùbá Dictionary</h1>
+                        <h1>@Localizer["home.tagline"]</h1>
                     }
 
                     <div class="search-background">
-                        <h4>Names listed alphabetically:</h4>
+                        <h4>@Localizer["alphabet.listed-heading"]</h4>
 
                         @if (Model.ShowAlphabet)
                         {

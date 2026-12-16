@@ -253,4 +253,76 @@
     <value>Language</value>
     <comment>Top strip: accessible name of the English | Yorùbá language switch (read by screen readers).</comment>
   </data>
+  <data name="layout.toggle-navigation" xml:space="preserve">
+    <value>Toggle navigation</value>
+    <comment>Header on phones: screen-reader label of the menu button.</comment>
+  </data>
+  <data name="layout.footer-blurb" xml:space="preserve">
+    <value>YorubaWord.com is a multimedia dictionary project of the Yoruba Names Project. It will be the first free, open, crowdsourced, multimedia, and monolingual lexical dictionary of Yorùbá language on the internet, aimed at helping to better document the language for the use of learners, students, and native speakers across the world, but also to improve the presence of Yorùbá on the internet generally as a way to help it survive into the next century</value>
+    <comment>Footer, every page: the About blurb, followed by a '...' link to the About page.</comment>
+  </data>
+  <data name="layout.copyright" xml:space="preserve">
+    <value>Copyright © {0}. All rights reserved</value>
+    <comment>Footer, every page: {0} is the current year. The site name YorubaWord follows it.</comment>
+  </data>
+  <data name="layout.meta-description" xml:space="preserve">
+    <value>YorubaWord - Multimedia Dictionary of Yoruba Words</value>
+    <comment>Not shown on the page: the description search engines show under the site's link.</comment>
+  </data>
+  <data name="layout.donate-alt" xml:space="preserve">
+    <value>PayPal – The safer, easier way to pay online!</value>
+    <comment>Home and other pages: text read out for the PayPal Donate button image.</comment>
+  </data>
+  <data name="home.title" xml:space="preserve">
+    <value>Home</value>
+    <comment>Home page: browser tab title, before ' - YorubaWord'.</comment>
+  </data>
+  <data name="home.tagline" xml:space="preserve">
+    <value>A Definitive Yorùbá Dictionary</value>
+    <comment>Home page: big heading in the blue banner above the search box.</comment>
+  </data>
+  <data name="home.blog-heading" xml:space="preserve">
+    <value>Latest from our blog</value>
+    <comment>Home page: heading of the blog section (currently hidden).</comment>
+  </data>
+  <data name="alphabet.listed-heading" xml:space="preserve">
+    <value>Àwọn ọ̀rọ̀ tí a kọ ní A-B-D</value>
+    <comment>Home and alphabet pages: heading above the row of letters in the blue banner.</comment>
+  </data>
+  <data name="alphabet.count" xml:space="preserve">
+    <value>Words starting with '{0}': {1}</value>
+    <comment>Alphabet page (/alphabet/a): {0} is the letter, {1} the number of words.</comment>
+  </data>
+  <data name="alphabet.none" xml:space="preserve">
+    <value>No words starting with '{0}' yet. {1}</value>
+    <comment>Alphabet page when a letter has no words: {0} is the letter, {1} the link 'Want to add one?' (alphabet.add-one).</comment>
+  </data>
+  <data name="alphabet.add-one" xml:space="preserve">
+    <value>Want to add one?</value>
+    <comment>Alphabet page when a letter has no words: link to the Add a word page.</comment>
+  </data>
+  <data name="alphabet.click-hint" xml:space="preserve">
+    <value>Click on any word you want to learn more about.</value>
+    <comment>Alphabet page: line above the list of words.</comment>
+  </data>
+  <data name="search.title" xml:space="preserve">
+    <value>Search Results</value>
+    <comment>Search results page (/entries?q=…): browser tab title.</comment>
+  </data>
+  <data name="search.brief-meaning" xml:space="preserve">
+    <value>Brief Meaning:</value>
+    <comment>Search results page: label before each similar word's short meaning.</comment>
+  </data>
+  <data name="search.multiple-title" xml:space="preserve">
+    <value>Multiple Entries Found</value>
+    <comment>Page shown when a search matches several entries: browser tab title.</comment>
+  </data>
+  <data name="search.multiple-found" xml:space="preserve">
+    <value>Multiple entries found for {0}</value>
+    <comment>Page shown when a search matches several entries: heading; {0} is the searched word in bold.</comment>
+  </data>
+  <data name="search.multiple-hint" xml:space="preserve">
+    <value>Select the exact word you meant from the options below.</value>
+    <comment>Page shown when a search matches several entries: line under the heading.</comment>
+  </data>
 </root>
