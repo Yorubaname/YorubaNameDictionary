@@ -3,12 +3,12 @@
 
 // YorubaWord translation workbook: export the website's text for translators and import their work.
 //
-// Run from the repository root:
-//   dotnet run tools/localization-sheet.cs -- export [--resources <dir>] [--out <file>]
-//   dotnet run tools/localization-sheet.cs -- import <file> [--resources <dir>] [--check]
-//   dotnet run tools/localization-sheet.cs -- verify [--resources <dir>]
-//   dotnet run tools/localization-sheet.cs -- audit [paths...]
-//   dotnet run tools/localization-sheet.cs -- selftest
+// Run from the repository root (--file is needed: the root also holds docker-compose.dcproj):
+//   dotnet run --file tools/localization-sheet.cs -- export [--resources <dir>] [--out <file>]
+//   dotnet run --file tools/localization-sheet.cs -- import <file> [--resources <dir>] [--check]
+//   dotnet run --file tools/localization-sheet.cs -- verify [--resources <dir>]
+//   dotnet run --file tools/localization-sheet.cs -- audit [paths...]
+//   dotnet run --file tools/localization-sheet.cs -- selftest
 //
 // Exit codes: 0 = ok, 1 = findings or rejected rows, 2 = usage error.
 
