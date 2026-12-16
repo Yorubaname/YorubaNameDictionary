@@ -17,7 +17,7 @@ namespace Words.Website.Pages.Shared
 
             var host = $"{Request.Scheme}://{Request.Host}";
 
-            ViewData["Description"] = "YorubaWord - Multimedia Dictionary of Yoruba Words";
+            ViewData["Description"] = _localizer["layout.meta-description"].Value;
             ViewData["BaseURL"] = host;
             ViewData["SocialPath"] = string.Empty;
             ViewData["SocialTitle"] = "YorubaWord";

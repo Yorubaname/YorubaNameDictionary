@@ -51,9 +51,9 @@
                     <br />
 
                     <div class="form-group">
-                        <label class="required" for="partOfSpeech">Part of speech:</label>
+                        <label class="required" for="partOfSpeech">@Localizer["submit.part-of-speech"]</label>
                         <select name="partOfSpeech" id="partOfSpeech" class="form-control" required>
-                            <option value="">Select part of speech</option>
+                            <option value="">@Localizer["submit.select-part-of-speech"]</option>
                             @foreach (var partOfSpeech in Enum.GetValues<PartOfSpeech>().Take(7))
                             {
                                 var partOfSpeechValue = (int)partOfSpeech;
@@ -83,10 +83,10 @@
 
                     <div class="form-group">
                         <label class="optional" for="suggestedEmail">@Localizer["submitname-enteremail"]:</label>
-                        <input type="email" name="suggestedEmail" class="form-control" id="suggestedEmail" placeholder="Your email (optional)" value="@Model.SuggestedEmail" />
+                        <input type="email" name="suggestedEmail" class="form-control" id="suggestedEmail" placeholder="@Localizer["submit.email-placeholder"]" value="@Model.SuggestedEmail" />
                     </div>
 
-                    <button type="submit" id="submit-word" class="btn btn-secondary" disabled>Submit New Word</button>
+                    <button type="submit" id="submit-word" class="btn btn-secondary" disabled>@Localizer["submit.button"]</button>
                 </form>
             </div>
         </div>

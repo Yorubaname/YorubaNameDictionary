@@ -1,9 +1,12 @@
+@using Words.Website.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
+
 <!-- Blog section placeholder -->
 <section class="blog-section hidden">
     <div class="container">
         <div class="row">
             <div class="col-md-12">
-                <h3>Latest from our blog</h3>
+                <h3>@Localizer["home.blog-heading"]</h3>
                 <!-- Blog content would go here -->
             </div>
         </div>
