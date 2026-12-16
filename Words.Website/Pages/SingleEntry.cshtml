@@ -2,14 +2,19 @@
 @using Application.Services.MultiLanguage
 @using Words.Core.Utilities
 @using Words.Website.Resources
+@using Words.Website.Utilities
+@using Microsoft.AspNetCore.Html
+@using System.Text.Encodings.Web
 @model SingleEntryModel
 @{
-    ViewData["Title"] = $"Definition of {Model.Word.Word}";
+    ViewData["Title"] = Localizer["entry.title", Model.Word.Word].Value;
 
     // Definitions grouped by part of speech (first appearance order). One group keeps the classic layout.
     var groups = DefinitionGrouper.Group(Model.Word.Definitions ?? []);
     var hasSeveralPartsOfSpeech = groups.Count > 1;
-    string PosName(PartOfSpeechGroup group) => group.PartOfSpeech?.ToString() ?? "Other";
+    string PosName(PartOfSpeechGroup group) => group.PartOfSpeech?.ToString() ?? Localizer["entry.pos-other"].Value;
+    Func<object?, IHtmlContent> headingWord = @<em>@Model.Word.Word&nbsp;</em>;
+    IHtmlContent DateHtml(DateTime date) => new HtmlString($"<strong>{HtmlEncoder.Default.Encode(date.ToString("MMMM dd, yyyy"))}</strong>");
 }
 
 @inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
@@ -38,7 +43,7 @@
                             var singlePartOfSpeech = groups.FirstOrDefault()?.PartOfSpeech?.ToString() ?? Model.Word.PartOfSpeech;
                             if (!string.IsNullOrEmpty(singlePartOfSpeech))
                             {
-                                <span class="fl"><span class="important-blue-link" title="Part of speech">@singlePartOfSpeech</span></span>
+                                <span class="fl"><span class="important-blue-link" title="@Localizer["entry.part-of-speech"]">@singlePartOfSpeech</span></span>
                             }
                         }
                         else
@@ -46,11 +51,11 @@
                             <span class="fl pos-chips">
                                 @foreach (var group in groups.Take(3))
                                 {
-                                    <a class="pos-chip" href="#pos-@PosName(group)" title="Part of speech: @PosName(group)">@PosName(group)</a>
+                                    <a class="pos-chip" href="#pos-@PosName(group)" title="@Localizer["entry.part-of-speech-named", PosName(group)]">@PosName(group)</a>
                                 }
                                 @if (groups.Count > 3)
                                 {
-                                    <a class="pos-chip" href="#pos-@PosName(groups[3])" title="More parts of speech: @string.Join(", ", groups.Skip(3).Select(PosName))">+@(groups.Count - 3)</a>
+                                    <a class="pos-chip" href="#pos-@PosName(groups[3])" title="@Localizer["entry.more-pos", string.Join(", ", groups.Skip(3).Select(PosName))]">+@(groups.Count - 3)</a>
                                 }
                             </span>
                         }
@@ -65,7 +70,7 @@
 
                         @if (!string.IsNullOrEmpty(Model.Word.Syllables?.ToString()))
                         {
-                            <span class="word-syllables" title="Syllables">@Model.Word.Syllables</span>
+                            <span class="word-syllables" title="@Localizer["entry.syllables"]">@Model.Word.Syllables</span>
                             <span class="syl-break"> |</span>
                         }
 
@@ -73,7 +78,7 @@
 
                             @if (!string.IsNullOrEmpty(Model.Word.IpaNotation))
                             {
-                                <span class="pr" title="IPA notation">@Model.Word.IpaNotation</span>
+                                <span class="pr" title="@Localizer["entry.ipa"]">@Model.Word.IpaNotation</span>
                             }
 
                             <a class="play-pron hw-play-pron hoverable converted pointer" id="tts-button">
@@ -132,23 +137,23 @@
                             }
                             @if (shownLocation != null)
                             {
-                                <span class="word-syllables" title="Geolocation: where this word is used">@shownLocation.Place</span>
+                                <span class="word-syllables" title="@Localizer["entry.geolocation"]">@shownLocation.Place</span>
                                 <span class="syl-break"> |</span>
                             }
 
                             @if (!string.IsNullOrEmpty(Model.Word.Style))
                             {
-                                <span class="word-syllables" title="Style"><em>@Model.Word.Style</em></span>
+                                <span class="word-syllables" title="@Localizer["entry.style"]"><em>@Model.Word.Style</em></span>
                                 <span class="syl-break"> |</span>
                             }
 
                             <span class="smd">
 
                                 <a href="http://www.facebook.com/sharer.php?u=@ViewData["BaseURL"]/entries/@Model.Word.Word"
-                                    title="Share to Facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+                                    title="@Localizer["entry.share-facebook"]" target="_blank"><i class="fa fa-facebook"></i></a>
 
-                                <a href="https://twitter.com/intent/tweet?url=@ViewData["BaseURL"]/entries/@Model.Word.Word&amp;text=Did you know @Model.Word.Word means '@(Model.Word.Definitions?.FirstOrDefault()?.Content ?? "")'?&amp;hashtags=YorubaWords&amp;via=YorubaWords"
-                                    title="Share to Twitter" target="_blank">
+                                <a href="https://twitter.com/intent/tweet?url=@ViewData["BaseURL"]/entries/@Model.Word.Word&amp;text=@Uri.EscapeDataString(Localizer["entry.tweet-text", Model.Word.Word, Model.Word.Definitions?.FirstOrDefault()?.Content ?? ""].Value)&amp;hashtags=YorubaWords&amp;via=YorubaWords"
+                                    title="@Localizer["entry.share-twitter"]" target="_blank">
                                     <i class="fa fa-twitter"></i>
                                 </a>
 
@@ -167,13 +172,13 @@
                         <div class="col">
 
                             <h2 class="ptm definition-heading-inline">
-                                <span>Definition of <em>@Model.Word.Word&nbsp;</em></span>
+                                <span>@LocalizedHtml.Format(Localizer["entry.title"], headingWord(null))</span>
                                 <button type="button"
                                         id="toggle-english-equivalents"
                                         class="btn btn-sm btn-outline-secondary english-toggle-button"
                                         aria-pressed="false"
-                                        aria-label="Show English equivalents"
-                                        title="Show English equivalents">
+                                        aria-label="@Localizer["js.show-english-aria"]"
+                                        title="@Localizer["js.show-english-aria"]">
                                     <span class="english-flag" aria-hidden="true">
                                         <svg viewBox="0 0 60 30" width="18" height="12" role="img" aria-hidden="true" focusable="false">
                                             <clipPath id="uk-clip">
@@ -188,7 +193,7 @@
                                             </g>
                                         </svg>
                                     </span>
-                                    <span id="english-toggle-text" class="english-toggle-text">Show English</span>
+                                    <span id="english-toggle-text" class="english-toggle-text">@Localizer["js.show-english"]</span>
                                 </button>
                             </h2>
                             <p class="entryNumbers"></p>
@@ -222,7 +227,7 @@
                                                 <span class="dtText">
                                                     @if (definition.GrammaticalFeature.HasValue)
                                                     {
-                                                        <span class="gf-badge" title="Grammatical feature">@definition.GrammaticalFeature</span>
+                                                        <span class="gf-badge" title="@Localizer["entry.grammatical-feature"]">@definition.GrammaticalFeature</span>
                                                     }@definition.Content
 
                                                     @if (!string.IsNullOrWhiteSpace(definition.EnglishTranslation))
@@ -239,7 +244,7 @@
                                                     foreach (var example in definition.Examples)
                                                     {
                                                         <span class="ex-sent t no-aq sents inline-example">
-                                                            <strong class="example-prefix">f.a.:</strong>
+                                                            <strong class="example-prefix">@Localizer["entry.example-prefix"]</strong>
                                                             <span class="example-content">@example.Content</span>
                                                             @if (!string.IsNullOrWhiteSpace(example.EnglishTranslation))
                                                             {
@@ -289,7 +294,7 @@
 
                     <div id="first-known-anchor" class="row widget">
 
-                        <h2 class="ptm">Morphology</h2>
+                        <h2 class="ptm">@Localizer["entry.morphology"]</h2>
 
                         <p class="ety-sl">
                             <span>@Model.Word.Morphology</span>
@@ -299,7 +304,7 @@
 
                     <div id="first-known-anchor" class="row widget">
 
-                        <h2 class="ptm">Gloss</h2>
+                        <h2 class="ptm">@Localizer["entry.gloss"]</h2>
 
                         @if (Model.Word.Etymology?.Any() == true)
                         {
@@ -320,7 +325,7 @@
 
                     <div id="first-known-anchor" class="row widget">
 
-                        <h2 class="ptm">Variants</h2>
+                        <h2 class="ptm">@Localizer["entry.variants"]</h2>
 
                         <ul>
                             @foreach (var variant in Model.Word.Variants)
@@ -343,9 +348,9 @@
 
                 <div class="row widget">
 
-                    <h2 class="ptm">What Do You Think About This Word?</h2>
+                    <h2 class="ptm">@Localizer["entry.feedback-heading"]</h2>
 
-                    <p class="ety-sl" data-entry-id="1">How could we have illustrated it better?</p>
+                    <p class="ety-sl" data-entry-id="1">@Localizer["entry.feedback-prompt"]</p>
 
                     <form name="word_feedback" action="/api/v1/words/feedback" method="post">
                         <input id="wordToFeedback" type="hidden" value="@Model.Word.Word" />
@@ -355,7 +360,7 @@
                                   cols="40"
                                   rows="5"></textarea>
                         <br>
-                        <button type="submit" id="submitEntry" class="btnz">Submit Message</button>
+                        <button type="submit" id="submitEntry" class="btnz">@Localizer["entry.submit-message"]</button>
                     </form>
 
                 </div>
@@ -366,12 +371,12 @@
 
                     @if (Model.Word.UpdatedAt != DateTime.MinValue && Model.Word.UpdatedAt != Model.Word.CreatedAt)
                     {
-                        <span class="ety-sl" data-entry-id="1">Updated on <strong>@Model.Word.UpdatedAt.ToString("MMMM dd, yyyy")</strong></span>
+                        <span class="ety-sl" data-entry-id="1">@LocalizedHtml.Format(Localizer["entry.updated-on"], DateHtml(Model.Word.UpdatedAt))</span>
 
-                        <text> and </text>
+                        <text> @Localizer["entry.and"] </text>
                     }
 
-                    <span class="ety-sl" data-entry-id="1">Submitted on <strong>@Model.Word.CreatedAt.ToString("MMMM dd, yyyy")</strong></span>
+                    <span class="ety-sl" data-entry-id="1">@LocalizedHtml.Format(Localizer["entry.submitted-on"], DateHtml(Model.Word.CreatedAt))</span>
 
                 </div>
 
@@ -523,11 +528,12 @@
             });
 
             toggleButton.setAttribute('aria-pressed', String(nextState));
-            toggleButton.setAttribute('aria-label', nextState ? 'Hide English equivalents' : 'Show English equivalents');
-            toggleButton.setAttribute('title', nextState ? 'Hide English equivalents' : 'Show English equivalents');
+            var strings = window.appStrings;
+            toggleButton.setAttribute('aria-label', nextState ? strings.hideEnglishAria : strings.showEnglishAria);
+            toggleButton.setAttribute('title', nextState ? strings.hideEnglishAria : strings.showEnglishAria);
 
             if (toggleText) {
-                toggleText.textContent = nextState ? 'Yoruba Only' : 'Show English';
+                toggleText.textContent = nextState ? strings.yorubaOnly : strings.showEnglish;
             }
         });
     })();

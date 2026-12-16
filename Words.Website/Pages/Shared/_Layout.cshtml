@@ -77,6 +77,17 @@
         window.appConfig.ttsBaseUrl = "@ApiSettingsOptions.Value.TtsBaseUrl";
     </script>
 
+    <script>
+        window.appStrings = @Json.Serialize(new {
+            showEnglish = Localizer["js.show-english"].Value,
+            yorubaOnly = Localizer["js.yoruba-only"].Value,
+            showEnglishAria = Localizer["js.show-english-aria"].Value,
+            hideEnglishAria = Localizer["js.hide-english-aria"].Value,
+            feedbackHeading = Localizer["js.feedback-heading"].Value,
+            feedbackThanks = Localizer["js.feedback-thanks"].Value,
+            wordSubmitted = Localizer["js.word-submitted"].Value
+        });
+    </script>
     <script src="~/js/scripts.js" defer></script>
     <script>
         (function (d, s, id) {

@@ -325,4 +325,124 @@
     <value>Select the exact word you meant from the options below.</value>
     <comment>Page shown when a search matches several entries: line under the heading.</comment>
   </data>
+  <data name="entry.title" xml:space="preserve">
+    <value>Definition of {0}</value>
+    <comment>Word page: heading above the definitions and the browser tab title; {0} is the word.</comment>
+  </data>
+  <data name="entry.pos-other" xml:space="preserve">
+    <value>Other</value>
+    <comment>Word page: name of the group of definitions that have no part of speech.</comment>
+  </data>
+  <data name="entry.part-of-speech" xml:space="preserve">
+    <value>Part of speech</value>
+    <comment>Word page: tooltip on the part of speech next to the word.</comment>
+  </data>
+  <data name="entry.part-of-speech-named" xml:space="preserve">
+    <value>Part of speech: {0}</value>
+    <comment>Word page with several parts of speech: tooltip on each chip; {0} is the part of speech.</comment>
+  </data>
+  <data name="entry.more-pos" xml:space="preserve">
+    <value>More parts of speech: {0}</value>
+    <comment>Word page with more than three parts of speech: tooltip on the '+N' chip; {0} lists the rest.</comment>
+  </data>
+  <data name="entry.syllables" xml:space="preserve">
+    <value>Syllables</value>
+    <comment>Word page: tooltip on the syllable breakdown under the word.</comment>
+  </data>
+  <data name="entry.ipa" xml:space="preserve">
+    <value>IPA notation</value>
+    <comment>Word page: tooltip on the pronunciation in IPA.</comment>
+  </data>
+  <data name="entry.geolocation" xml:space="preserve">
+    <value>Geolocation: where this word is used</value>
+    <comment>Word page: tooltip on the place name under the word.</comment>
+  </data>
+  <data name="entry.style" xml:space="preserve">
+    <value>Style</value>
+    <comment>Word page: tooltip on the style label (e.g. formal) under the word.</comment>
+  </data>
+  <data name="entry.share-facebook" xml:space="preserve">
+    <value>Share to Facebook</value>
+    <comment>Word page: tooltip on the Facebook share icon.</comment>
+  </data>
+  <data name="entry.share-twitter" xml:space="preserve">
+    <value>Share to Twitter</value>
+    <comment>Word page: tooltip on the Twitter share icon.</comment>
+  </data>
+  <data name="entry.tweet-text" xml:space="preserve">
+    <value>Did you know {0} means '{1}'?</value>
+    <comment>Word page: text filled into a new tweet when sharing; {0} is the word, {1} its first definition.</comment>
+  </data>
+  <data name="entry.grammatical-feature" xml:space="preserve">
+    <value>Grammatical feature</value>
+    <comment>Word page: tooltip on the small badge before a definition.</comment>
+  </data>
+  <data name="entry.example-prefix" xml:space="preserve">
+    <value>f.a.:</value>
+    <comment>Word page: label before each example sentence (short for 'fún àpẹẹrẹ', for example).</comment>
+  </data>
+  <data name="entry.morphology" xml:space="preserve">
+    <value>Morphology</value>
+    <comment>Word page: section heading.</comment>
+  </data>
+  <data name="entry.gloss" xml:space="preserve">
+    <value>Gloss</value>
+    <comment>Word page: section heading for the word's parts and their meanings.</comment>
+  </data>
+  <data name="entry.variants" xml:space="preserve">
+    <value>Variants</value>
+    <comment>Word page: section heading for other forms of the word.</comment>
+  </data>
+  <data name="entry.feedback-heading" xml:space="preserve">
+    <value>What Do You Think About This Word?</value>
+    <comment>Word page: heading of the feedback form near the bottom.</comment>
+  </data>
+  <data name="entry.feedback-prompt" xml:space="preserve">
+    <value>How could we have illustrated it better?</value>
+    <comment>Word page: line under the feedback heading.</comment>
+  </data>
+  <data name="entry.submit-message" xml:space="preserve">
+    <value>Submit Message</value>
+    <comment>Word page: button that sends the feedback form.</comment>
+  </data>
+  <data name="entry.updated-on" xml:space="preserve">
+    <value>Updated on {0}</value>
+    <comment>Word page, bottom: {0} is the date the entry was last changed, in bold.</comment>
+  </data>
+  <data name="entry.and" xml:space="preserve">
+    <value>and</value>
+    <comment>Word page, bottom: joins 'Updated on …' and 'Submitted on …'.</comment>
+  </data>
+  <data name="entry.submitted-on" xml:space="preserve">
+    <value>Submitted on {0}</value>
+    <comment>Word page, bottom: {0} is the date the entry was added, in bold.</comment>
+  </data>
+  <data name="js.show-english" xml:space="preserve">
+    <value>Show English</value>
+    <comment>Word page: button that shows English translations under the definitions.</comment>
+  </data>
+  <data name="js.yoruba-only" xml:space="preserve">
+    <value>Yorùbá Only</value>
+    <comment>Word page: the same button once English is showing; it hides the English again.</comment>
+  </data>
+  <data name="js.show-english-aria" xml:space="preserve">
+    <value>Show English equivalents</value>
+    <comment>Word page: screen-reader label and tooltip of the Show English button.</comment>
+  </data>
+  <data name="js.hide-english-aria" xml:space="preserve">
+    <value>Hide English equivalents</value>
+    <comment>Word page: screen-reader label and tooltip of the button once English is showing.</comment>
+  </data>
+  <data name="js.feedback-heading" xml:space="preserve">
+    <value>Success</value>
+    <comment>Word page: heading of the pop-up shown after feedback is sent.</comment>
+  </data>
+  <data name="js.feedback-thanks" xml:space="preserve">
+    <value>Thanks for your feedback. We have received it.</value>
+    <comment>Word page: message in the pop-up shown after feedback is sent.</comment>
+  </data>
+  <data name="js.word-submitted" xml:space="preserve">
+    <value>Word was submitted successfully. Thank you.</value>
+    <comment>Add a word page: message shown after a word is sent.</comment>
+  </data>
 </root>
