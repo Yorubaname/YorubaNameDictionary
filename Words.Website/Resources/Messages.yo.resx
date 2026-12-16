@@ -117,317 +117,136 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="welcome" xml:space="preserve">
-    <value>Ẹ káàbọ̀</value>
-  </data>
   <data name="home" xml:space="preserve">
     <value>Ilé</value>
+    <comment>Top menu, link to the home page</comment>
   </data>
   <data name="about" xml:space="preserve">
     <value>Nípa Wa</value>
-  </data>
-  <data name="donate" xml:space="preserve">
-    <value>Rànwálọ́wọ́</value>
-  </data>
-  <data name="volunteer" xml:space="preserve">
-    <value>Darapọ̀ Mọ́ Wa</value>
-  </data>
-  <data name="logreg" xml:space="preserve">
-    <value>Forúkọ Sílẹ̀</value>
+    <comment>Top menu, link to the About page</comment>
   </data>
   <data name="contact" xml:space="preserve">
     <value>Kàn Sí Wa</value>
-  </data>
-  <data name="blog" xml:space="preserve">
-    <value>Búlọ́gì</value>
-  </data>
-  <data name="language" xml:space="preserve">
-    <value>Èdè</value>
+    <comment>Top menu, link to the Contact page</comment>
   </data>
   <data name="search-plchol" xml:space="preserve">
-    <value>Tẹ Orúkọ Yorùbá tó bá wù ẹ́ síbí kí o sì tẹ "Enter"</value>
-  </data>
-  <data name="jumbotron1" xml:space="preserve">
-    <value>Ó ju</value>
-  </data>
-  <data name="jumbotron2" xml:space="preserve">
-    <value>Orùkọ Yorùbá lọ tí a ní níbí</value>
-  </data>
-  <data name="kybtitle" xml:space="preserve">
-    <value>Tẹ ibí fún bọ́tìnì alámì</value>
-  </data>
-  <data name="adv-search" xml:space="preserve">
-    <value>Àwárí Ìjìnlẹ̀</value>
-  </data>
-  <data name="jumboh31" xml:space="preserve">
-    <value>Darapọ̀ mọ́ àwọn olùlò yókù láti fi orúkọ mìíràn kún-un</value>
-  </data>
-  <data name="jumboh32" xml:space="preserve">
-    <value>Fún wa ní orúkọ kan</value>
+    <value>Tẹ ọ̀rọ̀ Yorùbá tó bá wù ẹ́ síbí kí o sì tẹ "Enter"</value>
+    <comment>Search box placeholder (home and search pages)</comment>
   </data>
   <data name="latest-search" xml:space="preserve">
     <value>Àwárí Tuntun</value>
+    <comment>Home page, heading of the latest searches list</comment>
   </data>
   <data name="latest-add" xml:space="preserve">
     <value>Àfikún Tuntun</value>
+    <comment>Home page, heading of the latest additions list</comment>
   </data>
   <data name="most-popular" xml:space="preserve">
-    <value>Gbajúmọ̀ Orúkọ</value>
-  </data>
-  <data name="most-popular-names" xml:space="preserve">
-    <value>Àwọn Orúkọ Tó Gbajúmọ̀ Jù</value>
-  </data>
-  <data name="word-of-day" xml:space="preserve">
-    <value>Orúkọ Ojúmọ́</value>
-  </data>
-  <data name="play-sound" xml:space="preserve">
-    <value>Tẹ̀ láti gbọ́ ohùn</value>
-  </data>
-  <data name="submitby" xml:space="preserve">
-    <value>Ẹni tó fún wa ni</value>
-  </data>
-  <data name="pronunciation" xml:space="preserve">
-    <value>Sísọ síta</value>
-  </data>
-  <data name="share" xml:space="preserve">
-    <value>Fihànká</value>
-  </data>
-  <data name="improve-entry" xml:space="preserve">
-    <value>Tún orúkọ yìí ṣe</value>
-  </data>
-  <data name="meaningof" xml:space="preserve">
-    <value>Ìtumọọ</value>
-  </data>
-  <data name="extendedmeaningof" xml:space="preserve">
-    <value>Àwọn àlàyé mìíràn</value>
+    <value>Gbajúmọ̀ Ọ̀rọ̀</value>
+    <comment>Home page, heading of the most popular words list</comment>
   </data>
   <data name="topDefinition" xml:space="preserve">
     <value>Àkọ́kọ́ Ìtumọ̀</value>
-  </data>
-  <data name="storyof" xml:space="preserve">
-    <value>Ìtàn díẹ̀ nípa orúkọ yìí</value>
-  </data>
-  <data name="morphology" xml:space="preserve">
-    <value>Ìtúpalẹ̀ Mọ́fímù</value>
-  </data>
-  <data name="etymology" xml:space="preserve">
-    <value>Ìtumọ̀ ẹyọ-ẹyọ</value>
-  </data>
-  <data name="geolocation" xml:space="preserve">
-    <value>Agbègbè</value>
-  </data>
-  <data name="variants" xml:space="preserve">
-    <value>Irúurú</value>
-  </data>
-  <data name="see-also" xml:space="preserve">
-    <value>Ẹ tún wo</value>
-  </data>
-  <data name="entryfoundfor" xml:space="preserve">
-    <value>A rí àwọn orúkọ fún -</value>
-  </data>
-  <data name="commonin" xml:space="preserve">
-    <value>Ó pọ̀ ní</value>
-  </data>
-  <data name="number-of-names" xml:space="preserve">
-    <value>Iye àwọn orúkọ</value>
-  </data>
-  <data name="number-of-words" xml:space="preserve">
-    <value>Iye àwọn ọ̀rọ̀</value>
+    <comment>Multiple entries page, label before the main definition</comment>
   </data>
   <data name="words-starting-with" xml:space="preserve">
     <value>Àwọn ọ̀rọ̀ tí ó bẹ̀rẹ̀ pẹ̀lú</value>
-  </data>
-  <data name="word-listed-by-alphabets" xml:space="preserve">
-    <value>Awọn orúkọ tí a kọ ní A-B-D</value>
-  </data>
-  <data name="famous-persons" xml:space="preserve">
-    <value>Àwọn Ènìyàn Gbajúọ̀</value>
-  </data>
-  <data name="media-links" xml:space="preserve">
-    <value>Ibi tí a ti lè kà síi</value>
+    <comment>Alphabet page title and heading, followed by a letter</comment>
   </data>
   <data name="submitname-heading" xml:space="preserve">
-    <value>Fi orúkọ tuntun sílẹ̀</value>
+    <value>Fi ọ̀rọ̀ tuntun sílẹ̀</value>
+    <comment>Submit page, main heading</comment>
   </data>
   <data name="submitname-entername" xml:space="preserve">
-    <value>Tẹ orúkọ tuntun síbí</value>
+    <value>Tẹ ọ̀rọ̀ tuntun síbí</value>
+    <comment>Submit page, label above the word box</comment>
   </data>
   <data name="submitname-enternameplch" xml:space="preserve">
-    <value>Tẹ orúkọ tí a gbèrò ẹ síbí...</value>
+    <value>Enter suggested word here...</value>
+    <comment>Submit page, placeholder in the word box. Suggested Yorùbá: Tẹ ọ̀rọ̀ tí o dábàá síbí...</comment>
   </data>
   <data name="submitname-entermeaning" xml:space="preserve">
-    <value>Ti o bá mọ̀, jọ̀ọ́ sọ ìtumọ̀ àti/tàbí ìtàn nípa orúkọ yìí</value>
+    <value>If you know, please tell us the meaning and/or history of the word</value>
+    <comment>Submit page, label above the meaning box. Suggested Yorùbá: Tí o bá mọ̀, jọ̀ọ́ sọ ìtumọ̀ àti/tàbí ìtàn nípa ọ̀rọ̀ yìí</comment>
   </data>
   <data name="submitname-enterlocation" xml:space="preserve">
-    <value>Níbo lo ti gbọ́ tàbí tí wọ́n ti wọ́n ti fún ẹ lórúkọ yìí.</value>
+    <value>Where did you hear or learn this word?</value>
+    <comment>Submit page, label above the place/region choice. Suggested Yorùbá: Níbo lo ti gbọ́ tàbí kọ́ ọ̀rọ̀ yìí?</comment>
   </data>
   <data name="submitname-enteremail" xml:space="preserve">
-    <value>Àdírẹ́sì ímeèlì tí o fẹ́ ká ti sọ fún ẹ tí orúkọ yìí bá ti wọlé</value>
-  </data>
-  <data name="submitname-nameexists" xml:space="preserve">
-    <value>A ti ní orúkọ yìí tẹ́lẹ̀</value>
-  </data>
-  <data name="submitname-viewentry" xml:space="preserve">
-    <value>Wo Orúkọ</value>
-  </data>
-  <data name="improve-entry-help-us" xml:space="preserve">
-    <value>Báwa túnṣe</value>
-  </data>
-  <data name="improve-entry-sub-text" xml:space="preserve">
-    <value>Bóyá o ní ìtàn láti sọ nípa orúkọ yìí, fi ohun tí a bàjẹ́ kún-un, tàbí fẹ̀ẹ́ sí ìtumọ̀ kan.</value>
+    <value>Àdírẹ́sì ímeèlì tí o fẹ́ ká ti sọ fún ẹ tí ọ̀rọ̀ yìí bá ti wọlé</value>
+    <comment>Submit page, label above the email box</comment>
   </data>
   <data name="entry-not-found-no-match" xml:space="preserve">
-    <value>Háà! Kò sí orúkọ tó bá mu fún</value>
-  </data>
-  <data name="entry-not-found-suggest-text" xml:space="preserve">
-    <value>Ṣé o fẹ́ fi orúkọ yìí sílẹ̀ fún wa? Jọ̀ọ́ kún àwọn àlàyé tí ó wà níbí.</value>
+    <value>Háà! Kò sí ọ̀rọ̀ tó bá mu fún</value>
+    <comment>Search results, shown when nothing matches; followed by the searched word</comment>
   </data>
   <data name="entry-not-found-suggest-pretext" xml:space="preserve">
-    <value>Ṣé o fẹ́ fi orúkọ yìí sílẹ̀ fún wa?</value>
+    <value>Ṣé o fẹ́ fi ọ̀rọ̀ yìí sílẹ̀ fún wa?</value>
+    <comment>Search results, no match: question before the submission link</comment>
   </data>
   <data name="entry-not-found-similar-names" xml:space="preserve">
-    <value>Wò àwọn orúkọ tó lè jọ mọ́ níbí</value>
+    <value>Wò àwọn ọ̀rọ̀ tó lè jọ mọ́ níbí</value>
+    <comment>Search results, no match: heading of the similar words list</comment>
   </data>
   <data name="go-to-suggest-linktext" xml:space="preserve">
-    <value>Jọ̀ọ́ lọ sí ojú ewé fífi orúkọ sílẹ̀.</value>
+    <value>Jọ̀ọ́ lọ sí ojú ewé fífi ọ̀rọ̀ sílẹ̀.</value>
+    <comment>Search results, no match: link to the submit page</comment>
   </data>
   <data name="entry-not-found-minikeyb-text" xml:space="preserve">
     <value>Jọ̀ọ́ lo bọ́tìnì kéékèèké Yorùbá fún àwọn lẹ́tà tó ní àmì ohùn.</value>
-  </data>
-  <data name="join-the-team" xml:space="preserve">
-    <value>Darapọ̀ mọ́ ẹgbẹ́ wa</value>
-  </data>
-  <data name="amazing-team" xml:space="preserve">
-    <value>Ẹgbẹ́ Wa Tó Yàtọ̀</value>
-  </data>
-  <data name="what-is-yorubaname" xml:space="preserve">
-    <value>Kíni YorubaName.com</value>
-  </data>
-  <data name="how-to-use" xml:space="preserve">
-    <value>Bí a ṣe Ń Lo Atumọ̀-ède</value>
-  </data>
-  <data name="work-in-progress" xml:space="preserve">
-    <value>Àwọn Àtúnwò Ṣì Ń Lọ</value>
-  </data>
-  <data name="about-tone-mark" xml:space="preserve">
-    <value>Láti Fi Àmì Ohùn Tàbí Kí A Má Fi</value>
-  </data>
-  <data name="how-names-collected" xml:space="preserve">
-    <value>Bí a ṣe Ń Kójọ Àwọn Orúkọ</value>
-  </data>
-  <data name="about-tts" xml:space="preserve">
-    <value>Ohùn Ìtọ́ni: Gbígbọ́ Àwọn Orúkọ</value>
-  </data>
-  <data name="join-us-lex" xml:space="preserve">
-    <value>Darapọ̀ mọ́ wa gẹ́gẹ́ bí Òṣèròǹkọ́-ede!</value>
-  </data>
-  <data name="lets-build-together" xml:space="preserve">
-    <value>Jẹ́ ká kọ́ àkójọpọ̀ yìí papọ̀</value>
-  </data>
-  <data name="how-to-support" xml:space="preserve">
-    <value>Mo fẹ́ gbé yín ró ní ọ̀nà kan… ṣùgbọ́n báwo?</value>
-  </data>
-  <data name="contact-info" xml:space="preserve">
-    <value>Àlàyé Ìbánisọ̀rọ̀</value>
-  </data>
-  <data name="contact-info-preamble" xml:space="preserve">
-    <value>Ó rọrùn láti bá wa sọ̀rọ̀, bóyá ní ẹnu-ọnà tàbí nípa lẹ́tà.</value>
-  </data>
-  <data name="contact-info-email-preamble" xml:space="preserve">
-    <value>O lè fi ímeèlì ránṣẹ́ sí</value>
-  </data>
-  <data name="contact-info-contact-preamble" xml:space="preserve">
-    <value>Tàbí bẹ wa wò ní ọ́fíìsì wa ní YorubaName.com</value>
-  </data>
-  <data name="social-media" xml:space="preserve">
-    <value>Tẹ̀lé wa lórí Ìbánisọ̀rọ̀ Àwùjọ</value>
-  </data>
-  <data name="error-page-not-found" xml:space="preserve">
-    <value>Háà. Ṣé o ṣe déédé nípa ọ̀nà náà?</value>
-  </data>
-  <data name="error-message1" xml:space="preserve">
-    <value>Ó dàbí ẹni pé a kò rí ohun tí o wá, tàbí wọ́n ti gbé e kúrò.</value>
-  </data>
-  <data name="error-message2" xml:space="preserve">
-    <value>Kí ló dé tí o kò tẹ ibí láti padà sí &lt;a href="/" style="color:#0e5264; text-decoration:underline"&gt;ojú-ewé àkọ́kọ́&lt;/a&gt; láti ṣàwárí àwọn orúkọ Yorùbá míràn?</value>
-  </data>
-  <data name="oni-message" xml:space="preserve">
-    <value>Èrò ìyalẹ́nu tí yóó mú kí àṣà Yorùbá wà láààyè. Mo fi gbogbo agbára mi gbé ìgbésẹ̀ náà ró.</value>
-  </data>
-  <data name="key-supporters" xml:space="preserve">
-    <value>Àwọn tó ṣe pàtàkì fún wa</value>
-  </data>
-  <data name="yoruba-word-dictionary" xml:space="preserve">
-    <value>Atumọ̀-ède Orúkọ Yorùbá</value>
-  </data>
-  <data name="yoruba-word-newsletter" xml:space="preserve">
-    <value>Ìwé Ìròyìn YorubaName</value>
-  </data>
-  <data name="follow-update" xml:space="preserve">
-    <value>Tẹ̀lé wa lẹ́yìn ọ̀nà fún àwọn ìròyìn àkànṣe, ẹ̀bùn ọ̀fẹ́, àwọn ọ̀nà, irinṣẹ́ òṣèròǹkọ́-ede, àti àwọn ìmúdójúiwọ̀n pàtàkì míràn nípa atumọ̀-ède yìí.</value>
-  </data>
-  <data name="enter-your-email" xml:space="preserve">
-    <value>Tẹ ímeèlì rẹ síbí</value>
+    <comment>Submit page, hint about the tone-mark keyboard</comment>
   </data>
   <data name="english-translation" xml:space="preserve">
     <value>Ìtumọ̀ Gẹ̀ẹ́sì</value>
-  </data>
-  <data name="other-definitions" xml:space="preserve">
-    <value>Àwọn Ìtumọ̀ Míràn</value>
-  </data>
-  <data name="example" xml:space="preserve">
-    <value>Àpẹẹrẹ</value>
+    <comment>Multiple entries page, label before the English translation</comment>
   </data>
   <data name="would-you-like-to-add" xml:space="preserve">
-    <value>Ṣé O Fẹ́ Fi Sí Atumọ̀-ède Náà?</value>
+    <value>Ṣé O Fẹ́ Fi Sí Atúmọ̀-èdè Náà?</value>
+    <comment>Home page, heading of the add-a-word box</comment>
   </data>
   <data name="appreciate-input" xml:space="preserve">
-    <value>A yóò mọ́rírì fún ìdáhùn yín bí a ṣe ń gbìyànjú láti mú atumọ̀-ède yìí jẹ́ kí ó pọ̀ sí i</value>
+    <value>A yóò mọ́rírì fún ìdáhùn yín bí a ṣe ń gbìyànjú láti mú atúmọ̀-èdè yìí jẹ́ kí ó pọ̀ sí i</value>
+    <comment>Home page, text in the add-a-word box</comment>
   </data>
   <data name="add-to-dictionary" xml:space="preserve">
-    <value>Fi Sí Atumọ̀-ède</value>
+    <value>Fi Sí Atúmọ̀-èdè</value>
+    <comment>Home page, button that opens the submit page</comment>
   </data>
-  <data name="frequently-asked-questions" xml:space="preserve">
-    <value>Àwọn Ìbéèrè Tí A Máa Ń Béèrè</value>
+  <data name="faqs" xml:space="preserve">
+    <value>FAQs</value>
+    <comment>Top menu, link to the FAQ page</comment>
   </data>
-  <data name="how-do-you-get-words" xml:space="preserve">
-    <value>a. Báwo ni ẹ ṣe ń rí àwọn ọ̀rọ̀?</value>
+  <data name="stay-updated" xml:space="preserve">
+    <value>Stay updated with our latest</value>
+    <comment>Footer, newsletter text</comment>
   </data>
-  <data name="how-do-you-verify" xml:space="preserve">
-    <value>b. Báwo ni ẹ ṣe ń ṣàyẹ̀wò àwọn ọ̀rọ̀?</value>
+  <data name="enter-email" xml:space="preserve">
+    <value>Enter Email</value>
+    <comment>Footer, placeholder in the newsletter email box</comment>
   </data>
-  <data name="faq-answer-1" xml:space="preserve">
-    <value>Lorem ipsum lorem ipsum lorem ipsum lore edr erwt aer arew are a. Lorem ipsum lorem ipsum lorem ipsum lore edr erwt aer arew are a. Lorem ipsum lorem ipsum lorem ipsum lore edr erwt aer arew are a</value>
+  <data name="follow-us" xml:space="preserve">
+    <value>Follow Us</value>
+    <comment>Footer, social links heading</comment>
   </data>
-  <data name="faq-answer-2" xml:space="preserve">
-    <value>Lorem ipsum lorem ipsum lorem ipsum lore edr erwt aer arew are a. Lorem ipsum lorem ipsum lorem ipsum lore edr erwt aer arew are a. Lorem ipsum lorem ipsum lorem ipsum lore edr erwt aer arew are a</value>
+  <data name="we-are-social" xml:space="preserve">
+    <value>We are social</value>
+    <comment>Footer, text under the social links heading</comment>
   </data>
-  <data name="read-more" xml:space="preserve">
-    <value>Kà Síi</value>
+  <data name="newsletter" xml:space="preserve">
+    <value>Newsletter</value>
+    <comment>Footer, newsletter heading</comment>
   </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="faqs" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
-  </data>
-  <data name="stay-updated" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
-  </data>
-  <data name="enter-email" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
-  </data>
-  <data name="follow-us" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
-  </data>
-  <data name="we-are-social" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
-  </data>
-  <data name="newsletter" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
-  </data>
-  <data name="about-us" type="System.Resources.ResXNullRef, System.Windows.Forms">
-    <value />
+  <data name="about-us" xml:space="preserve">
+    <value>About Us</value>
+    <comment>Footer, heading of the about text</comment>
   </data>
   <data name="terms-of-use" xml:space="preserve">
     <value>Terms of Use</value>
+    <comment>Footer, link to the Terms of Use page</comment>
+  </data>
+  <data name="word-count-tagline" xml:space="preserve">
+    <value>Over {0} {1} words and growing...</value>
+    <comment>Social preview description (og/twitter), {0} = word count, {1} = language name</comment>
   </data>
 </root>
