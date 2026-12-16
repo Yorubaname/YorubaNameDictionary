@@ -445,4 +445,88 @@
     <value>Word was submitted successfully. Thank you.</value>
     <comment>Add a word page: message shown after a word is sent.</comment>
   </data>
+  <data name="about.intro" xml:space="preserve">
+    <value>YorubaWord.com is a multimedia dictionary project of the Yoruba Names Project. It will be the first free, open, crowdsourced, multimedia, and monolingual lexical dictionary of Yorùbá language on the internet, aimed at helping to better document the language for the use of learners, students, and native speakers across the world, but also to improve the presence of Yorùbá on the internet generally as a way to help it survive into the next century.</value>
+    <comment>About page: first paragraph.</comment>
+  </data>
+  <data name="about.monolingual" xml:space="preserve">
+    <value>That this dictionary is monolingual means that it is not a translation dictionary with only direct equivalents in English.</value>
+    <comment>About page: second paragraph.</comment>
+  </data>
+  <data name="about.aim" xml:space="preserve">
+    <value>Our aim for creating it is to create a place to better understand the meaning, examples, sounds, context, and geolocation of all words used in the Yorùbá language.</value>
+    <comment>About page: third paragraph.</comment>
+  </data>
+  <data name="about.read-more" xml:space="preserve">
+    <value>Read more about the Yorùbá Names Project {0} and check out our earlier project at {1}.</value>
+    <comment>About page: last line; {0} is the link 'here' (about.read-more-link) to Wikipedia, {1} the link YorubaName.com.</comment>
+  </data>
+  <data name="about.read-more-link" xml:space="preserve">
+    <value>here</value>
+    <comment>About page, last line: text of the link to the Wikipedia article about the Yorùbá Names Project.</comment>
+  </data>
+  <data name="contact.phone" xml:space="preserve">
+    <value>Phone</value>
+    <comment>Contact page: heading above the phone number.</comment>
+  </data>
+  <data name="contact.address" xml:space="preserve">
+    <value>Address</value>
+    <comment>Contact page: heading above the postal address.</comment>
+  </data>
+  <data name="contact.email" xml:space="preserve">
+    <value>Email</value>
+    <comment>Contact page: heading above the email address.</comment>
+  </data>
+  <data name="contact.your-name" xml:space="preserve">
+    <value>Your Name</value>
+    <comment>Contact page: hint inside the name box of the message form.</comment>
+  </data>
+  <data name="contact.your-email" xml:space="preserve">
+    <value>Your Email</value>
+    <comment>Contact page: hint inside the email box of the message form.</comment>
+  </data>
+  <data name="contact.your-message" xml:space="preserve">
+    <value>Your Message</value>
+    <comment>Contact page: hint inside the message box.</comment>
+  </data>
+  <data name="terms.title" xml:space="preserve">
+    <value>Terms of Use</value>
+    <comment>Terms of Use page: browser tab title. The page body stays in English for now.</comment>
+  </data>
+  <data name="submit.part-of-speech" xml:space="preserve">
+    <value>Part of speech:</value>
+    <comment>Add a word page: label of the part-of-speech list.</comment>
+  </data>
+  <data name="submit.select-part-of-speech" xml:space="preserve">
+    <value>Select part of speech</value>
+    <comment>Add a word page: first, empty choice in the part-of-speech list.</comment>
+  </data>
+  <data name="submit.email-placeholder" xml:space="preserve">
+    <value>Your email (optional)</value>
+    <comment>Add a word page: hint inside the email box.</comment>
+  </data>
+  <data name="submit.button" xml:space="preserve">
+    <value>Submit New Word</value>
+    <comment>Add a word page: the button that sends the form.</comment>
+  </data>
+  <data name="submit.success" xml:space="preserve">
+    <value>Thank you! Your word has been submitted for review.</value>
+    <comment>Add a word page: green message after a word is sent.</comment>
+  </data>
+  <data name="submit.error-required" xml:space="preserve">
+    <value>Please complete all required fields and try again.</value>
+    <comment>Add a word page: red message when a required box is empty.</comment>
+  </data>
+  <data name="submit.error-part-of-speech" xml:space="preserve">
+    <value>Please select a valid part of speech.</value>
+    <comment>Add a word page: red message when no valid part of speech was chosen.</comment>
+  </data>
+  <data name="submit.error-duplicate" xml:space="preserve">
+    <value>'{0}' already exists in the dictionary or has already been submitted for review.</value>
+    <comment>Add a word page: red message when the word is already there; {0} is the word.</comment>
+  </data>
+  <data name="submit.error-generic" xml:space="preserve">
+    <value>Something went wrong submitting your word. Please try again.</value>
+    <comment>Add a word page: red message when sending fails for another reason.</comment>
+  </data>
 </root>
