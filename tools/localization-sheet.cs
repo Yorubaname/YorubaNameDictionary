@@ -180,11 +180,10 @@ static class Commands
         "2. Columns A to F tell you which text it is, where it appears on the site, the English, and any Yorùbá the site already shows. Please don't change, delete or move these columns or any rows.",
         "3. Write your Yorùbá in the column \"New Yorùbá translation\". If you're happy with the text the site already shows, leave that box empty. Empty boxes are skipped.",
         "4. A few rows have a \"Suggested Yorùbá\". Use it, change it, or ignore it. It is only used if you write it in \"New Yorùbá translation\".",
-        "5. Use full tone marks.",
-        "6. Some texts contain {0}, {1} and so on. The website replaces each one with a word, a date, a number or a link. Keep each one exactly as written, and move it to wherever the sentence needs it.\n\nFor example: \n- the English \"Definition of {0}\" shows on the site as \"Definition of ààfin\"; \n- in Yorùbá, \"Ìtumọ̀ {0}\" would show as \"Ìtumọ̀ ààfin\".\n\nDon't type any other curly brackets { }.",
-        "7. If something is unclear, write a note in \"Notes for the developer\".",
-        "8. You don't need to download or send anything. Work in this sheet, a bit at a time if you like. Whenever a batch is ready, add a comment on the task and tag Hafiz (type @Hafiz and pick his name), so he knows to put it on the website.",
-        "9. The Terms of Use page is not included yet.",
+        "5. Some texts contain {0}, {1} and so on. The website replaces each one with a word, a date, a number or a link. Keep each one exactly as written, and move it to wherever the sentence needs it.\n\nFor example: \n- the English \"Definition of {0}\" shows on the site as \"Definition of ààfin\"; \n- in Yorùbá, \"Ìtumọ̀ {0}\" would show as \"Ìtumọ̀ ààfin\".\n\nDon't type any other curly brackets { }.",
+        "6. If something is unclear, write a note in \"Notes for the developer\".",
+        "7. You don't need to download or send anything. Work in this sheet, a bit at a time if you like. Whenever a batch is ready, add a comment on the task and tag me, so I can put it on the website.",
+        "8. The Terms of Use page is not included yet.",
     ];
 
     public static int Export(string resources, string? output)
