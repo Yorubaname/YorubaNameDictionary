@@ -505,7 +505,7 @@ static class SelfTest
                 Check(ws.Cell(2, 7).Style.Protection.Locked, "the suggestion column is locked");
                 var info = string.Join("\n", wb.Worksheet("Instructions").Column(1).CellsUsed().Select(c => c.GetString()));
                 Check(!info.Contains("send the file back") && !info.Contains("attached"), "instructions are for a shared sheet");
-                Check(info.Contains("Suggested Yorùbá") && info.Contains("Ìtumọ̀ {0}") && info.Contains("@Hafiz"), "instructions cover suggestions, a placeholder example and tagging Hafiz");
+                Check(info.Contains("Suggested Yorùbá") && info.Contains("Ìtumọ̀ {0}") && info.Contains("Whenever a batch is ready, add a comment on the task and tag me"), "instructions cover suggestions, a placeholder example and batch notifications");
                 Check(ws.Cell(2, 5).Style.Protection.Locked && ws.Cell(2, 1).Style.Protection.Locked, "key and English are locked");
             }
 
