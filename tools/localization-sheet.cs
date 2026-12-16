@@ -223,6 +223,9 @@ static class Commands
 
     static readonly Regex Placeholder = new(@"\{\d+\}", RegexOptions.Compiled);
 
+    // Any { or } left once the {n} placeholders are removed makes string.Format throw.
+    static bool HasStrayBrace(string s) => Placeholder.Replace(s, "").IndexOfAny(['{', '}']) >= 0;
+
     static string Placeholders(string? s) =>
         string.Join(",", Placeholder.Matches(s ?? "").Select(m => m.Value).Distinct().Order(StringComparer.Ordinal));
 
@@ -255,12 +258,14 @@ static class Commands
 
             string? reason =
                 !english.ContainsKey(key) ? "unknown key" :
-                !seen.Add(key) ? "key appears more than once" :
+                seen.Contains(key) ? "key appears more than once" :
                 value.Contains('<') || value.Contains('>') ? "contains < or > (markup is not allowed)" :
+                HasStrayBrace(value) ? "contains a { or } that is not part of a placeholder such as {0}" :
                 Placeholders(value) != Placeholders(english[key]) ? $"placeholders differ from the English ({Placeholders(english[key])})" :
                 !yo.ContainsKey(key) ? "key missing from the Yorùbá file" :
                 null;
             if (reason is not null) { rejected.Add($"row {row.RowNumber()} {key}: {reason}"); continue; }
+            seen.Add(key);
 
             if (yo[key].Value == value && !yo[key].NullRef) { unchanged++; continue; }
             updated++;
@@ -286,6 +291,12 @@ static class Commands
         var yoKeys = yo.Select(e => e.Key).ToHashSet();
         problems.AddRange(enKeys.Except(yoKeys).Select(k => $"{YoFile}: missing {k}"));
         problems.AddRange(yoKeys.Except(enKeys).Select(k => $"{YoFile}: {k} is not in {EnFile}"));
+        foreach (var (name, list) in new[] { (EnFile, en), (YoFile, yo) })
+            foreach (var e in list.Where(e => !e.NullRef && !string.IsNullOrEmpty(e.Value)))
+            {
+                try { _ = string.Format(e.Value!, new object[10]); }
+                catch (FormatException) { problems.Add($"{name}: {e.Key} has a {{ or }} that is not a placeholder"); }
+            }
         foreach (var p in problems) Console.WriteLine(p);
         Console.WriteLine(problems.Count == 0 ? $"verify: {enKeys.Count} keys ok" : $"verify: {problems.Count} problems");
         return problems.Count == 0 ? 0 : 1;
@@ -503,6 +514,21 @@ static class SelfTest
             Check(Quiet(() => Commands.Import(bad, res, checkOnly: false)) == 1, "bad rows exit 1");
             Check(File.ReadAllBytes(Path.Combine(res, "Messages.yo.resx")).SequenceEqual(yoBytes), "bad rows change nothing");
 
+            // import: a stray brace would make string.Format throw on every page, so it is rejected
+            var braces = Path.Combine(root, "braces.xlsx");
+            using (var wb = Fill(book, new() { ["a"] = "Báwo {0} {" })) wb.SaveAs(braces);
+            yoBytes = File.ReadAllBytes(Path.Combine(res, "Messages.yo.resx"));
+            Check(Quiet(() => Commands.Import(braces, res, checkOnly: false)) == 1, "a stray { is rejected");
+            using (var wb = Fill(book, new() { ["a"] = "Báwo {0} }" })) wb.SaveAs(braces);
+            Check(Quiet(() => Commands.Import(braces, res, checkOnly: false)) == 1, "a stray } is rejected");
+            Check(File.ReadAllBytes(Path.Combine(res, "Messages.yo.resx")).SequenceEqual(yoBytes), "stray braces change nothing");
+
+            // import: a rejected row does not block a later valid row for the same key
+            var retry = Path.Combine(root, "retry.xlsx");
+            using (var wb = Fill(book, new() { ["a"] = "Báwo {1}" }, ("a", "Ẹ n lẹ {0}"))) wb.SaveAs(retry);
+            Quiet(() => Commands.Import(retry, res, checkOnly: false));
+            Check(YoValue(res, "a") == "Ẹ n lẹ {0}", "a later valid row for a rejected key is imported");
+
             // import: rows shuffled and one deleted still match by key
             var shuffled = Path.Combine(root, "shuffled.xlsx");
             using (var src = new XLWorkbook(book))
@@ -516,12 +542,16 @@ static class SelfTest
                 wb.SaveAs(shuffled);
             }
             Check(Quiet(() => Commands.Import(shuffled, res, checkOnly: false)) == 0, "shuffled import exits 0");
-            Check(YoValue(res, "b") == "Ó dìgbà" && YoValue(res, "a") == "Báwo {0}", "shuffled import matches by key");
+            Check(YoValue(res, "b") == "Ó dìgbà" && YoValue(res, "a") == "Ẹ n lẹ {0}", "shuffled import matches by key");
 
             // verify
             Check(Quiet(() => Commands.Verify(Fixture(Path.Combine(root, "v1")))) == 0, "verify passes on matching files");
             Check(Quiet(() => Commands.Verify(Fixture(Path.Combine(root, "v2"), yoMissingB: true))) == 1, "verify fails on a missing key");
             Check(Quiet(() => Commands.Verify(Fixture(Path.Combine(root, "v3"), yoEmptyB: true))) == 1, "verify fails on an empty value");
+            var v4 = Fixture(Path.Combine(root, "v4"));
+            var v4yo = Path.Combine(v4, "Messages.yo.resx");
+            File.WriteAllText(v4yo, File.ReadAllText(v4yo).Replace("Ẹ kú {0}", "Ẹ kú {0} {"));
+            Check(Quiet(() => Commands.Verify(v4)) == 1, "verify fails on a value string.Format cannot use");
 
             // audit
             var page = Path.Combine(root, "Page.cshtml");
