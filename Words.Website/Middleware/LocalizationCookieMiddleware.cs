@@ -32,7 +32,11 @@ namespace Words.Website.Middleware
 
             context.Response.OnStarting(() =>
             {
-                context.Response.Headers.CacheControl = "private";
+                // Keep stronger directives such as antiforgery's "no-cache, no-store"; only "public" must go.
+                var existing = context.Response.Headers.CacheControl.ToString()
+                    .Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+                    .Where(d => !d.Equals("public", StringComparison.OrdinalIgnoreCase) && !d.Equals("private", StringComparison.OrdinalIgnoreCase));
+                context.Response.Headers.CacheControl = string.Join(", ", existing.Prepend("private"));
                 context.Response.Headers.Append("Vary", "Cookie");
                 return Task.CompletedTask;
             });
