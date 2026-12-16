@@ -13,6 +13,8 @@
     var groups = DefinitionGrouper.Group(Model.Word.Definitions ?? []);
     var hasSeveralPartsOfSpeech = groups.Count > 1;
     string PosName(PartOfSpeechGroup group) => group.PartOfSpeech?.ToString() ?? Localizer["entry.pos-other"].Value;
+    // The anchor stays the same in every language; only the label is translated.
+    string PosAnchor(PartOfSpeechGroup group) => "pos-" + (group.PartOfSpeech?.ToString() ?? "other");
     Func<object?, IHtmlContent> headingWord = @<em>@Model.Word.Word&nbsp;</em>;
     IHtmlContent DateHtml(DateTime date) => new HtmlString($"<strong>{HtmlEncoder.Default.Encode(date.ToString("MMMM dd, yyyy"))}</strong>");
 }
@@ -51,11 +53,11 @@
                             <span class="fl pos-chips">
                                 @foreach (var group in groups.Take(3))
                                 {
-                                    <a class="pos-chip" href="#pos-@PosName(group)" title="@Localizer["entry.part-of-speech-named", PosName(group)]">@PosName(group)</a>
+                                    <a class="pos-chip" href="#@PosAnchor(group)" title="@Localizer["entry.part-of-speech-named", PosName(group)]">@PosName(group)</a>
                                 }
                                 @if (groups.Count > 3)
                                 {
-                                    <a class="pos-chip" href="#pos-@PosName(groups[3])" title="@Localizer["entry.more-pos", string.Join(", ", groups.Skip(3).Select(PosName))]">+@(groups.Count - 3)</a>
+                                    <a class="pos-chip" href="#@PosAnchor(groups[3])" title="@Localizer["entry.more-pos", string.Join(", ", groups.Skip(3).Select(PosName))]">+@(groups.Count - 3)</a>
                                 }
                             </span>
                         }
@@ -205,7 +207,7 @@
 
                         @foreach (var group in groups)
                         {
-                            <div class="pos-section" id="@(hasSeveralPartsOfSpeech ? "pos-" + PosName(group) : null)">
+                            <div class="pos-section" id="@(hasSeveralPartsOfSpeech ? PosAnchor(group) : null)">
                             @if (hasSeveralPartsOfSpeech)
                             {
                                 <h3 class="pos-head">@PosName(group)</h3>
