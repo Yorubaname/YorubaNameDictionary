@@ -249,4 +249,8 @@
     <value>Over {0} {1} words and growing...</value>
     <comment>Social preview description (og/twitter), {0} = word count, {1} = language name</comment>
   </data>
+  <data name="layout.language" xml:space="preserve">
+    <value>Language</value>
+    <comment>Top strip: accessible name of the English | Yorùbá language switch (read by screen readers).</comment>
+  </data>
 </root>

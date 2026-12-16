@@ -117,8 +117,8 @@ header {
 
 .universal-nav .container {
 	display: flex;
+	align-items: center;
 	flex-wrap: nowrap;
-	overflow-x: auto;
 	white-space: nowrap;
 	-webkit-overflow-scrolling: touch;
 	justify-content: flex-end;
@@ -127,6 +127,10 @@ header {
 .universal-nav-links {
 	display: flex;
 	flex-wrap: nowrap;
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-x: auto;
+	justify-content: flex-end;
 }
 
 .universal-nav a {
@@ -142,6 +146,54 @@ header {
 
 .universal-nav a.current-site {
 	border-bottom: 2px solid #20538d;
+}
+
+/* English | Yoruba switch, pinned at the right of the top strip (YDICT-76) */
+.lang-switch {
+	flex: none;
+	display: flex;
+	margin-left: 10px;
+	border: 1px solid #444;
+	border-radius: 3px;
+	overflow: hidden;
+}
+
+.universal-nav .lang-switch a {
+	display: inline-flex;
+	align-items: center;
+	margin: 0;
+	padding: 2px 10px;
+	color: #ccc;
+	border-bottom: 0;
+}
+
+.universal-nav .lang-switch a:hover {
+	color: #fff;
+	text-decoration: none;
+}
+
+.universal-nav .lang-switch a.active {
+	background-color: #20538d;
+	color: #fff;
+}
+
+.lang-switch .lang-short {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.lang-switch .lang-long {
+		display: none;
+	}
+
+	.lang-switch .lang-short {
+		display: inline;
+	}
+
+	.universal-nav .lang-switch a {
+		min-height: 44px;
+		padding: 0 12px;
+	}
 }
 
 .navbar {
@@ -179,8 +231,11 @@ header .container img.logo {
 
 @media (max-width: 991px) {
 	.universal-nav .container {
-		justify-content: flex-start;
 		padding-left: 15px;
+	}
+
+	.universal-nav-links {
+		justify-content: flex-start;
 	}
 }
 

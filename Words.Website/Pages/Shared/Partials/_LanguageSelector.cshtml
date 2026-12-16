@@ -1,0 +1,19 @@
+@using Words.Website.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
+@using Words.Website.Utilities
+@{
+    var current = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var options = new[]
+    {
+        (Code: "en", Long: "English", Short: "EN"),
+        (Code: "yo", Long: "Yorùbá", Short: "YOR"),
+    };
+}
+<div class="lang-switch" role="group" aria-label="@Localizer["layout.language"]">
+    @foreach (var option in options)
+    {
+        var isCurrent = option.Code == current;
+        <a href="@LanguageLinks.UrlFor(Context.Request, option.Code)" lang="@option.Code" aria-label="@option.Long"
+           class="@(isCurrent ? "active" : null)" aria-current="@(isCurrent ? "true" : null)"><span class="lang-long">@option.Long</span><span class="lang-short">@option.Short</span></a>
+    }
+</div>
