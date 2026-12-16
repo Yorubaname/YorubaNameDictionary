@@ -148,6 +148,11 @@ header {
 	border-bottom: 2px solid #20538d;
 }
 
+/* FAQ: button names inside answers look like the buttons they name (YDICT-76) */
+.faq-button-label {
+	text-transform: uppercase;
+}
+
 /* English | Yoruba switch, pinned at the right of the top strip (YDICT-76) */
 .lang-switch {
 	flex: none;

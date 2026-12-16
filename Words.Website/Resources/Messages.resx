@@ -529,4 +529,128 @@
     <value>Something went wrong submitting your word. Please try again.</value>
     <comment>Add a word page: red message when sending fails for another reason.</comment>
   </data>
+  <data name="faq.title" xml:space="preserve">
+    <value>Frequently Asked Questions</value>
+    <comment>FAQ page: main heading and browser tab title.</comment>
+  </data>
+  <data name="faq.about.heading" xml:space="preserve">
+    <value>About the dictionary</value>
+    <comment>FAQ page: heading of the "About the dictionary" group of questions.</comment>
+  </data>
+  <data name="faq.using.heading" xml:space="preserve">
+    <value>Using the site</value>
+    <comment>FAQ page: heading of the "Using the site" group of questions.</comment>
+  </data>
+  <data name="faq.help.heading" xml:space="preserve">
+    <value>How you can help</value>
+    <comment>FAQ page: heading of the "How you can help" group of questions.</comment>
+  </data>
+  <data name="faq.what-is.q" xml:space="preserve">
+    <value>What is YorubaWord.com?</value>
+    <comment>FAQ page: question 1.</comment>
+  </data>
+  <data name="faq.what-is.a" xml:space="preserve">
+    <value>YorubaWord.com is an online dictionary of Yorùbá. Every word is explained in Yorùbá, with English added for those who need it. It is free for everyone.</value>
+    <comment>FAQ page: answer to question 1.</comment>
+  </data>
+  <data name="faq.yoruba-first.q" xml:space="preserve">
+    <value>Why do the definitions come in Yorùbá first?</value>
+    <comment>FAQ page: question 2.</comment>
+  </data>
+  <data name="faq.yoruba-first.a" xml:space="preserve">
+    <value>Most Yorùbá dictionaries since 1843 were written for English speakers. We want Yorùbá speakers to look up words in their own language and read the meaning in their own language.</value>
+    <comment>FAQ page: answer to question 2.</comment>
+  </data>
+  <data name="faq.who-writes.q" xml:space="preserve">
+    <value>Who writes the entries?</value>
+    <comment>FAQ page: question 3.</comment>
+  </data>
+  <data name="faq.who-writes.a" xml:space="preserve">
+    <value>A team of volunteer lexicographers who know Yorùbá well. An editor checks every entry before it goes public.</value>
+    <comment>FAQ page: answer to question 3.</comment>
+  </data>
+  <data name="faq.who-runs.q" xml:space="preserve">
+    <value>Who runs YorubaWord.com?</value>
+    <comment>FAQ page: question 4.</comment>
+  </data>
+  <data name="faq.who-runs.a" xml:space="preserve">
+    <value>The Yorùbá Names Lexicography Initiative, a non-profit registered in Nigeria. The same team runs YorubaName.com, IgboNames.com, YorubaLyrics.com, and TTSYoruba.com.</value>
+    <comment>FAQ page: answer to question 4.</comment>
+  </data>
+  <data name="faq.see-english.q" xml:space="preserve">
+    <value>How do I see the English?</value>
+    <comment>FAQ page: question 5.</comment>
+  </data>
+  <data name="faq.see-english.a" xml:space="preserve">
+    <value>Click {0} on any word page. Click {1} to switch back.</value>
+    <comment>FAQ page: answer to question 5. Keep {0}/{1}: they show the word page's button labels.</comment>
+  </data>
+  <data name="faq.missing-word.q" xml:space="preserve">
+    <value>I searched for a word and couldn't find it.</value>
+    <comment>FAQ page: question 6.</comment>
+  </data>
+  <data name="faq.missing-word.a" xml:space="preserve">
+    <value>Thousands of words are still being worked on, and we add more all the time. If a word is missing, please suggest it (see below).</value>
+    <comment>FAQ page: answer to question 6.</comment>
+  </data>
+  <data name="faq.pronunciation.q" xml:space="preserve">
+    <value>How do I hear how a word is pronounced?</value>
+    <comment>FAQ page: question 7.</comment>
+  </data>
+  <data name="faq.pronunciation.a" xml:space="preserve">
+    <value>Every published word has audio. It is made by our TTSYoruba speech engine, which reads the word's tone marks. The voice is computer-made, not a recording of a person.</value>
+    <comment>FAQ page: answer to question 7.</comment>
+  </data>
+  <data name="faq.place-names.q" xml:space="preserve">
+    <value>What do “General”, “Ekiti” and the other place names mean?</value>
+    <comment>FAQ page: question 8.</comment>
+  </data>
+  <data name="faq.place-names.a" xml:space="preserve">
+    <value>They show where the word is mostly used. “General” means it is used across Yorùbáland. A place name, such as Ekiti or Eko, means the word belongs mainly to that area.</value>
+    <comment>FAQ page: answer to question 8.</comment>
+  </data>
+  <data name="faq.keyboard.q" xml:space="preserve">
+    <value>How do I type Yorùbá tone marks?</value>
+    <comment>FAQ page: question 9.</comment>
+  </data>
+  <data name="faq.keyboard.a" xml:space="preserve">
+    <value>Use the {0} keyboard. It is available for Mac and Windows at WriteYoruba.com.</value>
+    <comment>FAQ page: answer to question 9. {0} is the link to the WriteYoruba keyboard (faq.keyboard.link).</comment>
+  </data>
+  <data name="faq.suggest.q" xml:space="preserve">
+    <value>Can I suggest a new word?</value>
+    <comment>FAQ page: question 10.</comment>
+  </data>
+  <data name="faq.suggest.a" xml:space="preserve">
+    <value>Yes. Use the {0} button on the homepage. Give the word, where it is used, and your email address. Our editors will review it before it goes into the dictionary.</value>
+    <comment>FAQ page: answer to question 10. {0} is the Add to Dictionary button label, linked to the Add a word page.</comment>
+  </data>
+  <data name="faq.mistake.q" xml:space="preserve">
+    <value>I found a mistake. What should I do?</value>
+    <comment>FAQ page: question 11.</comment>
+  </data>
+  <data name="faq.mistake.a" xml:space="preserve">
+    <value>Thank you for spotting it! Use the {0} button on that word's page to tell us. Wrong tone marks, incomplete meanings, or examples that don't fit: we want to hear about all of them.</value>
+    <comment>FAQ page: answer to question 11. {0} is the Submit Message button label from the word page.</comment>
+  </data>
+  <data name="faq.join.q" xml:space="preserve">
+    <value>Can I join the team?</value>
+    <comment>FAQ page: question 12.</comment>
+  </data>
+  <data name="faq.join.a" xml:space="preserve">
+    <value>Yes. We are looking for people who know Yorùbá well and can tone-mark accurately. Email {0} with “Volunteering” in the subject line.</value>
+    <comment>FAQ page: answer to question 12. {0} is the email address link.</comment>
+  </data>
+  <data name="faq.learn.q" xml:space="preserve">
+    <value>How else can you help me learn Yorùbá?</value>
+    <comment>FAQ page: question 13.</comment>
+  </data>
+  <data name="faq.learn.a" xml:space="preserve">
+    <value>Please go to {0} to use the 90-minute audiobook we created to learn Yorùbá in four languages: English, French, Portuguese, and Spanish.</value>
+    <comment>FAQ page: answer to question 13. {0} is the link to Yorùbá Melody.</comment>
+  </data>
+  <data name="faq.keyboard.link" xml:space="preserve">
+    <value>WriteYoruba</value>
+    <comment>FAQ page, answer about typing tone marks: text of the link to the WriteYoruba keyboard.</comment>
+  </data>
 </root>

@@ -529,4 +529,128 @@
     <value>Something went wrong submitting your word. Please try again.</value>
     <comment>Add a word page: red message when sending fails for another reason.</comment>
   </data>
+  <data name="faq.title" xml:space="preserve">
+    <value>Frequently Asked Questions</value>
+    <comment>FAQ page: main heading and browser tab title.</comment>
+  </data>
+  <data name="faq.about.heading" xml:space="preserve">
+    <value>Nípa atúmọ̀-èdè yìí</value>
+    <comment>FAQ page: heading of the "About the dictionary" group of questions.</comment>
+  </data>
+  <data name="faq.using.heading" xml:space="preserve">
+    <value>Bí a ṣe ń lo àtẹ náà</value>
+    <comment>FAQ page: heading of the "Using the site" group of questions.</comment>
+  </data>
+  <data name="faq.help.heading" xml:space="preserve">
+    <value>Bí o ṣe lè ràn wá lọ́wọ́</value>
+    <comment>FAQ page: heading of the "How you can help" group of questions.</comment>
+  </data>
+  <data name="faq.what-is.q" xml:space="preserve">
+    <value>Kí ni YorubaWord.com?</value>
+    <comment>FAQ page: question 1.</comment>
+  </data>
+  <data name="faq.what-is.a" xml:space="preserve">
+    <value>YorubaWord.com jẹ́ atúmọ̀-èdè Yorùbá lórí ẹ̀rọ ayélujára. Èdè Yorùbá la fi ń ṣàlàyé ọ̀rọ̀ kọ̀ọ̀kan, a sì ń fi Gẹ̀ẹ́sì kún un fún àwọn tó bá nílò rẹ̀. Ọ̀fẹ́ ni fún gbogbo ènìyàn.</value>
+    <comment>FAQ page: answer to question 1.</comment>
+  </data>
+  <data name="faq.yoruba-first.q" xml:space="preserve">
+    <value>Kí ló dé tí Yorùbá fi ń ṣáájú?</value>
+    <comment>FAQ page: question 2.</comment>
+  </data>
+  <data name="faq.yoruba-first.a" xml:space="preserve">
+    <value>Ọ̀pọ̀ nínú àwọn atúmọ̀-èdè Yorùbá láti ọ́dún 1843 ni wọ́n kọ fún àwọn tó ń sọ Gẹ̀ẹ́sì. A fẹ́ kí àwọn tó ń sọ Yorùbá lè wá ọ̀rọ̀ nínú èdè wọn, kí wọ́n sì ka ìtumọ̀ rẹ̀ ní èdè wọn.</value>
+    <comment>FAQ page: answer to question 2.</comment>
+  </data>
+  <data name="faq.who-writes.q" xml:space="preserve">
+    <value>Ta ló ń kọ àwọn ọ̀rọ̀ inú rẹ̀?</value>
+    <comment>FAQ page: question 3.</comment>
+  </data>
+  <data name="faq.who-writes.a" xml:space="preserve">
+    <value>Ẹgbẹ́ àwọn olùyọ̀ǹda tí wọ́n mọ̀ nípa èdè Yorùbá ló ń kọ wọ́n. Olóòtú kan ń yẹ ọ̀rọ̀ kọ̀ọ̀kan wò kí ó tó jáde sí gbangba.</value>
+    <comment>FAQ page: answer to question 3.</comment>
+  </data>
+  <data name="faq.who-runs.q" xml:space="preserve">
+    <value>Ta ló ni YorubaWord.com?</value>
+    <comment>FAQ page: question 4.</comment>
+  </data>
+  <data name="faq.who-runs.a" xml:space="preserve">
+    <value>Yorùbá Names Lexicography Initiative, àjọ àìlèrè tí a forerúkọ̀ sílẹ̀ ní Nàìjíríà. Àwọn náà ni wọ́n ń ṣe YorubaName.com, IgboNames.com, YorubaLyrics.com, àti TTSYoruba.com.</value>
+    <comment>FAQ page: answer to question 4.</comment>
+  </data>
+  <data name="faq.see-english.q" xml:space="preserve">
+    <value>Báwo ni mo ṣe lè rí Gẹ̀ẹ́sì?</value>
+    <comment>FAQ page: question 5.</comment>
+  </data>
+  <data name="faq.see-english.a" xml:space="preserve">
+    <value>Tẹ bọ́tìnnì {0} lórí ojú-ìwé ọ̀rọ̀ náà. Tẹ {1} láti padà sí Yorùbá níkan.</value>
+    <comment>FAQ page: answer to question 5. Keep {0}/{1}: they show the word page's button labels.</comment>
+  </data>
+  <data name="faq.missing-word.q" xml:space="preserve">
+    <value>Mo wá ọ̀rọ̀ kan, mi ò rí i.</value>
+    <comment>FAQ page: question 6.</comment>
+  </data>
+  <data name="faq.missing-word.a" xml:space="preserve">
+    <value>Ẹgbẹ̀rún mélòó kan ọ̀rọ̀ ló ṣì wà lọ́nà tí a ń ṣiṣẹ́ lé lọ́wọ́; a sì ń fi kún-un lójoojúmọ́. Tí ọ̀rọ̀ kan bá wà tí o kò rí níbí, jọ̀wọ́ dábàá rẹ̀ fún wa (wò ìsàlẹ̀).</value>
+    <comment>FAQ page: answer to question 6.</comment>
+  </data>
+  <data name="faq.pronunciation.q" xml:space="preserve">
+    <value>Báwo ni mo ṣe lè gbọ́ bí wọ́n ṣe ń pe ọ̀rọ̀ kan?</value>
+    <comment>FAQ page: question 7.</comment>
+  </data>
+  <data name="faq.pronunciation.a" xml:space="preserve">
+    <value>Ọ̀rọ̀ kọ̀ọ̀kan tí a ti tẹ̀ jáde ní ohùn. Ẹ̀rọ TTSYoruba ló ń ṣe ohùn náà láti inú àmì ohùn ọ̀rọ̀ náà. Ẹ̀rọ ló ń sọ̀rọ̀, kì í ṣe ènìyàn.</value>
+    <comment>FAQ page: answer to question 7.</comment>
+  </data>
+  <data name="faq.place-names.q" xml:space="preserve">
+    <value>Kí ni “General”, “Ekiti” àti àwọn orúkọ ìlú mìíràn túmọ̀ sí?</value>
+    <comment>FAQ page: question 8.</comment>
+  </data>
+  <data name="faq.place-names.a" xml:space="preserve">
+    <value>Wọ́n sọ ibì tí wọ́n ti ń lo ọ̀rọ̀ náà jù. “General” túmọ̀ sí pé gbogbo ilẹ̀ Yorùbá ló ń lo ọ̀rọ̀ náà. Orúkọ ìlú kan, bí Èkìtì tàbí Èkó, túmọ̀ sí pé àdúgbò yẹn ni wọ́n ti ń lo ọ̀rọ̀ náà jù.</value>
+    <comment>FAQ page: answer to question 8.</comment>
+  </data>
+  <data name="faq.keyboard.q" xml:space="preserve">
+    <value>Báwo ni mo ṣe lè tẹ àmì ohùn sí ọ̀rọ̀ Yorùbá?</value>
+    <comment>FAQ page: question 9.</comment>
+  </data>
+  <data name="faq.keyboard.a" xml:space="preserve">
+    <value>Lo kókóró ìtẹ̀wé {0}. Ó wà fún Mac àti Windows ní WriteYoruba.com.</value>
+    <comment>FAQ page: answer to question 9. {0} is the link to the WriteYoruba keyboard (faq.keyboard.link).</comment>
+  </data>
+  <data name="faq.suggest.q" xml:space="preserve">
+    <value>Ṣé mo lè dábàá ọ̀rọ̀ tuntun?</value>
+    <comment>FAQ page: question 10.</comment>
+  </data>
+  <data name="faq.suggest.a" xml:space="preserve">
+    <value>Bẹ́ẹ̀ ni. Lo bọ́tìnnì {0} lójú-ìwé àkọ́kọ́. Kọ ọ̀rọ̀ náà, ibì tí wọ́n ti ń lo ó, àti àdírẹ́sì ímeèlì rẹ. Àwọn olóòtú wa yóò yẹ̀é wò kí wọ́n tó fi sí inú atúmọ̀-èdè.</value>
+    <comment>FAQ page: answer to question 10. {0} is the Add to Dictionary button label, linked to the Add a word page.</comment>
+  </data>
+  <data name="faq.mistake.q" xml:space="preserve">
+    <value>Mo rí àṣìṣe kan. Kí ni kí n ṣe?</value>
+    <comment>FAQ page: question 11.</comment>
+  </data>
+  <data name="faq.mistake.a" xml:space="preserve">
+    <value>A dúpẹ́ pé o rí i! Lo bọ̀tìnnì {0} lórí ojú-ìwé ọ̀rọ̀ náà láti sọ fún wa. Àmì ohùn tí kò tọ́, ìtumọ̀ tí kò pé, tàbí àpẹẹrẹ tí kò bá ọ̀rọ̀ mu, gbogbo rẹ̀ la fẹ́ mọ̀.</value>
+    <comment>FAQ page: answer to question 11. {0} is the Submit Message button label from the word page.</comment>
+  </data>
+  <data name="faq.join.q" xml:space="preserve">
+    <value>Ṣé mo lè dára pọ̀ mọ́ ẹgbẹ́ yìí?</value>
+    <comment>FAQ page: question 12.</comment>
+  </data>
+  <data name="faq.join.a" xml:space="preserve">
+    <value>Bẹ́ẹ̀ ni. A ń wá àwọn tó mọ̀ Yorùbá dáadáa, tí wọ́n sì lè tẹ àmì ohùn déédéé. Kọ ímeèlì sí {0} pẹ̀lú “Volunteering” ní orí ímeèlì náà.</value>
+    <comment>FAQ page: answer to question 12. {0} is the email address link.</comment>
+  </data>
+  <data name="faq.learn.q" xml:space="preserve">
+    <value>Ọ̀nà mǐràn wo ni mo le lò láti kọ́ Yorùbá?</value>
+    <comment>FAQ page: question 13.</comment>
+  </data>
+  <data name="faq.learn.a" xml:space="preserve">
+    <value>Ẹ lè lọ sí {0} láti lo ìwé-ọlọ́rọ̀ oníṣẹ̌jú-90 tí a ṣe fún kíkọ́ Yorùbá ní èdè mẹ́rin: Gẹ̀ẹ́sì, Faransé, Pọtọgí, àti Sípánîṣì.</value>
+    <comment>FAQ page: answer to question 13. {0} is the link to Yorùbá Melody.</comment>
+  </data>
+  <data name="faq.keyboard.link" xml:space="preserve">
+    <value>WriteYoruba</value>
+    <comment>FAQ page, answer about typing tone marks: text of the link to the WriteYoruba keyboard.</comment>
+  </data>
 </root>
