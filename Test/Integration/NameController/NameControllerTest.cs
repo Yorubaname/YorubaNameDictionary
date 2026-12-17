@@ -12,6 +12,9 @@ using Core.Entities;
 using YorubaOrganization.Core.Enums;
 using Core.Repositories;
 using Core.Dto.Response;
+using MongoDB.Driver;
+using YorubaOrganization.Core.Tenants;
+using YorubaOrganization.Infrastructure;
 
 namespace Test.Integration.NameController
 {
@@ -22,6 +25,7 @@ namespace Test.Integration.NameController
         private readonly BootStrappedApiFactory _bootStrappedApiFactory;
         private readonly JsonSerializerOptions _jsonSerializerOptions;
         private readonly INameEntryRepository _nameEntryRepository;
+        private readonly IMongoDatabase _namesDb;
 
         public NameControllerTest(BootStrappedApiFactory bootStrappedApiFactory)
         {
@@ -31,6 +35,7 @@ namespace Test.Integration.NameController
 
             using var scope = _bootStrappedApiFactory.Server.Services.CreateScope();
             _nameEntryRepository = scope.ServiceProvider.GetRequiredService<INameEntryRepository>();
+            _namesDb = scope.ServiceProvider.GetRequiredService<IMongoDatabaseFactory>().GetDatabaseForTenant(Tenants.YorubaNames);
         }
 
         [Theory]
@@ -111,7 +116,7 @@ namespace Test.Integration.NameController
             var url = $"/api/v1/Names?submittedBy={creator}";
 
             // Act
-            var result = await _client.GetAsync(url);
+            var result = await _client.SendAsync(new HttpRequestMessage(HttpMethod.Get, url).SignIn());
             var responseContent = await result.Content.ReadAsStringAsync();
             var nameEntryDtos = JsonSerializer.Deserialize<NameEntryDto[]>(responseContent, _jsonSerializerOptions);
 
@@ -158,7 +163,7 @@ namespace Test.Integration.NameController
             var url = $"/api/v1/Names?state={state}&submittedBy={submittedBy}";
 
             // Act
-            var result = await _client.GetAsync(url);
+            var result = await _client.SendAsync(new HttpRequestMessage(HttpMethod.Get, url).SignIn());
             var responseContent = await result.Content.ReadAsStringAsync();
             var namesResponse = JsonSerializer.Deserialize<NameEntryDto[]>(responseContent, _jsonSerializerOptions);
 
@@ -182,7 +187,7 @@ namespace Test.Integration.NameController
             var url = $"/api/v1/Names?count={count}&submittedBy={submittedBy}";
 
             // Act
-            var result = await _client.GetAsync(url);
+            var result = await _client.SendAsync(new HttpRequestMessage(HttpMethod.Get, url).SignIn());
             var responseContent = await result.Content.ReadAsStringAsync();
             var namesResponse = JsonSerializer.Deserialize<NameEntryDto[]>(responseContent, _jsonSerializerOptions);
 
@@ -206,7 +211,7 @@ namespace Test.Integration.NameController
             var url = $"/api/v1/Names?state={state}&count={count}&submittedBy={submittedBy}";
 
             // Act
-            var result = await _client.GetAsync(url);
+            var result = await _client.SendAsync(new HttpRequestMessage(HttpMethod.Get, url).SignIn());
             var responseContent = await result.Content.ReadAsStringAsync();
             var namesResponse = JsonSerializer.Deserialize<NameEntryDto[]>(responseContent, _jsonSerializerOptions);
 
@@ -219,14 +224,16 @@ namespace Test.Integration.NameController
                 .BeEquivalentTo(filteredSeed.Select(s => s.Title));
         }
 
+        // Filtering by submitter needs a signed-in caller (YDICT-103).
         public Task InitializeAsync()
         {
-            return Task.CompletedTask;
+            return SignedInAdmin.SeedAsync(_namesDb);
         }
 
         public async Task DisposeAsync()
         {
             await _nameEntryRepository.DeleteAll();
+            await SignedInAdmin.RemoveAsync(_namesDb);
         }
     }
 }

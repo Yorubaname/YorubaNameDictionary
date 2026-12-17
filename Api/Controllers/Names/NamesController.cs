@@ -91,6 +91,11 @@ namespace Api.Controllers.Names
         [FromQuery] string? submittedBy,
         [FromQuery] State? state)
         {
+            if (AnonymousFilterGuard.IsBlocked(User, submittedBy))
+            {
+                return Unauthorized();
+            }
+
             // TODO: Eventually create different endpoints for this to eliminate the IF statements.
             IEnumerable<NameEntry> names;
             if (all.HasValue && all.Value)
