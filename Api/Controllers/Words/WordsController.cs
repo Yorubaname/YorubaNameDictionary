@@ -86,6 +86,11 @@ namespace Api.Controllers.Words
             [FromQuery] string? orderBy,
             [FromQuery] State? state)
         {
+            if (AnonymousFilterGuard.IsBlocked(User, submittedBy, lastUpdatedBy))
+            {
+                return Unauthorized();
+            }
+
             if (!string.IsNullOrWhiteSpace(orderBy)
                 && !string.Equals(orderBy, "createdAt", StringComparison.OrdinalIgnoreCase)
                 && !string.Equals(orderBy, "updatedAt", StringComparison.OrdinalIgnoreCase))
@@ -114,6 +119,11 @@ namespace Api.Controllers.Words
             [FromQuery] string? lastUpdatedBy,
             [FromQuery] State? state)
         {
+            if (AnonymousFilterGuard.IsBlocked(User, submittedBy, lastUpdatedBy))
+            {
+                return Unauthorized();
+            }
+
             var totalCount = await entryService.CountWordsAsync(state, submittedBy, lastUpdatedBy);
             return Ok(new { totalCount });
         }
