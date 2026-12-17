@@ -16,13 +16,23 @@ public sealed class HideAuditFieldsFromAnonymousFilter : IResultFilter
     public void OnResultExecuting(ResultExecutingContext context)
     {
         if (context.HttpContext.User.Identity?.IsAuthenticated == true
-            || context.Result is not ObjectResult { Value: { } value })
+            || context.Result is not ObjectResult { Value: { } value } result)
         {
             return;
         }
 
         if (value is IEnumerable items and not string)
         {
+            // A lazy sequence (e.g. Ok(entries.Select(...))) would be enumerated again by the serializer,
+            // producing fresh DTOs with the emails; materialize it so what gets cleared is what gets written.
+            if (items is not ICollection)
+            {
+                var materialized = Materialize(items);
+                result.Value = materialized;
+                result.DeclaredType = materialized.GetType();
+                items = materialized;
+            }
+
             foreach (var item in items)
             {
                 Clear(item);
@@ -36,6 +46,20 @@ public sealed class HideAuditFieldsFromAnonymousFilter : IResultFilter
 
     public void OnResultExecuted(ResultExecutedContext context)
     {
+    }
+
+    // Keeps the element type (List<WordEntryDto>, not List<object>) so the response is written the same way.
+    private static IList Materialize(IEnumerable items)
+    {
+        var elementType = items.GetType().GetInterfaces()
+            .FirstOrDefault(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IEnumerable<>))
+            ?.GetGenericArguments()[0] ?? typeof(object);
+        var list = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(elementType))!;
+        foreach (var item in items)
+        {
+            list.Add(item);
+        }
+        return list;
     }
 
     private static void Clear(object? item)

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Security.Claims;
 using Api.Filters;
 using Core.Dto.Response;
@@ -49,6 +50,19 @@ namespace Test.Filters
         }
 
         [Fact]
+        public void Clears_a_lazily_evaluated_sequence_as_serialized()
+        {
+            // An action returning Ok(entries.Select(...)) would be re-enumerated by the serializer,
+            // producing fresh DTOs with the emails. The filter must clear what actually gets written.
+            var source = new[] { "ade", "bola" };
+            var result = new OkObjectResult(source.Select(w => NewWord()));
+
+            Run(result, signedIn: false);
+
+            ((IEnumerable<WordEntryDto>)result.Value!).Should().OnlyContain(w => w.SubmittedBy == null && w.Publishers == null);
+        }
+
+        [Fact]
         public void Clears_single_name_dto()
         {
             var name = new NameEntryDto { Name = "Ade", SubmittedBy = Email };
@@ -83,14 +97,16 @@ namespace Test.Filters
             Unpublishers = [new AuditStamp(Email)]
         };
 
-        private static void Run(object value, bool signedIn)
+        private static void Run(object value, bool signedIn) => Run(new OkObjectResult(value), signedIn);
+
+        private static void Run(OkObjectResult result, bool signedIn)
         {
             var identity = signedIn
                 ? new ClaimsIdentity([new Claim(ClaimTypes.Name, Email)], "BasicAuthentication")
                 : new ClaimsIdentity();
             var httpContext = new DefaultHttpContext { User = new ClaimsPrincipal(identity) };
             var actionContext = new ActionContext(httpContext, new RouteData(), new ActionDescriptor());
-            var context = new ResultExecutingContext(actionContext, new List<IFilterMetadata>(), new OkObjectResult(value), controller: new object());
+            var context = new ResultExecutingContext(actionContext, new List<IFilterMetadata>(), result, controller: new object());
 
             new HideAuditFieldsFromAnonymousFilter().OnResultExecuting(context);
         }
