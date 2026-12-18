@@ -1,0 +1,56 @@
+@using Words.Core.Dto.Response
+@using Words.Core.Utilities
+@using Words.Website.Resources
+@model MediaLinkDto[]
+@inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
+@{
+    var items = (Model ?? [])
+        .Select(link => (Link: link, Render: MediaLinkInspector.Inspect(link.Link, link.Type).Render))
+        .Where(x => x.Render is not null)
+        .ToList();
+
+    // YouTube, TikTok and Facebook videos are played; Instagram, X and Facebook posts are viewed.
+    bool IsVideo(MediaRender render) =>
+        render.Platform is "YouTube" or "TikTok"
+        || (render.Platform == "Facebook" && render.Url.Contains("/plugins/video.php", StringComparison.Ordinal));
+}
+@if (items.Count > 0)
+{
+    <div id="media-links" class="row widget">
+        <h2 class="ptm">@Localizer["entry.media"]</h2>
+
+        @foreach (var (link, render) in items)
+        {
+            var caption = string.IsNullOrWhiteSpace(link.Caption) ? null : link.Caption;
+            var kind = render!.Kind.ToString().ToLowerInvariant();
+            <div class="media-item" data-kind="@kind">
+                @switch (render.Kind)
+                {
+                    case MediaRenderKind.Iframe:
+                        <div class="media-placeholder" data-embed-src="@render.Url" data-shape="@render.Shape.ToString().ToLowerInvariant()">
+                            <button type="button" class="media-load btn btn-default">@Localizer[IsVideo(render) ? "entry.media-play" : "entry.media-view-post"]</button>
+                            <small class="media-cookie-notice text-muted">@Localizer["entry.media-cookie-notice", render.Platform ?? ""]</small>
+                            <a class="media-open" href="@link.Link.Trim()" target="_blank" rel="noopener nofollow ugc">@Localizer["entry.media-open-on", render.Platform ?? ""]</a>
+                        </div>
+                        break;
+                    case MediaRenderKind.Image:
+                        <a href="@render.Url" target="_blank" rel="noopener nofollow ugc"><img src="@render.Url" alt="@caption" loading="lazy" class="media-image"></a>
+                        break;
+                    case MediaRenderKind.Audio:
+                        <audio controls preload="none" src="@render.Url"></audio>
+                        break;
+                    case MediaRenderKind.Video:
+                        <video controls preload="none" src="@render.Url" class="media-video"></video>
+                        break;
+                    default:
+                        <a href="@render.Url" target="_blank" rel="noopener nofollow ugc">@(caption ?? render.Url)</a>
+                        break;
+                }
+                @if (caption is not null && render.Kind != MediaRenderKind.Link)
+                {
+                    <div><small class="text-muted fst-italic">@caption</small></div>
+                }
+            </div>
+        }
+    </div>
+}

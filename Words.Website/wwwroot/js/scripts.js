@@ -320,3 +320,25 @@ $(function () {
     });
 
 });
+
+// Click-to-load media embeds (YDICT-77): no third-party request happens before the click.
+document.addEventListener('click', function (event) {
+    var button = event.target.closest && event.target.closest('button.media-load');
+    if (!button) return;
+    var placeholder = button.closest('.media-placeholder');
+    if (!placeholder) return;
+
+    var item = placeholder.closest('.media-item');
+    var caption = item && item.querySelector('small.fst-italic');
+    var openLink = placeholder.querySelector('a.media-open');
+    var frame = document.createElement('iframe');
+    frame.className = 'media-frame';
+    frame.src = placeholder.getAttribute('data-embed-src');
+    frame.title = (caption && caption.textContent) || (openLink && openLink.textContent) || '';
+    frame.setAttribute('data-shape', placeholder.getAttribute('data-shape') || 'landscape');
+    frame.setAttribute('loading', 'lazy');
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.setAttribute('allowfullscreen', '');
+    frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    placeholder.replaceWith(frame);
+});
