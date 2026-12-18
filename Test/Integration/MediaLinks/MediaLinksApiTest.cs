@@ -80,8 +80,23 @@ namespace Test.Integration.MediaLinks
 
             var response = await Send(HttpMethod.Put, $"/api/v1/words/{_word}", Body([(YouTube, "LINK")]));
 
-            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
-            (await response.Content.ReadAsStringAsync()).Should().Contain("This link is from YouTube, so the source must be YouTube.");
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest, await response.Content.ReadAsStringAsync());
+            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            json.RootElement.GetProperty("MediaLinks[0]")[0].GetString()
+                .Should().Be("This link is from YouTube, so the source must be YouTube.");
+        }
+
+        [Fact]
+        public async Task Update_WithNullLink_Returns400()
+        {
+            (await Send(HttpMethod.Post, "/api/v1/words", Body([(YouTube, "YOUTUBE")]))).IsSuccessStatusCode.Should().BeTrue();
+            var body = Body([(YouTube, "YOUTUBE")]).Replace("\"mediaLinks\":[{", "\"mediaLinks\":[null,{");
+
+            var response = await Send(HttpMethod.Put, $"/api/v1/words/{_word}", body);
+
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest, await response.Content.ReadAsStringAsync());
+            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            json.RootElement.TryGetProperty("MediaLinks[0]", out _).Should().BeTrue();
         }
 
         private string Body((string Link, string Type)[] links) => JsonSerializer.Serialize(new

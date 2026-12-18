@@ -174,13 +174,23 @@ namespace Api.Controllers.Words
             }
 
             // Updates skip the full word validator, but media links must still match their source.
-            for (var i = 0; i < (updated.MediaLinks?.Length ?? 0); i++)
+            // A null entry is rejected: the mapper can't map it, so skipping it would crash later.
+            var links = updated.MediaLinks ?? [];
+            for (var i = 0; i < links.Length; i++)
             {
-                var linkResult = await mediaLinkValidator.ValidateAsync(updated.MediaLinks[i]);
-                if (!linkResult.IsValid)
+                if (links[i] is null)
                 {
-                    return BadRequest(linkResult.Errors.Select(e => $"MediaLinks[{i}]: {e.ErrorMessage}"));
+                    ModelState.AddModelError($"MediaLinks[{i}]", "Enter a media link.");
+                    continue;
                 }
+                foreach (var error in (await mediaLinkValidator.ValidateAsync(links[i])).Errors)
+                {
+                    ModelState.AddModelError($"MediaLinks[{i}]", error.ErrorMessage);
+                }
+            }
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
             }
 
             var oldWordEntry = await entryService.LoadEntry(word);
