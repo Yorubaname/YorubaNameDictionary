@@ -12,6 +12,7 @@ namespace Test.Words
         private static readonly WordValidator Validator = new(
             new GeoLocationValidator(null!),
             new EmbeddedVideoValidator(),
+            new MediaLinkValidator(),
             new EtymologyValidator(),
             new DefinitionValidator());
 

@@ -291,6 +291,7 @@
                     *@
 
                 </div>
+                @await Html.PartialAsync("Partials/_MediaLinks", Model.Word.MediaLinks?.ToArray() ?? [])
                 @if (!string.IsNullOrEmpty(Model.Word.Morphology?.ToString()))
                 {
 

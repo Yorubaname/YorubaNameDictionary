@@ -320,3 +320,31 @@ $(function () {
     });
 
 });
+
+// Click-to-load media embeds (YDICT-77): no third-party request happens before the click.
+document.addEventListener('click', function (event) {
+    var button = event.target.closest && event.target.closest('button.media-load');
+    if (!button) return;
+    var placeholder = button.closest('.media-placeholder');
+    if (!placeholder) return;
+
+    var item = placeholder.closest('.media-item');
+    var caption = item && item.querySelector('small.fst-italic');
+    var openLink = item && item.querySelector('a.media-open');
+    var frame = document.createElement('iframe');
+    frame.className = 'media-frame';
+    frame.src = placeholder.getAttribute('data-embed-src');
+    frame.title = (caption && caption.textContent) || (openLink && openLink.textContent) || '';
+    frame.setAttribute('data-shape', placeholder.getAttribute('data-shape') || 'landscape');
+    frame.setAttribute('loading', 'lazy');
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.setAttribute('allowfullscreen', '');
+    // Sandboxed for every provider. allow-popups-to-escape-sandbox is needed: without it a link opened from
+    // inside the embed (Watch on YouTube, View profile) inherits the sandbox and YouTube, Instagram, Facebook
+    // and X refused to load in a check of the popup (YDICT-77 Task 8 fix round 1). Playback worked without it.
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation');
+    frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    placeholder.replaceWith(frame);
+    frame.tabIndex = -1;
+    frame.focus();
+});
