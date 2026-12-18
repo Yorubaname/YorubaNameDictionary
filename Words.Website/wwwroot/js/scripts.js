@@ -339,6 +339,9 @@ document.addEventListener('click', function (event) {
     frame.setAttribute('loading', 'lazy');
     frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     frame.setAttribute('allowfullscreen', '');
+    // Every embed provider rendered its player or post with this sandbox in a real-post check (YDICT-77 Task 8):
+    // YouTube, TikTok, Instagram, Facebook video, Facebook post and X.
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-presentation');
     frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
     placeholder.replaceWith(frame);
 });
