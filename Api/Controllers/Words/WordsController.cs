@@ -21,7 +21,7 @@ namespace Api.Controllers.Words
     [Route("api/v1/[controller]")]
     [ApiController]
     [Authorize(Policy = "AdminAndLexicographers")]
-    public class WordsController(WordEntryService entryService, IValidator<WordDto> createWordValidator, IOptions<WordsConfig> wordsConfig, GeoLocationsService geoLocationsService) : ControllerBase
+    public class WordsController(WordEntryService entryService, IValidator<WordDto> createWordValidator, IValidator<MediaLinkDto> mediaLinkValidator, IOptions<WordsConfig> wordsConfig, GeoLocationsService geoLocationsService) : ControllerBase
     {
         private const int DefaultPage = 1;
         private const int DefaultListCount = 50;
@@ -171,6 +171,16 @@ namespace Api.Controllers.Words
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
+            }
+
+            // Updates skip the full word validator, but media links must still match their source.
+            for (var i = 0; i < (updated.MediaLinks?.Length ?? 0); i++)
+            {
+                var linkResult = await mediaLinkValidator.ValidateAsync(updated.MediaLinks[i]);
+                if (!linkResult.IsValid)
+                {
+                    return BadRequest(linkResult.Errors.Select(e => $"MediaLinks[{i}]: {e.ErrorMessage}"));
+                }
             }
 
             var oldWordEntry = await entryService.LoadEntry(word);

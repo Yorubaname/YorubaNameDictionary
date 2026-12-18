@@ -8,6 +8,7 @@ namespace Application.Validation
         public WordValidator(
             GeoLocationValidator geoLocationValidator,
             EmbeddedVideoValidator embeddedVideoValidator,
+            MediaLinkValidator mediaLinkValidator,
             EtymologyValidator etymologyValidator,
             DefinitionValidator definitionValidator)
         {
@@ -30,6 +31,9 @@ namespace Application.Validation
 
             RuleForEach(x => x.Videos)
                 .SetValidator(embeddedVideoValidator);
+
+            RuleForEach(x => x.MediaLinks)
+                .SetValidator(mediaLinkValidator);
 
             RuleForEach(x => x.GeoLocation)
                 .SetValidator(geoLocationValidator);
