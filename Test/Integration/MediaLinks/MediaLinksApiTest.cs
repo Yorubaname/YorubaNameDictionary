@@ -99,6 +99,50 @@ namespace Test.Integration.MediaLinks
             json.RootElement.TryGetProperty("MediaLinks[0]", out _).Should().BeTrue();
         }
 
+        [Fact]
+        public async Task Inspect_Anonymous_Returns401()
+        {
+            var request = new HttpRequestMessage(HttpMethod.Post, "/api/v1/words/media/inspect");
+            request.Headers.Host = DictionaryHost;
+            request.Content = new StringContent(InspectBody(YouTube), Encoding.UTF8, "application/json");
+
+            var response = await _client.SendAsync(request);
+
+            response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+        }
+
+        [Fact]
+        public async Task Inspect_SignedIn_ReturnsDetectedYouTube()
+        {
+            var response = await Send(HttpMethod.Post, "/api/v1/words/media/inspect", InspectBody("https://www.youtube.com/watch?v=mlrstLMJbDk"));
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
+            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            var root = json.RootElement;
+            root.GetProperty("detectedSource").GetString().Should().Be("YOUTUBE");
+            root.GetProperty("sourceLocked").GetBoolean().Should().BeTrue();
+            root.GetProperty("suggestedSource").ValueKind.Should().Be(JsonValueKind.Null);
+            root.GetProperty("error").ValueKind.Should().Be(JsonValueKind.Null);
+            var render = root.GetProperty("render");
+            render.GetProperty("kind").GetString().Should().Be("Iframe");
+            render.GetProperty("url").GetString().Should().Be("https://www.youtube-nocookie.com/embed/mlrstLMJbDk");
+            render.GetProperty("platform").GetString().Should().Be("YouTube");
+            render.GetProperty("shape").GetString().Should().Be("Landscape");
+        }
+
+        [Fact]
+        public async Task Inspect_SignedIn_InvalidLink_ReturnsErrorWith200()
+        {
+            var response = await Send(HttpMethod.Post, "/api/v1/words/media/inspect", InspectBody("https://vm.tiktok.com/ZMabc/"));
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
+            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            json.RootElement.GetProperty("error").GetString().Should().NotBeNullOrEmpty();
+            json.RootElement.GetProperty("render").GetProperty("kind").GetString().Should().Be("Link");
+        }
+
+        private static string InspectBody(string link) => JsonSerializer.Serialize(new { link, type = (string?)null });
+
         private string Body((string Link, string Type)[] links) => JsonSerializer.Serialize(new
         {
             word = _word,
