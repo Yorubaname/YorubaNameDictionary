@@ -177,7 +177,7 @@ namespace Words.Core.Utilities
                         return null;
                     }
                     if (idx >= 0 && idx + 1 < segments.Length && Digits.IsMatch(segments[idx + 1]))
-                        return Frame($"https://www.tiktok.com/embed/v2/{segments[idx + 1]}", FrameShape.Portrait);
+                        return Frame($"https://www.tiktok.com/player/v1/{segments[idx + 1]}", FrameShape.Portrait);
                     error = "Use the full TikTok video link, such as https://www.tiktok.com/@name/video/123...";
                     return null;
                 }

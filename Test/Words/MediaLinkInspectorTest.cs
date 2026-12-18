@@ -68,7 +68,7 @@ namespace Test.Words
             var r = MediaLinkInspector.Inspect("https://www.tiktok.com/@user/video/7300000000000000000", null);
             Assert.Equal(MediaType.TIKTOK, r.DetectedSource);
             Assert.Null(r.Error);
-            Assert.Equal("https://www.tiktok.com/embed/v2/7300000000000000000", r.Render!.Url);
+            Assert.Equal("https://www.tiktok.com/player/v1/7300000000000000000", r.Render!.Url);
             Assert.Equal(FrameShape.Portrait, r.Render.Shape);
 
             foreach (var host in new[] { "vm", "vt" })
