@@ -30,8 +30,8 @@
                         <div class="media-placeholder" data-embed-src="@render.Url" data-shape="@render.Shape.ToString().ToLowerInvariant()">
                             <button type="button" class="media-load btn btn-default">@Localizer[IsVideo(render) ? "entry.media-play" : "entry.media-view-post"]</button>
                             <small class="media-cookie-notice text-muted">@Localizer["entry.media-cookie-notice", render.Platform ?? ""]</small>
-                            <a class="media-open" href="@link.Link.Trim()" target="_blank" rel="noopener nofollow ugc">@Localizer["entry.media-open-on", render.Platform ?? ""]</a>
                         </div>
+                        <div><a class="media-open" href="@link.Link.Trim()" target="_blank" rel="noopener nofollow ugc">@Localizer["entry.media-open-on", render.Platform ?? ""]</a></div>
                         break;
                     case MediaRenderKind.Image:
                         <a href="@render.Url" target="_blank" rel="noopener nofollow ugc"><img src="@render.Url" alt="@caption" loading="lazy" class="media-image"></a>

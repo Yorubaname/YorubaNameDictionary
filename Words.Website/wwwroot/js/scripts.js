@@ -330,7 +330,7 @@ document.addEventListener('click', function (event) {
 
     var item = placeholder.closest('.media-item');
     var caption = item && item.querySelector('small.fst-italic');
-    var openLink = placeholder.querySelector('a.media-open');
+    var openLink = item && item.querySelector('a.media-open');
     var frame = document.createElement('iframe');
     frame.className = 'media-frame';
     frame.src = placeholder.getAttribute('data-embed-src');
@@ -345,4 +345,6 @@ document.addEventListener('click', function (event) {
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation');
     frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
     placeholder.replaceWith(frame);
+    frame.tabIndex = -1;
+    frame.focus();
 });
