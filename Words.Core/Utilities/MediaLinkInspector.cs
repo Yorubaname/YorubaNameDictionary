@@ -59,9 +59,9 @@ namespace Words.Core.Utilities
             [".mp4"] = MediaType.VIDEO_FILE, [".webm"] = MediaType.VIDEO_FILE, [".mov"] = MediaType.VIDEO_FILE,
         };
 
-        private static readonly Regex YouTubeId = new(@"^[A-Za-z0-9_-]{11}$", RegexOptions.Compiled);
-        private static readonly Regex Digits = new(@"^\d+$", RegexOptions.Compiled);
-        private static readonly Regex InstagramCode = new(@"^[A-Za-z0-9_-]+$", RegexOptions.Compiled);
+        private static readonly Regex YouTubeId = new(@"^[A-Za-z0-9_-]{11}\z", RegexOptions.Compiled);
+        private static readonly Regex Digits = new(@"^\d+\z", RegexOptions.Compiled);
+        private static readonly Regex InstagramCode = new(@"^[A-Za-z0-9_-]+\z", RegexOptions.Compiled);
 
         public static string DisplayName(MediaType source) => source switch
         {

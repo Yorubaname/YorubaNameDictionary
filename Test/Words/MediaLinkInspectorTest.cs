@@ -39,6 +39,17 @@ namespace Test.Words
             Assert.Equal(YtEmbed, r.Render!.Url);
         }
 
+        [Theory]
+        [InlineData("https://www.youtube.com/watch?v=mlrstLMJbDk%0A")]
+        [InlineData("https://youtu.be/mlrstLMJbDk%0A")]
+        [InlineData("https://www.youtube.com/shorts/mlrstLMJbDk%0A")]
+        public void Inspect_YouTubeIdWithTrailingNewlineIsNotEmbedded(string link)
+        {
+            var r = MediaLinkInspector.Inspect(link, null);
+            Assert.NotNull(r.Error);
+            Assert.Equal(MediaRenderKind.Link, r.Render!.Kind);
+        }
+
         [Fact]
         public void Inspect_YouTubeChannelPageIsRejected()
         {
