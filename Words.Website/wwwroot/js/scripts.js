@@ -339,9 +339,10 @@ document.addEventListener('click', function (event) {
     frame.setAttribute('loading', 'lazy');
     frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     frame.setAttribute('allowfullscreen', '');
-    // Every embed provider rendered its player or post with this sandbox in a real-post check (YDICT-77 Task 8):
-    // YouTube, TikTok, Instagram, Facebook video, Facebook post and X.
-    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-presentation');
+    // Sandboxed for every provider. allow-popups-to-escape-sandbox is needed: without it a link opened from
+    // inside the embed (Watch on YouTube, View profile) inherits the sandbox and YouTube, Instagram, Facebook
+    // and X refused to load in a check of the popup (YDICT-77 Task 8 fix round 1). Playback worked without it.
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation');
     frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
     placeholder.replaceWith(frame);
 });
