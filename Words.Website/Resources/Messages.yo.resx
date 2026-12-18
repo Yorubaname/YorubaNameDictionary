@@ -653,4 +653,24 @@
     <value>WriteYoruba</value>
     <comment>FAQ page, answer about typing tone marks: text of the link to the WriteYoruba keyboard.</comment>
   </data>
+  <data name="entry.media" xml:space="preserve">
+    <value>Media</value>
+    <comment>Word page: section heading for photos, audio, video and social posts linked to the word.</comment>
+  </data>
+  <data name="entry.media-play" xml:space="preserve">
+    <value>Play</value>
+    <comment>Word page: button that loads an embedded video.</comment>
+  </data>
+  <data name="entry.media-view-post" xml:space="preserve">
+    <value>View post</value>
+    <comment>Word page: button that loads an embedded social media post.</comment>
+  </data>
+  <data name="entry.media-cookie-notice" xml:space="preserve">
+    <value>Embedded content from {0} may set cookies.</value>
+    <comment>Word page: shown beside an embed button. {0} is the platform name, such as YouTube.</comment>
+  </data>
+  <data name="entry.media-open-on" xml:space="preserve">
+    <value>Open on {0}</value>
+    <comment>Word page: link to the original media. {0} is the platform name.</comment>
+  </data>
 </root>

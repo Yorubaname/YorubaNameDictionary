@@ -1636,3 +1636,14 @@ ul.alphabets li:hover {
 	-moz-column-width: 100px;
 	column-width: 100px;
 } */
+
+/* Media section on the entry page (YDICT-77) */
+#media-links .media-item { margin-bottom: 20px; }
+#media-links .media-image, #media-links .media-video { max-width: 100%; height: auto; }
+#media-links audio { width: 100%; }
+#media-links .media-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; max-width: 100%; background: #f5f5f5; border: 1px solid #ddd; padding: 16px; text-align: center; }
+#media-links .media-placeholder[data-shape="landscape"] { aspect-ratio: 16 / 9; width: 100%; max-width: 640px; }
+#media-links .media-placeholder[data-shape="portrait"] { width: 100%; max-width: 360px; min-height: 480px; }
+#media-links .media-frame { border: 0; display: block; max-width: 100%; }
+#media-links .media-frame[data-shape="landscape"] { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; }
+#media-links .media-frame[data-shape="portrait"] { width: 100%; max-width: 360px; height: 600px; }
