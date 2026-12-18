@@ -33,6 +33,7 @@ namespace Application.Validation
                 .SetValidator(embeddedVideoValidator);
 
             RuleForEach(x => x.MediaLinks)
+                .NotNull().WithMessage("Enter a media link.")
                 .SetValidator(mediaLinkValidator);
 
             RuleForEach(x => x.GeoLocation)

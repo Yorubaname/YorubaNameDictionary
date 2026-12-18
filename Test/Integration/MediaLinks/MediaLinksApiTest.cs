@@ -87,6 +87,17 @@ namespace Test.Integration.MediaLinks
         }
 
         [Fact]
+        public async Task Create_WithNullLink_Returns400()
+        {
+            var body = Body([(YouTube, "YOUTUBE")]).Replace("\"mediaLinks\":[{", "\"mediaLinks\":[null,{");
+
+            var response = await Send(HttpMethod.Post, "/api/v1/words", body);
+
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest, await response.Content.ReadAsStringAsync());
+            (await response.Content.ReadAsStringAsync()).Should().Contain("Enter a media link.");
+        }
+
+        [Fact]
         public async Task Update_WithNullLink_Returns400()
         {
             (await Send(HttpMethod.Post, "/api/v1/words", Body([(YouTube, "YOUTUBE")]))).IsSuccessStatusCode.Should().BeTrue();
