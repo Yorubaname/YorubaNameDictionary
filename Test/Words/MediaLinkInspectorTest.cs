@@ -99,7 +99,7 @@ namespace Test.Words
         [Theory]
         [InlineData("https://www.facebook.com/user/videos/123/", "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fuser%2Fvideos%2F123%2F", FrameShape.Landscape)]
         [InlineData("https://fb.watch/abc/", "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Ffb.watch%2Fabc%2F", FrameShape.Landscape)]
-        [InlineData("https://web.facebook.com/user/posts/pfbid0x", "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fuser%2Fposts%2Fpfbid0x", FrameShape.Portrait)]
+        [InlineData("https://web.facebook.com/user/posts/pfbid0x", "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fuser%2Fposts%2Fpfbid0x&width=350", FrameShape.Portrait)]
         public void Inspect_FacebookVideoVsPost(string link, string expected, FrameShape shape)
         {
             var r = MediaLinkInspector.Inspect(link, null);

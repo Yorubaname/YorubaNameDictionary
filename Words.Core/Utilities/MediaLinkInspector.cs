@@ -60,7 +60,7 @@ namespace Words.Core.Utilities
         };
 
         private static readonly Regex YouTubeId = new(@"^[A-Za-z0-9_-]{11}\z", RegexOptions.Compiled);
-        private static readonly Regex Digits = new(@"^\d+\z", RegexOptions.Compiled);
+        private static readonly Regex Digits = new(@"^[0-9]+\z", RegexOptions.Compiled);
         private static readonly Regex InstagramCode = new(@"^[A-Za-z0-9_-]+\z", RegexOptions.Compiled);
 
         public static string DisplayName(MediaType source) => source switch
@@ -202,7 +202,9 @@ namespace Words.Core.Utilities
                         ? $"https://fb.watch{uri.PathAndQuery}"
                         : $"https://www.facebook.com{uri.PathAndQuery}";
                     var plugin = isVideo ? "video" : "post";
-                    return Frame($"https://www.facebook.com/plugins/{plugin}.php?href={Uri.EscapeDataString(href)}",
+                    // The post plugin defaults to 500px wide, wider than the frames we show; ask for 350.
+                    var width = isVideo ? "" : "&width=350";
+                    return Frame($"https://www.facebook.com/plugins/{plugin}.php?href={Uri.EscapeDataString(href)}{width}",
                         isVideo ? FrameShape.Landscape : FrameShape.Portrait);
                 }
                 case MediaType.X:
