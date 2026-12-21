@@ -45,7 +45,8 @@ namespace Application.Mappers.Words
                 CreatedFieldsCount = wordEntry.CreatedFieldsCount,
                 Publishers = wordEntry.Publishers ?? [],
                 Modifiers = wordEntry.Modifiers ?? [],
-                Unpublishers = wordEntry.Unpublishers ?? []
+                Unpublishers = wordEntry.Unpublishers ?? [],
+                SoftDeletion = wordEntry.SoftDeletion
             };
         }
 

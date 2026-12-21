@@ -66,7 +66,8 @@ namespace Api.Controllers.Words
                 metaData.TotalEntries,
                 metaData.TotalNewEntries,
                 metaData.TotalModifiedEntries,
-                metaData.TotalPublishedEntries
+                metaData.TotalPublishedEntries,
+                metaData.TotalUnpublishedEntries
             ));
         }
 
@@ -84,11 +85,16 @@ namespace Api.Controllers.Words
             [FromQuery] string? submittedBy,
             [FromQuery] string? lastUpdatedBy,
             [FromQuery] string? orderBy,
-            [FromQuery] State? state)
+            [FromQuery] State[]? state)
         {
             if (AnonymousFilterGuard.IsBlocked(User, submittedBy, lastUpdatedBy))
             {
                 return Unauthorized();
+            }
+
+            if (DeniedSoftDeletedWords(state) is { } denied)
+            {
+                return denied;
             }
 
             if (!string.IsNullOrWhiteSpace(orderBy)
@@ -117,11 +123,16 @@ namespace Api.Controllers.Words
         public async Task<IActionResult> CountWords(
             [FromQuery] string? submittedBy,
             [FromQuery] string? lastUpdatedBy,
-            [FromQuery] State? state)
+            [FromQuery] State[]? state)
         {
             if (AnonymousFilterGuard.IsBlocked(User, submittedBy, lastUpdatedBy))
             {
                 return Unauthorized();
+            }
+
+            if (DeniedSoftDeletedWords(state) is { } denied)
+            {
+                return denied;
             }
 
             var totalCount = await entryService.CountWordsAsync(state, submittedBy, lastUpdatedBy);
@@ -138,7 +149,8 @@ namespace Api.Controllers.Words
         {
             var wordEntry = await entryService.LoadEntry(word);
 
-            if (wordEntry == null)
+            // Soft-deleted words are visible to admins only.
+            if (wordEntry == null || (wordEntry.State == State.DELETED && !IsAdmin))
             {
                 string errorMsg = $"{word} not found in the database";
                 return NotFound(errorMsg);
@@ -155,6 +167,7 @@ namespace Api.Controllers.Words
             wordToReturn.Publishers = wordEntry.Publishers;
             wordToReturn.Modifiers = wordEntry.Modifiers;
             wordToReturn.Unpublishers = wordEntry.Unpublishers;
+            wordToReturn.SoftDeletion = wordEntry.SoftDeletion;
 
             var wordDto = wordToReturn.MapToDto();
             wordDto.GeoLocation = GeoLocationHider.Apply(wordDto.GeoLocation, await geoLocationsService.GetAll());
@@ -195,13 +208,85 @@ namespace Api.Controllers.Words
 
             var oldWordEntry = await entryService.LoadEntry(word);
 
-            if (oldWordEntry == null)
+            if (oldWordEntry == null || (oldWordEntry.State == State.DELETED && !IsAdmin))
             {
                 return NotFound($"{word} not in database");
             }
 
             _ = await entryService.Update(oldWordEntry, updated.MapToEntity(), User?.Identity?.Name);
             return Ok(new { Message = "Word successfully updated" });
+        }
+
+        /// <summary>
+        /// Soft-deletes a word: renames it to "{word}-Deleted" (or "-Deleted-2", ...), moves it to the DELETED state
+        /// and records the comment. The word's data is kept; only admins can see it afterwards.
+        /// </summary>
+        [HttpPost("{word}/soft-delete")]
+        [Authorize(Policy = "AdminAndProLexicographers")]
+        [ProducesResponseType((int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.BadRequest)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<IActionResult> SoftDeleteWord(string word, [FromBody] SoftDeleteWordDto request)
+        {
+            var wordEntry = await entryService.LoadEntry(word);
+            if (wordEntry == null)
+            {
+                return NotFound($"{word} not found in the system so cannot be deleted");
+            }
+
+            var deleted = await entryService.SoftDelete(wordEntry, request.Comment, User!.Identity!.Name!);
+            return Ok(new { Message = $"{word} soft-deleted as {deleted!.Title}", deleted.Title });
+        }
+
+        /// <summary>
+        /// Soft-deleted words for admins to review, most recently deleted first.
+        /// </summary>
+        [HttpGet("soft-deleted")]
+        [Authorize(Policy = "AdminOnly")]
+        [ProducesResponseType(typeof(object), (int)HttpStatusCode.OK)]
+        public async Task<IActionResult> GetSoftDeletedWords(
+            [FromQuery] bool dismissed = false,
+            [FromQuery] int? page = null,
+            [FromQuery] int? count = null)
+        {
+            var pageNumber = page ?? DefaultPage;
+            var pageSize = Math.Min(count ?? DefaultListCount, _maxListCount);
+            var words = await entryService.ListSoftDeletedAsync(dismissed, pageNumber, pageSize);
+            var totalCount = await entryService.CountSoftDeletedAsync(dismissed);
+            return Ok(new { Words = words.MapToDtoCollection(), TotalCount = totalCount });
+        }
+
+        /// <summary>
+        /// Marks a soft-deleted word as reviewed: it stays deleted and hidden but leaves the review list.
+        /// </summary>
+        [HttpPost("{word}/dismiss")]
+        [Authorize(Policy = "AdminOnly")]
+        [ProducesResponseType((int)HttpStatusCode.OK)]
+        [ProducesResponseType((int)HttpStatusCode.NotFound)]
+        public async Task<IActionResult> DismissSoftDeletedWord(string word)
+        {
+            var wordEntry = await entryService.LoadEntry(word);
+            if (wordEntry == null || wordEntry.State != State.DELETED)
+            {
+                return NotFound($"{word} is not a soft-deleted word");
+            }
+
+            await entryService.Dismiss(wordEntry, User!.Identity!.Name!);
+            return Ok(new { Message = $"{word} dismissed" });
+        }
+
+        private bool IsAdmin => User.IsInRole(Role.ADMIN.ToString());
+
+        /// <summary>
+        /// Listing by the DELETED state is for admins only: 401 for anonymous callers, 403 for other users.
+        /// </summary>
+        private IActionResult? DeniedSoftDeletedWords(State[]? states)
+        {
+            if (states == null || !states.Contains(State.DELETED) || IsAdmin)
+            {
+                return null;
+            }
+            return User.Identity?.IsAuthenticated == true ? Forbid() : Unauthorized();
         }
 
         [HttpDelete("{word}")]

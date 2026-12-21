@@ -2,6 +2,7 @@
 using YorubaOrganization.Core.Dto.Request;
 using YorubaOrganization.Core.Dto.Response;
 using YorubaOrganization.Core.Entities;
+using YorubaOrganization.Core.Entities.Partials;
 using YorubaOrganization.Core.Enums;
 
 namespace Words.Core.Dto.Response
@@ -32,5 +33,8 @@ namespace Words.Core.Dto.Response
         public List<AuditStamp> Publishers { get; set; } = [];
         public List<AuditStamp> Modifiers { get; set; } = [];
         public List<AuditStamp> Unpublishers { get; set; } = [];
+
+        /// <summary>Set only on soft-deleted words, which only admins can read.</summary>
+        public SoftDeletion? SoftDeletion { get; set; }
     }
 }
