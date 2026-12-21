@@ -33,7 +33,7 @@ public class SuggestionsService
 
     public async Task<List<WordEntry>> ListAsync(int pageNumber, int pageSize)
     {
-        return await _wordRepository.ListWordsAsync(pageNumber, pageSize, State.SUGGESTED, null, null, "createdAt");
+        return await _wordRepository.ListWordsAsync(pageNumber, pageSize, [State.SUGGESTED], null, null, "createdAt");
     }
 
     public async Task<WordEntry?> GetAsync(string id)

@@ -175,6 +175,11 @@ namespace Api.Controllers.Words
                 return BadRequest(ResponseHelper.GetResponseDict($"{word} is already indexed"));
             }
 
+            if (wordEntry.State == State.DELETED)
+            {
+                return BadRequest(ResponseHelper.GetResponseDict($"{word} is soft-deleted and cannot be published"));
+            }
+
             await wordEntryService.PublishEntry(wordEntry, User!.Identity!.Name!);
             return StatusCode((int)HttpStatusCode.Created, ResponseHelper.GetResponseDict($"{word} has been published"));
         }
@@ -190,7 +195,7 @@ namespace Api.Controllers.Words
             foreach (var word in words)
             {
                 var entry = await wordEntryService.LoadEntry(word);
-                if (entry != null && entry.State != State.PUBLISHED)
+                if (entry != null && entry.State != State.PUBLISHED && entry.State != State.DELETED)
                 {
                     entriesToIndex.Add(entry);
                 }
@@ -223,7 +228,7 @@ namespace Api.Controllers.Words
                 return StatusCode((int)HttpStatusCode.BadRequest, ResponseHelper.GetResponseDict("Published word not found."));
             }
 
-            await wordEntryService.Unpublish(entry, State.NEW, User?.Identity?.Name);
+            await wordEntryService.Unpublish(entry, State.UNPUBLISHED, User?.Identity?.Name);
             return Ok(ResponseHelper.GetResponseDict($"{word} removed from index."));
         }
 

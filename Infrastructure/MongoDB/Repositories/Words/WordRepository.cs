@@ -35,12 +35,12 @@ namespace Infrastructure.MongoDB.Repositories.Words
         public async Task<List<WordEntry>> ListWordsAsync(
             int pageNumber,
             int pageSize,
-            State? state,
+            State[]? states,
             string? submittedBy,
             string? lastUpdatedBy,
             string? orderBy)
         {
-            var filter = CreateWordsListFilter(state, submittedBy, lastUpdatedBy);
+            var filter = CreateWordsListFilter(states, submittedBy, lastUpdatedBy);
             return await RepoCollection
                 .Find(filter)
                 .Sort(GetWordsSort(orderBy))
@@ -50,7 +50,7 @@ namespace Infrastructure.MongoDB.Repositories.Words
         }
 
         public async Task<IEnumerable<WordEntry>> GetAllWordsAsync(
-            State? state,
+            State[]? states,
             string? submittedBy,
             string? lastUpdatedBy,
             string? orderBy)
@@ -60,29 +60,53 @@ namespace Infrastructure.MongoDB.Repositories.Words
                 .Exclude(word => word.Id);
 
             return await RepoCollection
-                .Find(CreateWordsListFilter(state, submittedBy, lastUpdatedBy))
+                .Find(CreateWordsListFilter(states, submittedBy, lastUpdatedBy))
                 .Sort(GetWordsSort(orderBy))
                 .Project<WordEntry>(projection)
                 .ToListAsync();
         }
 
-        public Task<long> CountWordsAsync(State? state, string? submittedBy, string? lastUpdatedBy)
+        public Task<long> CountWordsAsync(State[]? states, string? submittedBy, string? lastUpdatedBy)
         {
-            return RepoCollection.CountDocumentsAsync(CreateWordsListFilter(state, submittedBy, lastUpdatedBy));
+            return RepoCollection.CountDocumentsAsync(CreateWordsListFilter(states, submittedBy, lastUpdatedBy));
+        }
+
+        public Task<List<WordEntry>> ListSoftDeletedAsync(bool dismissed, int pageNumber, int pageSize)
+        {
+            return RepoCollection
+                .Find(SoftDeletedFilter(dismissed))
+                .Sort(Builders<WordEntry>.Sort.Descending(word => word.SoftDeletion!.DeletedAt))
+                .Skip((Math.Max(1, pageNumber) - 1) * Math.Max(1, pageSize))
+                .Limit(Math.Max(1, pageSize))
+                .ToListAsync();
+        }
+
+        public Task<long> CountSoftDeletedAsync(bool dismissed)
+        {
+            return RepoCollection.CountDocumentsAsync(SoftDeletedFilter(dismissed));
+        }
+
+        private static FilterDefinition<WordEntry> SoftDeletedFilter(bool dismissed)
+        {
+            var filterBuilder = Builders<WordEntry>.Filter;
+            var filter = filterBuilder.Eq(word => word.State, State.DELETED);
+            // Words soft-deleted before dismissal existed, or seeded without the record, count as not dismissed.
+            return dismissed
+                ? filter & filterBuilder.Eq(word => word.SoftDeletion!.Dismissed, true)
+                : filter & filterBuilder.Ne(word => word.SoftDeletion!.Dismissed, true);
         }
 
         private static FilterDefinition<WordEntry> CreateWordsListFilter(
-            State? state,
+            State[]? states,
             string? submittedBy,
             string? lastUpdatedBy)
         {
             var filterBuilder = Builders<WordEntry>.Filter;
-            var filter = filterBuilder.Empty;
 
-            if (state.HasValue)
-            {
-                filter &= filterBuilder.Eq(word => word.State, state.Value);
-            }
+            // Soft-deleted words are only listed when asked for by state (an admin-only request).
+            var filter = states is { Length: > 0 }
+                ? filterBuilder.In(word => word.State, states)
+                : filterBuilder.Ne(word => word.State, State.DELETED);
 
             if (!string.IsNullOrWhiteSpace(submittedBy))
             {
