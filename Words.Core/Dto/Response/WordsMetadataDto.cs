@@ -4,5 +4,6 @@
         long TotalWords,
         long TotalNewWords,
         long TotalModifiedWords,
-        long TotalPublishedWords);
+        long TotalPublishedWords,
+        long TotalUnpublishedWords = 0);
 }

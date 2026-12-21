@@ -32,19 +32,29 @@ namespace Application.Services.Words
             return _wordEntryRepository.GetPublishedWithEtymologyPageAsync(page, count);
         }
 
-        public Task<List<WordEntry>> ListWordsAsync(int pageNumber, int pageSize, State? state, string? submittedBy, string? lastUpdatedBy, string? orderBy)
+        public Task<List<WordEntry>> ListWordsAsync(int pageNumber, int pageSize, State[]? states, string? submittedBy, string? lastUpdatedBy, string? orderBy)
         {
-            return _wordEntryRepository.ListWordsAsync(pageNumber, pageSize, state, submittedBy, lastUpdatedBy, orderBy);
+            return _wordEntryRepository.ListWordsAsync(pageNumber, pageSize, states, submittedBy, lastUpdatedBy, orderBy);
         }
 
-        public Task<IEnumerable<WordEntry>> GetAllWordsAsync(State? state, string? submittedBy, string? lastUpdatedBy, string? orderBy)
+        public Task<IEnumerable<WordEntry>> GetAllWordsAsync(State[]? states, string? submittedBy, string? lastUpdatedBy, string? orderBy)
         {
-            return _wordEntryRepository.GetAllWordsAsync(state, submittedBy, lastUpdatedBy, orderBy);
+            return _wordEntryRepository.GetAllWordsAsync(states, submittedBy, lastUpdatedBy, orderBy);
         }
 
-        public Task<long> CountWordsAsync(State? state, string? submittedBy, string? lastUpdatedBy)
+        public Task<long> CountWordsAsync(State[]? states, string? submittedBy, string? lastUpdatedBy)
         {
-            return _wordEntryRepository.CountWordsAsync(state, submittedBy, lastUpdatedBy);
+            return _wordEntryRepository.CountWordsAsync(states, submittedBy, lastUpdatedBy);
+        }
+
+        public Task<List<WordEntry>> ListSoftDeletedAsync(bool dismissed, int pageNumber, int pageSize)
+        {
+            return _wordEntryRepository.ListSoftDeletedAsync(dismissed, pageNumber, pageSize);
+        }
+
+        public Task<long> CountSoftDeletedAsync(bool dismissed)
+        {
+            return _wordEntryRepository.CountSoftDeletedAsync(dismissed);
         }
 
         public Task<IDictionary<string, string>> AddEnglishDefinitionsAsync(IDictionary<string, string> definitionsByWord, string? currentUser = null)
