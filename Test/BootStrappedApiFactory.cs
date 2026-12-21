@@ -9,6 +9,9 @@ using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Containers;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Words.Core.Repositories;
 using Xunit;
 namespace Test;
 
@@ -64,6 +67,8 @@ public class BootStrappedApiFactory : WebApplicationFactory<IApiMarker>, IAsyncL
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Test");
+        // Tests never reach YouTube, TikTok or other hosts for thumbnails.
+        builder.ConfigureTestServices(services => services.AddSingleton<IMediaThumbnailFetcher, StubMediaThumbnailFetcher>());
     }
 
     private static void SetSetting(string key, string value) => Environment.SetEnvironmentVariable($"YND_{key}", value);
