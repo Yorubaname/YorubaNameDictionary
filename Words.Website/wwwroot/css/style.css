@@ -1659,6 +1659,8 @@ ul.alphabets li:hover {
 .media-thumb:hover .media-thumb-caption, .media-thumb:focus .media-thumb-caption { opacity: 1; }
 @media (hover: none) { .media-thumb-caption { opacity: 1; } }
 
+/* Bootstrap's .btn sets display, which would override the hidden attribute. */
+#media-modal [hidden] { display: none !important; }
 #media-modal .modal-dialog { width: auto; max-width: 720px; margin: 30px auto; padding: 0 10px; }
 #media-modal .modal-dialog.media-modal-portrait { max-width: 420px; }
 #media-modal .modal-title { overflow-wrap: anywhere; }

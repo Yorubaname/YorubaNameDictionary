@@ -471,6 +471,12 @@ window.ywConsent = (function () {
         }
     });
 
+    // Bootstrap closes on Escape only once focus is inside the popup, which happens after its fade-in;
+    // this also catches an Escape pressed during that moment.
+    document.addEventListener('keydown', function (event) {
+        if (current && (event.key === 'Escape' || event.key === 'Esc') && window.jQuery) window.jQuery(modal()).modal('hide');
+    });
+
     document.addEventListener('DOMContentLoaded', function () {
         var m = modal();
         if (!m || !window.jQuery) return;
