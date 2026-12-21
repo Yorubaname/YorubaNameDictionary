@@ -7,6 +7,7 @@ using Microsoft.Extensions.Options;
 using Core.Dto.Request;
 using Core.Dto.Response;
 using FluentValidation;
+using Hangfire;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
@@ -21,7 +22,7 @@ namespace Api.Controllers.Words
     [Route("api/v1/[controller]")]
     [ApiController]
     [Authorize(Policy = "AdminAndLexicographers")]
-    public class WordsController(WordEntryService entryService, IValidator<WordDto> createWordValidator, IValidator<MediaLinkDto> mediaLinkValidator, IOptions<WordsConfig> wordsConfig, GeoLocationsService geoLocationsService) : ControllerBase
+    public class WordsController(WordEntryService entryService, IValidator<WordDto> createWordValidator, IValidator<MediaLinkDto> mediaLinkValidator, IOptions<WordsConfig> wordsConfig, GeoLocationsService geoLocationsService, IBackgroundJobClientV2 backgroundJobs) : ControllerBase
     {
         private const int DefaultPage = 1;
         private const int DefaultListCount = 50;
@@ -49,6 +50,7 @@ namespace Api.Controllers.Words
                 }
 
                 await entryService.Create(request.MapToEntity());
+                EnqueueThumbnails(request.MediaLinks);
                 return StatusCode((int)HttpStatusCode.Created, "Word successfully added");
             }
         }
@@ -214,7 +216,18 @@ namespace Api.Controllers.Words
             }
 
             _ = await entryService.Update(oldWordEntry, updated.MapToEntity(), User?.Identity?.Name);
+            EnqueueThumbnails(updated.MediaLinks);
             return Ok(new { Message = "Word successfully updated" });
+        }
+
+        // Links normally get their thumbnail when the dashboard inspects them; this covers links saved any other way.
+        private void EnqueueThumbnails(IEnumerable<MediaLinkDto?>? links)
+        {
+            foreach (var link in links ?? [])
+            {
+                if (link is null || string.IsNullOrWhiteSpace(link.Link)) continue;
+                backgroundJobs.Enqueue<MediaThumbnailService>(s => s.EnsureInBackgroundAsync(link.Link, link.Type));
+            }
         }
 
         /// <summary>

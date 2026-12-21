@@ -7,6 +7,8 @@ using Microsoft.OpenApi.Models;
 using System.Text.Json.Serialization;
 using Hangfire;
 using Infrastructure.Hangfire;
+using Infrastructure.Media;
+using Words.Core.Repositories;
 using Infrastructure.Redis;
 using Ardalis.GuardClauses;
 using YorubaOrganization.Core.Enums;
@@ -153,6 +155,13 @@ services.AddHttpClient("WordsApiClient", (serviceProvider, client) =>
 
     client.BaseAddress = new Uri(baseUrl);
 });
+services.Configure<MediaThumbnailsConfig>(configuration.GetSection("MediaThumbnails"));
+services.AddHttpClient(MediaThumbnailFetcher.HttpClientName, MediaThumbnailFetcher.ConfigureClient)
+    .ConfigurePrimaryHttpMessageHandler(sp => MediaThumbnailFetcher.CreateHandler(
+        sp.GetRequiredService<IOptions<MediaThumbnailsConfig>>().Value.AllowPrivateNetworks));
+services
+    .AddScoped<IMediaThumbnailFetcher, MediaThumbnailFetcher>()
+    .AddScoped<MediaThumbnailService>();
 services
     .AddScoped<EntryFeedbackService<WordEntry>>()
     .AddScoped<WordFeedbackService>()
