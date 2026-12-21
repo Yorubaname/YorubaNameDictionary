@@ -1646,7 +1646,8 @@ ul.alphabets li:hover {
 .media-thumb:hover, .media-thumb:focus { text-decoration: none; color: #333; }
 .media-thumb:focus-visible { outline: 3px solid #20538d; outline-offset: 2px; }
 .media-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.media-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; }
+/* Bottom padding keeps the icon and label clear of a one-line caption, which is always shown on touch screens. */
+.media-placeholder { position: absolute; inset: 0; padding-bottom: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; }
 .media-placeholder .fa { font-size: 24px; }
 .media-placeholder-youtube .fa { color: #e62117; }
 .media-placeholder-instagram .fa { color: #c13584; }
