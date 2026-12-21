@@ -107,23 +107,6 @@ body {
     color: var(--brand-gold) !important;
 }
 
-.btn-donate {
-    background-color: var(--brand-gold);
-    color: white;
-    font-weight: 700;
-    text-transform: uppercase;
-    border-radius: 50px;
-    padding: 8px 24px;
-    border: none;
-    font-size: 0.85rem;
-    transition: all 0.3s ease;
-}
-
-.btn-donate:hover {
-    background-color: var(--brand-gold-dark);
-    transform: translateY(-1px);
-}
-
 /* --- HERO SECTION --- */
 
 .hero-section {
