@@ -4,9 +4,9 @@
     "net10.0": {
       "YorubaOrganization.Core": {
         "type": "Direct",
-        "requested": "[7.5.0, )",
-        "resolved": "7.5.0",
-        "contentHash": "vcTcXJA4tr5cr1EeAG/isRnl8BLuLytv6aM76DpxX6Pni/VkYArEFrR9uO04rvi1dUI8Mbq4eAO8nP5QSj/tpg==",
+        "requested": "[7.6.0, )",
+        "resolved": "7.6.0",
+        "contentHash": "wwDFphvj8R/SBzamQWjPFisBRkA+dhQyfzMt8b6/iz+Ev4au+VI2lAi7o5L2dkSV/SV8WpxGhogLz8+ZbgB9xg==",
         "dependencies": {
           "MediatR.Contracts": "2.0.1"
         }
@@ -19,7 +19,7 @@
       "words.core": {
         "type": "Project",
         "dependencies": {
-          "YorubaOrganization.Core": "[7.5.0, )"
+          "YorubaOrganization.Core": "[7.6.0, )"
         }
       }
     }
