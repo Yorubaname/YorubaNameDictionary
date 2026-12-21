@@ -3,6 +3,7 @@
 @using Words.Core.Utilities
 @using Words.Website.Resources
 @using Words.Website.Utilities
+@using Words.Website.Pages.Shared
 @using Microsoft.AspNetCore.Html
 @using System.Text.Encodings.Web
 @model SingleEntryModel
@@ -291,7 +292,6 @@
                     *@
 
                 </div>
-                @await Html.PartialAsync("Partials/_MediaLinks", Model.Word.MediaLinks?.ToArray() ?? [])
                 @if (!string.IsNullOrEmpty(Model.Word.Morphology?.ToString()))
                 {
 
@@ -385,7 +385,7 @@
 
             </div>
 
-            @await Html.PartialAsync("Partials/_RightSidebar", Model.MostPopular)
+            @await Html.PartialAsync("Partials/_RightSidebar", new RightSidebarModel(Model.MostPopular, Model.Media))
 
         </div>
     </div>

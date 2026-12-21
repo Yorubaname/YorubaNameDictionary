@@ -1,13 +1,19 @@
 @using Words.Website.Resources
+@using Words.Website.Pages.Shared
+@model RightSidebarModel
 
 @inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
 
 <div class="col-lg-4 col-xl-3 popo-bg-p">
-    @if (Model != null)
+    @if (Model.Media.Count > 0)
+    {
+        @await Html.PartialAsync("Partials/_MediaLinks", Model.Media)
+    }
+    @if (Model.MostPopular != null)
     {
         <p class="popotext-p">@Localizer["most-popular"]</p>
         <ul class="popo-wd-p" id="side_popular">
-            @foreach (var popularWord in Model)
+            @foreach (var popularWord in Model.MostPopular)
             {
                 <li><a href="/entries/@popularWord">@popularWord</a></li>
             }

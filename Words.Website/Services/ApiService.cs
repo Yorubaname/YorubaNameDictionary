@@ -105,6 +105,33 @@ namespace Words.Website.Services
             }
         }
 
+        /// <summary>
+        /// Of the given thumbnail ids, the ones the API has an image for. Never throws: on failure the page
+        /// shows placeholders instead of thumbnails.
+        /// </summary>
+        public async Task<HashSet<string>> GetFoundThumbnailIds(string[] ids)
+        {
+            var url = $"{_apiSettings.BaseUrl}/words/media/thumbnails/status";
+            try
+            {
+                var request = new HttpRequestMessage(HttpMethod.Post, url);
+                request.Headers.Add("X-Tenant", _languageService.CurrentTenant);
+                request.Content = JsonContent.Create(ids);
+                var response = await _httpClient.SendAsync(request);
+                if (!response.IsSuccessStatusCode)
+                {
+                    _logger.LogWarning("POST '{Url}' failed with '{Status}'", url, response.StatusCode);
+                    return [];
+                }
+                return (await response.Content.ReadFromJsonAsync<string[]>() ?? []).ToHashSet();
+            }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException)
+            {
+                _logger.LogWarning(ex, "POST '{Url}' failed", url);
+                return [];
+            }
+        }
+
         private async Task<WordEntryDto[]?> GetFilteredWordsResponse(string endpoint)
         {
             var words = await GetApiResponse<WordEntryDto[]?>(endpoint);

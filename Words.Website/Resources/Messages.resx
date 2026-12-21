@@ -673,4 +673,32 @@
     <value>Open on {0}</value>
     <comment>Word page: link to the original media. {0} is the platform name.</comment>
   </data>
+  <data name="entry.media-always-allow" xml:space="preserve">
+    <value>Always allow {0}</value>
+    <comment>Word page, media popup: checkbox to load this platform's embeds without asking again. {0} is the platform name, such as YouTube.</comment>
+  </data>
+  <data name="entry.media-stop-allowing" xml:space="preserve">
+    <value>Stop always allowing {0}</value>
+    <comment>Word page, media popup: link that withdraws 'Always allow'. {0} is the platform name.</comment>
+  </data>
+  <data name="entry.media-close" xml:space="preserve">
+    <value>Close</value>
+    <comment>Word page, media popup: label of the close button (read by screen readers).</comment>
+  </data>
+  <data name="entry.media-kind-image" xml:space="preserve">
+    <value>Image</value>
+    <comment>Word page, media sidebar: label of an image with no caption.</comment>
+  </data>
+  <data name="entry.media-kind-audio" xml:space="preserve">
+    <value>Audio</value>
+    <comment>Word page, media sidebar: label of an audio clip with no caption.</comment>
+  </data>
+  <data name="entry.media-kind-video" xml:space="preserve">
+    <value>Video</value>
+    <comment>Word page, media sidebar: label of a video file with no caption.</comment>
+  </data>
+  <data name="entry.media-kind-link" xml:space="preserve">
+    <value>Link</value>
+    <comment>Word page, media sidebar: label of a web link with no caption.</comment>
+  </data>
 </root>

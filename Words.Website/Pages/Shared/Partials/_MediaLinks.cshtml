@@ -1,56 +1,97 @@
-@using Words.Core.Dto.Response
-@using Words.Core.Utilities
+@using Words.Website.Pages.Shared
 @using Words.Website.Resources
-@model MediaLinkDto[]
+@model IReadOnlyList<MediaTile>
 @inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
+@*
+    YDICT-114: media as same-size thumbnails in the sidebar. Clicking one opens #media-modal (scripts.js).
+    Thumbnails come from our own server; nothing third-party loads until the visitor asks for it.
+*@
 @{
-    var items = (Model ?? [])
-        .Select(link => (Link: link, Render: MediaLinkInspector.Inspect(link.Link, link.Type).Render))
-        .Where(x => x.Render is not null)
-        .ToList();
-
-    // YouTube, TikTok and Facebook videos are played; Instagram, X and Facebook posts are viewed.
-    bool IsVideo(MediaRender render) =>
-        render.Platform is "YouTube" or "TikTok"
-        || (render.Platform == "Facebook" && render.Url.Contains("/plugins/video.php", StringComparison.Ordinal));
-}
-@if (items.Count > 0)
-{
-    <div id="media-links" class="row widget">
-        <h2 class="ptm">@Localizer["entry.media"]</h2>
-
-        @foreach (var (link, render) in items)
+    string Icon(MediaTile tile) => tile.ProviderKey switch
+    {
+        "youtube" => "fa-youtube-play",
+        "tiktok" => "fa-music",
+        "instagram" => "fa-instagram",
+        "facebook" => "fa-facebook-official",
+        "x" => "fa-twitter",
+        _ => tile.Kind switch
         {
-            var caption = string.IsNullOrWhiteSpace(link.Caption) ? null : link.Caption;
-            var kind = render!.Kind.ToString().ToLowerInvariant();
-            <div class="media-item" data-kind="@kind">
-                @switch (render.Kind)
-                {
-                    case MediaRenderKind.Iframe:
-                        <div class="media-placeholder" data-embed-src="@render.Url" data-shape="@render.Shape.ToString().ToLowerInvariant()">
-                            <button type="button" class="media-load btn btn-default">@Localizer[IsVideo(render) ? "entry.media-play" : "entry.media-view-post"]</button>
-                            <small class="media-cookie-notice text-muted">@Localizer["entry.media-cookie-notice", render.Platform ?? ""]</small>
-                        </div>
-                        <div><a class="media-open" href="@link.Link.Trim()" target="_blank" rel="noopener nofollow ugc">@Localizer["entry.media-open-on", render.Platform ?? ""]</a></div>
-                        break;
-                    case MediaRenderKind.Image:
-                        <a href="@render.Url" target="_blank" rel="noopener nofollow ugc"><img src="@render.Url" alt="@caption" loading="lazy" class="media-image"></a>
-                        break;
-                    case MediaRenderKind.Audio:
-                        <audio controls preload="none" src="@render.Url"></audio>
-                        break;
-                    case MediaRenderKind.Video:
-                        <video controls preload="none" src="@render.Url" class="media-video"></video>
-                        break;
-                    default:
-                        <a href="@render.Url" target="_blank" rel="noopener nofollow ugc">@(caption ?? render.Url)</a>
-                        break;
-                }
-                @if (caption is not null && render.Kind != MediaRenderKind.Link)
-                {
-                    <div><small class="text-muted fst-italic">@caption</small></div>
-                }
-            </div>
-        }
-    </div>
+            "image" => "fa-picture-o",
+            "audio" => "fa-music",
+            "video" => "fa-film",
+            _ => "fa-external-link",
+        },
+    };
+
+    string KindName(MediaTile tile) => tile.Platform ?? Localizer[$"entry.media-kind-{tile.Kind}"].Value;
 }
+<div id="media-links" class="media-sidebar">
+    <p class="popotext-p">@Localizer["entry.media"]</p>
+    <ul class="media-grid">
+        @foreach (var tile in Model)
+        {
+            var label = tile.Caption ?? KindName(tile);
+            <li class="media-tile" data-kind="@tile.Kind">
+                @if (tile.Kind == "link")
+                {
+                    <a class="media-thumb" href="@tile.OpenUrl" target="_blank" rel="noopener nofollow ugc" title="@label" aria-label="@label">
+                        <span class="media-placeholder"><i class="fa @Icon(tile)" aria-hidden="true"></i><span>@KindName(tile)</span></span>
+                        <span class="media-thumb-caption" aria-hidden="true">@label</span>
+                    </a>
+                }
+                else
+                {
+                    <button type="button" class="media-thumb" title="@label" aria-label="@label" aria-haspopup="dialog"
+                            data-kind="@tile.Kind" data-src="@tile.Src" data-open-url="@tile.OpenUrl"
+                            data-platform="@tile.Platform" data-provider="@tile.ProviderKey" data-shape="@tile.Shape"
+                            data-video="@(tile.IsVideo ? "true" : "false")" data-caption="@tile.Caption" data-kind-name="@KindName(tile)">
+                        @if (tile.ThumbnailUrl is not null)
+                        {
+                            <img class="media-thumb-img" src="@tile.ThumbnailUrl" alt="" loading="lazy">
+                        }
+                        else
+                        {
+                            <span class="media-placeholder media-placeholder-@(tile.ProviderKey ?? tile.Kind)"><i class="fa @Icon(tile)" aria-hidden="true"></i><span>@KindName(tile)</span></span>
+                        }
+                        @if (tile.IsVideo || tile.Kind == "audio")
+                        {
+                            <span class="media-thumb-play" aria-hidden="true"><i class="fa fa-play"></i></span>
+                        }
+                        <span class="media-thumb-caption" aria-hidden="true">@label</span>
+                    </button>
+                }
+            </li>
+        }
+    </ul>
+</div>
+
+<div class="modal fade" id="media-modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="media-modal-title"
+     data-open-on="@Localizer["entry.media-open-on", "{0}"]"
+     data-cookie-notice="@Localizer["entry.media-cookie-notice", "{0}"]"
+     data-always-allow="@Localizer["entry.media-always-allow", "{0}"]"
+     data-stop-allowing="@Localizer["entry.media-stop-allowing", "{0}"]"
+     data-play="@Localizer["entry.media-play"]"
+     data-view-post="@Localizer["entry.media-view-post"]">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="@Localizer["entry.media-close"]"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="media-modal-title"></h4>
+            </div>
+            <div class="modal-body">
+                <div class="media-consent" hidden>
+                    <p class="media-consent-text"></p>
+                    <button type="button" class="btn btn-primary media-consent-play"></button>
+                    <div class="checkbox">
+                        <label><input type="checkbox" class="media-consent-always"> <span class="media-consent-always-text"></span></label>
+                    </div>
+                </div>
+                <div class="media-stage"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-link media-consent-forget" hidden></button>
+                <a class="media-modal-open" href="#" target="_blank" rel="noopener nofollow ugc"></a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -20,6 +20,7 @@ namespace Words.Website.Pages
         public WordEntryDto Word { get; set; } = new();
         public List<string> Letters { get; private set; } = [];
         public string[] MostPopular { get; set; } = [];
+        public IReadOnlyList<MediaTile> Media { get; private set; } = [];
 
         public async Task<IActionResult> OnGet(string wordEntry)
         {
@@ -47,8 +48,20 @@ namespace Words.Website.Pages
 
             var searchActivity = await _apiService.GetRecentStats();
             MostPopular = searchActivity?.MostPopular ?? [];
+            Media = await BuildMediaTiles(word);
 
             return Page();
+        }
+
+        // Thumbnails are served from our own address; a link without a stored one shows a placeholder.
+        private async Task<IReadOnlyList<MediaTile>> BuildMediaTiles(WordEntryDto word)
+        {
+            var tiles = MediaTile.FromLinks(word.MediaLinks);
+            var ids = tiles.Select(t => t.ThumbnailId).OfType<string>().Distinct().ToArray();
+            var found = ids.Length == 0 ? [] : await _apiService.GetFoundThumbnailIds(ids);
+            return tiles
+                .Select(t => t.ThumbnailId is { } id && found.Contains(id) ? t.Tile with { ThumbnailUrl = MediaTile.ThumbnailPath + id } : t.Tile)
+                .ToList();
         }
     }
 }
