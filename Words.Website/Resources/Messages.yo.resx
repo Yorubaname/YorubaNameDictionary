@@ -269,10 +269,6 @@
     <value>YorubaWord - Multimedia Dictionary of Yoruba Words</value>
     <comment>Not shown on the page: the description search engines show under the site's link.</comment>
   </data>
-  <data name="layout.donate-alt" xml:space="preserve">
-    <value>PayPal – The safer, easier way to pay online!</value>
-    <comment>Home and other pages: text read out for the PayPal Donate button image.</comment>
-  </data>
   <data name="home.title" xml:space="preserve">
     <value>Home</value>
     <comment>Home page: browser tab title, before ' - YorubaWord'.</comment>

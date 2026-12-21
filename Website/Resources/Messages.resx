@@ -126,9 +126,6 @@
   <data name="welcome" xml:space="preserve">
     <value>Welcome</value>
   </data>
-  <data name="donate" xml:space="preserve">
-    <value>Donate</value>
-  </data>
   <data name="volunteer" xml:space="preserve">
     <value>Volunteer</value>
   </data>
