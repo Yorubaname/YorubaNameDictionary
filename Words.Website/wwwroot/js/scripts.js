@@ -394,12 +394,16 @@ window.ywConsent = (function () {
         return element;
     }
 
-    function showInStage(element) {
+    // Native media takes focus so its controls work from the keyboard. An embed doesn't: focus inside a
+    // third-party frame sends key presses to that site, so Escape would no longer close the popup.
+    function showInStage(element, focusIt) {
         var stage = part('.media-stage');
         stage.textContent = '';
         stage.appendChild(element);
-        element.tabIndex = -1;
-        element.focus();
+        if (focusIt) {
+            element.tabIndex = -1;
+            element.focus();
+        }
     }
 
     function showForget(media) {
@@ -410,8 +414,9 @@ window.ywConsent = (function () {
 
     function loadEmbed(media) {
         part('.media-consent').hidden = true;
-        showInStage(buildEmbed(media));
+        showInStage(buildEmbed(media), false);
         showForget(media);
+        part('button.close').focus();
     }
 
     function showConsent(media) {
@@ -474,7 +479,7 @@ window.ywConsent = (function () {
                 if (!current) return;
                 if (current.needsConsent) part('.media-consent-play').focus();
                 else if (current.kind === 'iframe') loadEmbed(current);
-                else showInStage(buildNative(current));
+                else showInStage(buildNative(current), true);
             })
             .on('hidden.bs.modal', function () {
                 // Removing the player stops playback.
