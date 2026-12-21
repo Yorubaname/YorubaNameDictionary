@@ -1636,3 +1636,41 @@ ul.alphabets li:hover {
 	-moz-column-width: 100px;
 	column-width: 100px;
 } */
+
+/* Media in the entry page's sidebar (YDICT-114): same-size tiles, played in #media-modal */
+.media-sidebar { padding: 0 15px 10px; text-align: left; }
+.media-sidebar .popotext-p { text-align: center; }
+.media-grid { list-style: none; margin: 0 0 15px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.media-tile { margin: 0; }
+.media-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; background: #f0f0f0; cursor: pointer; color: #333; text-decoration: none; }
+.media-thumb:hover, .media-thumb:focus { text-decoration: none; color: #333; }
+.media-thumb:focus-visible { outline: 3px solid #20538d; outline-offset: 2px; }
+.media-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Bottom padding keeps the icon and label clear of a one-line caption, which is always shown on touch screens. */
+.media-placeholder { position: absolute; inset: 0; padding-bottom: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; }
+.media-placeholder .fa { font-size: 24px; }
+.media-placeholder-youtube .fa { color: #e62117; }
+.media-placeholder-instagram .fa { color: #c13584; }
+.media-placeholder-facebook .fa { color: #1877f2; }
+.media-placeholder-x .fa, .media-placeholder-tiktok .fa { color: #111; }
+.media-thumb-play { position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; pointer-events: none; }
+.media-thumb-play .fa { margin-left: 3px; }
+/* The caption shows on hover and on keyboard focus. */
+.media-thumb-caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 6px; background: rgba(0, 0, 0, .75); color: #fff; font-size: 12px; line-height: 1.3; text-align: left; opacity: 0; transition: opacity .15s; pointer-events: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.media-thumb:hover .media-thumb-caption, .media-thumb:focus .media-thumb-caption { opacity: 1; }
+@media (hover: none) { .media-thumb-caption { opacity: 1; } }
+
+/* Bootstrap's .btn sets display, which would override the hidden attribute. */
+#media-modal [hidden] { display: none !important; }
+#media-modal .modal-dialog { width: auto; max-width: 720px; margin: 30px auto; padding: 0 10px; }
+#media-modal .modal-dialog.media-modal-portrait { max-width: 420px; }
+#media-modal .modal-title { overflow-wrap: anywhere; }
+#media-modal .media-consent { text-align: center; padding: 20px 10px; }
+#media-modal .media-consent .checkbox { margin-top: 15px; }
+#media-modal .media-stage iframe { border: 0; display: block; width: 100%; }
+#media-modal .media-stage iframe[data-shape="landscape"] { aspect-ratio: 16 / 9; }
+#media-modal .media-stage iframe[data-shape="portrait"] { height: min(600px, 70vh); }
+#media-modal .media-stage img, #media-modal .media-stage video { display: block; max-width: 100%; max-height: 70vh; margin: 0 auto; }
+#media-modal .media-stage audio { width: 100%; }
+#media-modal .modal-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+#media-modal .modal-footer .media-modal-open { margin-left: auto; }

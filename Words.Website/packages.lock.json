@@ -76,19 +76,19 @@
       },
       "YorubaOrganization.Application": {
         "type": "Transitive",
-        "resolved": "7.4.0",
-        "contentHash": "qozUK+be75HJ6KEcHHz/DvboLgA7cj8rs/nxZEsOTIGFbMHiLkx3uiJx3LDvGLmI1dLZbM5arR2RHrZpablTpA==",
+        "resolved": "7.6.0",
+        "contentHash": "MzX1srcYiqoWiIrBHhWtIyZfSmENBDxVX3/4ArMKSDo17FEpYwI59Cyv8AgDRoui59GLn0ActlAKKVj2GoDSkQ==",
         "dependencies": {
           "Ardalis.GuardClauses": "5.0.0",
           "BCrypt.Net-Next": "4.2.0",
           "MediatR": "12.5.0",
-          "YorubaOrganization.Core": "7.4.0"
+          "YorubaOrganization.Core": "7.6.0"
         }
       },
       "YorubaOrganization.Core": {
         "type": "Transitive",
-        "resolved": "7.4.0",
-        "contentHash": "44mtys1HuEAoOPOhS58nw2RS24OpYsGAnPXqpdhi6wAet6lKo4gaDARLNKMGooU8DJfKxZU5nXTpEjSuEX0n+A==",
+        "resolved": "7.6.0",
+        "contentHash": "wwDFphvj8R/SBzamQWjPFisBRkA+dhQyfzMt8b6/iz+Ev4au+VI2lAi7o5L2dkSV/SV8WpxGhogLz8+ZbgB9xg==",
         "dependencies": {
           "MediatR.Contracts": "2.0.1"
         }
@@ -105,20 +105,20 @@
           "FluentValidation": "[11.9.1, )",
           "MongoDB.Driver": "[3.13.0, )",
           "Words.Core": "[1.0.0, )",
-          "YorubaOrganization.Application": "[7.*, )"
+          "YorubaOrganization.Application": "[7.6.0, )"
         }
       },
       "core": {
         "type": "Project",
         "dependencies": {
           "Words.Core": "[1.0.0, )",
-          "YorubaOrganization.Core": "[7.*, )"
+          "YorubaOrganization.Core": "[7.6.0, )"
         }
       },
       "words.core": {
         "type": "Project",
         "dependencies": {
-          "YorubaOrganization.Core": "[7.*, )"
+          "YorubaOrganization.Core": "[7.6.0, )"
         }
       }
     }

@@ -15,9 +15,18 @@ namespace Words.Core.Repositories
         Task<WordDefinitionsNeedingReviewPageDto> GetWordsWithDefinitionsNeedingReviewAsync(int page, int count);
         Task<int> CountByStateAsync(State state);
         Task<List<WordEntry>> FindByStateAsync(State state);
-        Task<List<WordEntry>> ListWordsAsync(int pageNumber, int pageSize, State? state, string? submittedBy, string? lastUpdatedBy, string? orderBy);
-        Task<IEnumerable<WordEntry>> GetAllWordsAsync(State? state, string? submittedBy, string? lastUpdatedBy, string? orderBy);
-        Task<long> CountWordsAsync(State? state, string? submittedBy, string? lastUpdatedBy);
+        /// <summary>
+        /// Words in any of <paramref name="states"/>; with no states, every word except soft-deleted ones.
+        /// </summary>
+        Task<List<WordEntry>> ListWordsAsync(int pageNumber, int pageSize, State[]? states, string? submittedBy, string? lastUpdatedBy, string? orderBy);
+        Task<IEnumerable<WordEntry>> GetAllWordsAsync(State[]? states, string? submittedBy, string? lastUpdatedBy, string? orderBy);
+        Task<long> CountWordsAsync(State[]? states, string? submittedBy, string? lastUpdatedBy);
+
+        /// <summary>
+        /// Soft-deleted words, most recently deleted first, either awaiting review or already dismissed.
+        /// </summary>
+        Task<List<WordEntry>> ListSoftDeletedAsync(bool dismissed, int pageNumber, int pageSize);
+        Task<long> CountSoftDeletedAsync(bool dismissed);
         Task<WordEntry?> GetByIdAsync(string id);
         Task<WordEntry?> AcceptSuggestionAsync(string id, string? acceptedBy = null);
         Task<bool> DeleteAsync(string id);

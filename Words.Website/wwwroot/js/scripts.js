@@ -320,3 +320,180 @@ $(function () {
     });
 
 });
+
+// Consent for optional third-party content, stored in the browser (YDICT-114). YDICT-115's cookie banner is
+// meant to read and write the same object, so a visitor is never asked twice:
+//   localStorage['yw-consent'] = { "v": 1, "embeds": { "youtube": true, ... } }
+window.ywConsent = (function () {
+    var KEY = 'yw-consent';
+    function read() {
+        try {
+            var value = JSON.parse(window.localStorage.getItem(KEY) || '{}');
+            return value && typeof value === 'object' ? value : {};
+        } catch (e) {
+            return {};
+        }
+    }
+    function write(value) {
+        value.v = 1;
+        try { window.localStorage.setItem(KEY, JSON.stringify(value)); } catch (e) { /* storage blocked: ask every time */ }
+    }
+    return {
+        embedAllowed: function (provider) {
+            var embeds = read().embeds;
+            return !!(provider && embeds && embeds[provider] === true);
+        },
+        setEmbedAllowed: function (provider, allowed) {
+            var value = read();
+            if (!value.embeds || typeof value.embeds !== 'object') value.embeds = {};
+            if (allowed) value.embeds[provider] = true; else delete value.embeds[provider];
+            write(value);
+        }
+    };
+})();
+
+// Media popup (YDICT-114). Sidebar thumbnails open #media-modal. Platform embeds load only after the visitor
+// clicks Play in the consent notice (or has chosen "Always allow" for that platform); closing the popup empties
+// it, which stops playback.
+(function () {
+    var opener = null;
+    var current = null;
+
+    function format(template, value) { return (template || '').replace('{0}', value || ''); }
+    function modal() { return document.getElementById('media-modal'); }
+    function part(selector) { return modal().querySelector(selector); }
+
+    function buildEmbed(media) {
+        var frame = document.createElement('iframe');
+        frame.src = media.src;
+        frame.title = media.caption || media.kindName || '';
+        frame.setAttribute('data-shape', media.shape || 'landscape');
+        frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        frame.setAttribute('allowfullscreen', '');
+        // Sandboxed for every provider. allow-popups-to-escape-sandbox is needed: without it a link opened from
+        // inside the embed (Watch on YouTube, View profile) inherits the sandbox and YouTube, Instagram, Facebook
+        // and X refused to load it (YDICT-77). Playback worked without it.
+        frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation');
+        frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        return frame;
+    }
+
+    function buildNative(media) {
+        var element;
+        if (media.kind === 'image') {
+            element = document.createElement('img');
+            element.alt = media.caption || '';
+            element.setAttribute('referrerpolicy', 'no-referrer');
+        } else {
+            element = document.createElement(media.kind === 'audio' ? 'audio' : 'video');
+            element.controls = true;
+            element.autoplay = true;
+            element.preload = 'auto';
+        }
+        element.src = media.src;
+        return element;
+    }
+
+    // Native media takes focus so its controls work from the keyboard. An embed doesn't: focus inside a
+    // third-party frame sends key presses to that site, so Escape would no longer close the popup.
+    function showInStage(element, focusIt) {
+        var stage = part('.media-stage');
+        stage.textContent = '';
+        stage.appendChild(element);
+        if (focusIt) {
+            element.tabIndex = -1;
+            element.focus();
+        }
+    }
+
+    function showForget(media) {
+        var forget = part('.media-consent-forget');
+        forget.hidden = !(media.provider && window.ywConsent.embedAllowed(media.provider));
+        forget.textContent = format(modal().getAttribute('data-stop-allowing'), media.platform);
+    }
+
+    function loadEmbed(media) {
+        part('.media-consent').hidden = true;
+        showInStage(buildEmbed(media), false);
+        showForget(media);
+        part('button.close').focus();
+    }
+
+    function showConsent(media) {
+        var m = modal();
+        part('.media-consent-text').textContent = format(m.getAttribute('data-cookie-notice'), media.platform);
+        part('.media-consent-play').textContent = m.getAttribute(media.video ? 'data-play' : 'data-view-post');
+        part('.media-consent-always').checked = false;
+        part('.media-consent-always-text').textContent = format(m.getAttribute('data-always-allow'), media.platform);
+        part('.media-consent').hidden = false;
+    }
+
+    function open(thumb) {
+        var m = modal();
+        if (!m || !window.jQuery) return;
+        var d = thumb.dataset;
+        current = {
+            kind: d.kind, src: d.src, openUrl: d.openUrl, platform: d.platform, provider: d.provider,
+            shape: d.shape, video: d.video === 'true', caption: d.caption, kindName: d.kindName
+        };
+        opener = thumb;
+
+        part('.modal-title').textContent = current.caption || current.kindName || '';
+        part('.modal-dialog').classList.toggle('media-modal-portrait', current.kind === 'iframe' && current.shape === 'portrait');
+        part('.media-stage').textContent = '';
+        part('.media-consent').hidden = true;
+        part('.media-consent-forget').hidden = true;
+
+        var openLink = part('.media-modal-open');
+        openLink.hidden = !current.platform;
+        openLink.href = current.openUrl || '#';
+        openLink.textContent = format(m.getAttribute('data-open-on'), current.platform);
+
+        current.needsConsent = current.kind === 'iframe' && !window.ywConsent.embedAllowed(current.provider);
+        if (current.needsConsent) showConsent(current);
+        window.jQuery(m).modal('show');
+    }
+
+    document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target.closest) return;
+
+        var thumb = target.closest('button.media-thumb');
+        if (thumb) { open(thumb); return; }
+        if (!current) return;
+
+        if (target.closest('.media-consent-play')) {
+            if (part('.media-consent-always').checked) window.ywConsent.setEmbedAllowed(current.provider, true);
+            loadEmbed(current);
+        } else if (target.closest('.media-consent-forget')) {
+            window.ywConsent.setEmbedAllowed(current.provider, false);
+            part('.media-consent-forget').hidden = true;
+        }
+    });
+
+    // Bootstrap closes on Escape only once focus is inside the popup, which happens after its fade-in;
+    // this also catches an Escape pressed during that moment.
+    document.addEventListener('keydown', function (event) {
+        if (current && (event.key === 'Escape' || event.key === 'Esc') && window.jQuery) window.jQuery(modal()).modal('hide');
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        var m = modal();
+        if (!m || !window.jQuery) return;
+        window.jQuery(m)
+            .on('shown.bs.modal', function () {
+                if (!current) return;
+                if (current.needsConsent) part('.media-consent-play').focus();
+                else if (current.kind === 'iframe') loadEmbed(current);
+                else showInStage(buildNative(current), true);
+            })
+            .on('hidden.bs.modal', function () {
+                // Removing the player stops playback.
+                part('.media-stage').textContent = '';
+                part('.media-consent').hidden = true;
+                current = null;
+                if (opener) opener.focus();
+                opener = null;
+            });
+    });
+})();

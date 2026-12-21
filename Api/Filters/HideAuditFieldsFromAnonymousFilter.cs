@@ -72,6 +72,7 @@ public sealed class HideAuditFieldsFromAnonymousFilter : IResultFilter
                 word.Publishers = null!;
                 word.Modifiers = null!;
                 word.Unpublishers = null!;
+                word.SoftDeletion = null;
                 break;
             case WordEntryMiniDto miniWord:
                 miniWord.SubmittedBy = null;

@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Routing;
 using Words.Core.Dto.Response;
 using Xunit;
 using YorubaOrganization.Core.Entities;
+using YorubaOrganization.Core.Entities.Partials;
 
 namespace Test.Filters
 {
@@ -31,6 +32,7 @@ namespace Test.Filters
             word.Publishers.Should().BeNull();
             word.Modifiers.Should().BeNull();
             word.Unpublishers.Should().BeNull();
+            word.SoftDeletion.Should().BeNull();
         }
 
         [Fact]
@@ -84,6 +86,7 @@ namespace Test.Filters
             word.SubmittedBy.Should().Be(Email);
             word.UpdatedBy.Should().Be(Email);
             word.Publishers.Should().ContainSingle();
+            word.SoftDeletion!.DeletedBy.Should().Be(Email);
             name.SubmittedBy.Should().Be(Email);
         }
 
@@ -94,7 +97,8 @@ namespace Test.Filters
             UpdatedBy = Email,
             Publishers = [new AuditStamp(Email)],
             Modifiers = [new AuditStamp(Email)],
-            Unpublishers = [new AuditStamp(Email)]
+            Unpublishers = [new AuditStamp(Email)],
+            SoftDeletion = new SoftDeletion { OriginalTitle = "ade", Comment = "why", DeletedBy = Email }
         };
 
         private static void Run(object value, bool signedIn) => Run(new OkObjectResult(value), signedIn);

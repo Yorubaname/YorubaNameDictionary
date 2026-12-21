@@ -1,0 +1,98 @@
+@using Words.Website.Pages.Shared
+@using Words.Website.Resources
+@model IReadOnlyList<MediaTile>
+@inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
+@*
+    YDICT-114: media as same-size thumbnails in the sidebar. Clicking one opens #media-modal (scripts.js).
+    Thumbnails come from our own server; nothing third-party loads until the visitor asks for it.
+*@
+@{
+    string Icon(MediaTile tile) => tile.ProviderKey switch
+    {
+        "youtube" => "fa-youtube-play",
+        "tiktok" => "fa-music",
+        "instagram" => "fa-instagram",
+        "facebook" => "fa-facebook-official",
+        "x" => "fa-twitter",
+        _ => tile.Kind switch
+        {
+            "image" => "fa-picture-o",
+            "audio" => "fa-music",
+            "video" => "fa-film",
+            _ => "fa-external-link",
+        },
+    };
+
+    string KindName(MediaTile tile) => tile.Platform ?? Localizer[$"entry.media-kind-{tile.Kind}"].Value;
+}
+<div id="media-links" class="media-sidebar">
+    <p class="popotext-p">@Localizer["entry.media"]</p>
+    <ul class="media-grid">
+        @foreach (var tile in Model)
+        {
+            var label = tile.Caption ?? KindName(tile);
+            <li class="media-tile" data-kind="@tile.Kind">
+                @if (tile.Kind == "link")
+                {
+                    <a class="media-thumb" href="@tile.OpenUrl" target="_blank" rel="noopener nofollow ugc" title="@label" aria-label="@label">
+                        <span class="media-placeholder"><i class="fa @Icon(tile)" aria-hidden="true"></i><span>@KindName(tile)</span></span>
+                        <span class="media-thumb-caption" aria-hidden="true">@label</span>
+                    </a>
+                }
+                else
+                {
+                    <button type="button" class="media-thumb" title="@label" aria-label="@label" aria-haspopup="dialog"
+                            data-kind="@tile.Kind" data-src="@tile.Src" data-open-url="@tile.OpenUrl"
+                            data-platform="@tile.Platform" data-provider="@tile.ProviderKey" data-shape="@tile.Shape"
+                            data-video="@(tile.IsVideo ? "true" : "false")" data-caption="@tile.Caption" data-kind-name="@KindName(tile)">
+                        @if (tile.ThumbnailUrl is not null)
+                        {
+                            <img class="media-thumb-img" src="@tile.ThumbnailUrl" alt="" loading="lazy">
+                        }
+                        else
+                        {
+                            <span class="media-placeholder media-placeholder-@(tile.ProviderKey ?? tile.Kind)"><i class="fa @Icon(tile)" aria-hidden="true"></i><span>@KindName(tile)</span></span>
+                        }
+                        @* Over a real thumbnail only: a placeholder's icon already says what it is. *@
+                        @if (tile.ThumbnailUrl is not null && tile.IsVideo)
+                        {
+                            <span class="media-thumb-play" aria-hidden="true"><i class="fa fa-play"></i></span>
+                        }
+                        <span class="media-thumb-caption" aria-hidden="true">@label</span>
+                    </button>
+                }
+            </li>
+        }
+    </ul>
+</div>
+
+<div class="modal fade" id="media-modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="media-modal-title"
+     data-open-on="@Localizer["entry.media-open-on", "{0}"]"
+     data-cookie-notice="@Localizer["entry.media-cookie-notice", "{0}"]"
+     data-always-allow="@Localizer["entry.media-always-allow", "{0}"]"
+     data-stop-allowing="@Localizer["entry.media-stop-allowing", "{0}"]"
+     data-play="@Localizer["entry.media-play"]"
+     data-view-post="@Localizer["entry.media-view-post"]">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="@Localizer["entry.media-close"]"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="media-modal-title"></h4>
+            </div>
+            <div class="modal-body">
+                <div class="media-consent" hidden>
+                    <p class="media-consent-text"></p>
+                    <button type="button" class="btn btn-primary media-consent-play"></button>
+                    <div class="checkbox">
+                        <label><input type="checkbox" class="media-consent-always"> <span class="media-consent-always-text"></span></label>
+                    </div>
+                </div>
+                <div class="media-stage"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-link media-consent-forget" hidden></button>
+                <a class="media-modal-open" href="#" target="_blank" rel="noopener nofollow ugc"></a>
+            </div>
+        </div>
+    </div>
+</div>
