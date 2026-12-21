@@ -4,9 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Net;
 using Words.Core.Dto.Request;
 using Words.Core.Dto.Response;
-using Words.Core.Repositories;
 using Words.Core.Utilities;
-using YorubaOrganization.Core.Enums;
 
 namespace Api.Controllers.Words
 {
@@ -53,28 +51,6 @@ namespace Api.Controllers.Words
         {
             if (ids is null || ids.Length > 100) return BadRequest("Send at most 100 ids.");
             return Ok((await thumbnails.FoundIdsAsync(ids)).ToArray());
-        }
-
-        /// <summary>
-        /// Fetches thumbnails for every saved media link that doesn't have one yet. Safe to run again.
-        /// Links whose thumbnail wasn't found are retried only after a day.
-        /// </summary>
-        [HttpPost("thumbnails/backfill")]
-        [Authorize(Policy = "AdminOnly")]
-        [ProducesResponseType(typeof(MediaThumbnailBackfillResult), (int)HttpStatusCode.OK)]
-        public async Task<IActionResult> Backfill([FromServices] IWordEntryRepository words, CancellationToken cancellationToken)
-        {
-            var links = new List<(string, MediaType)>();
-            foreach (var state in Enum.GetValues<State>())
-            {
-                foreach (var word in await words.FindByStateAsync(state))
-                {
-                    links.AddRange((word.MediaLinks ?? [])
-                        .Where(l => !string.IsNullOrWhiteSpace(l?.Url))
-                        .Select(l => (l.Url, l.Type)));
-                }
-            }
-            return Ok(await thumbnails.BackfillAsync(links, cancellationToken));
         }
 
         private static string ThumbnailText(ThumbnailState state) => state switch

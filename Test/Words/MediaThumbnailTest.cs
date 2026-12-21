@@ -233,25 +233,6 @@ namespace Test.Words
         }
 
         [Fact]
-        public async Task Backfill_CountsEachDistinctLinkOnce()
-        {
-            var repo = new FakeRepo();
-            var fetcher = new CountingFetcher(new FetchedThumbnail("image/png", Png));
-            var service = new MediaThumbnailService(repo, fetcher, NullLogger<MediaThumbnailService>.Instance);
-
-            var result = await service.BackfillAsync([
-                ("https://example.com/a.png", MediaType.IMAGE),
-                (" https://example.com/a.png", MediaType.IMAGE),
-                ("https://x.com/a/status/1", MediaType.X),
-                ("https://example.com/a.mp3", MediaType.AUDIO),
-            ]);
-
-            result.Should().Be(new MediaThumbnailBackfillResult(3, 1, 1, 1));
-            (await service.BackfillAsync([("https://example.com/a.png", MediaType.IMAGE)])).Found.Should().Be(1);
-            fetcher.Calls.Should().Be(1);
-        }
-
-        [Fact]
         public async Task FoundIds_IgnoresInvalidAndMissingIds()
         {
             var repo = new FakeRepo();

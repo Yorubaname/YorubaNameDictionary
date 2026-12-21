@@ -121,23 +121,6 @@ namespace Test.Integration.MediaLinks
             stored!.Status.Should().Be(MediaThumbnailStatus.Found);
         }
 
-        [Fact]
-        public async Task Backfill_IsAdminOnly_AndFetchesSavedLinks()
-        {
-            var link = $"https://example.com/found-backfill-{_suffix}.png";
-            (await Send(HttpMethod.Post, "/api/v1/words", WordBody(link, "IMAGE"))).IsSuccessStatusCode.Should().BeTrue();
-            var anonymous = new HttpRequestMessage(HttpMethod.Post, "/api/v1/words/media/thumbnails/backfill");
-            anonymous.Headers.Host = DictionaryHost;
-            (await _client.SendAsync(anonymous)).StatusCode.Should().Be(HttpStatusCode.Unauthorized);
-
-            var response = await Send(HttpMethod.Post, "/api/v1/words/media/thumbnails/backfill", null);
-
-            response.StatusCode.Should().Be(HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
-            using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-            json.RootElement.GetProperty("links").GetInt32().Should().BeGreaterThan(0);
-            (await Thumbnails.Find(t => t.Id == MediaThumbnailKey.For(link)).FirstOrDefaultAsync())!.Status.Should().Be(MediaThumbnailStatus.Found);
-        }
-
         private async Task<JsonElement> Inspect(string link, string? type)
         {
             var response = await Send(HttpMethod.Post, "/api/v1/words/media/inspect", JsonSerializer.Serialize(new { link, type }));

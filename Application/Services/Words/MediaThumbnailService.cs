@@ -9,8 +9,6 @@ namespace Application.Services.Words
     /// <summary>What a media link's preview shows: its stored thumbnail, a placeholder, or a local icon.</summary>
     public enum ThumbnailState { Found, NotFound, NotApplicable }
 
-    public record MediaThumbnailBackfillResult(int Links, int Found, int NotFound, int NotApplicable);
-
     public class MediaThumbnailService(
         IMediaThumbnailRepository repository,
         IMediaThumbnailFetcher fetcher,
@@ -61,23 +59,6 @@ namespace Application.Services.Words
             if (valid.Count == 0) return [];
             var infos = await repository.GetInfosAsync(valid);
             return infos.Where(i => i.Status == MediaThumbnailStatus.Found).Select(i => i.Id).ToHashSet();
-        }
-
-        public async Task<MediaThumbnailBackfillResult> BackfillAsync(IEnumerable<(string Link, MediaType Type)> links, CancellationToken cancellationToken = default)
-        {
-            int total = 0, found = 0, notFound = 0, notApplicable = 0;
-            foreach (var (link, type) in links.DistinctBy(l => l.Link.Trim()))
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                total++;
-                switch (await EnsureAsync(link, type, cancellationToken))
-                {
-                    case ThumbnailState.Found: found++; break;
-                    case ThumbnailState.NotFound: notFound++; break;
-                    default: notApplicable++; break;
-                }
-            }
-            return new MediaThumbnailBackfillResult(total, found, notFound, notApplicable);
         }
     }
 }
