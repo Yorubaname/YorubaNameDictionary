@@ -277,6 +277,26 @@
     <value>A Definitive Yorùbá Dictionary</value>
     <comment>Home page: big heading in the blue banner above the search box.</comment>
   </data>
+  <data name="home.word-of-the-day" xml:space="preserve">
+    <value>Ọ̀rọ̀ ọjọ́ òní</value>
+    <comment>Home page: heading above the word of the day.</comment>
+  </data>
+  <data name="home.see-entry" xml:space="preserve">
+    <value>Wo àlàyé kíkún</value>
+    <comment>Home page: link from the word of the day to its page.</comment>
+  </data>
+  <data name="home.word-count" xml:space="preserve">
+    <value>ọ̀rọ̀ nínú atúmọ̀-èdè yìí</value>
+    <comment>Home page: label under the total number of words, e.g. 1,027.</comment>
+  </data>
+  <data name="home.new-this-week" xml:space="preserve">
+    <value>Tuntun lọ́sẹ̀ yìí</value>
+    <comment>Home page: label beside the number of words added in the last 7 days.</comment>
+  </data>
+  <data name="home.new-today" xml:space="preserve">
+    <value>Tuntun lónìí</value>
+    <comment>Home page: label beside the number of words added today.</comment>
+  </data>
   <data name="home.blog-heading" xml:space="preserve">
     <value>Latest from our blog</value>
     <comment>Home page: heading of the blog section (currently hidden).</comment>

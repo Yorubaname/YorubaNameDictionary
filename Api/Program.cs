@@ -167,6 +167,8 @@ services
     .AddScoped<WordFeedbackService>()
     .AddScoped<WordEntryService>()
     .AddScoped<WordSearchService>()
+    .AddScoped<NewWordsService>()
+    .AddScoped<WordOfTheDayService>()
     .AddScoped<WordEtymologyDefinitionsSyncService>()
     .AddScoped<WordEtymologyDefinitionsSyncJob>()
     .AddScoped<NameEtymologyDefinitionsSyncService>()

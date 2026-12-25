@@ -1,0 +1,53 @@
+@model Words.Website.Pages.IndexModel
+@using Words.Website.Resources
+@inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
+
+@{
+    var word = Model.WordOfTheDay;
+    var example = word?.Definition.Examples?.FirstOrDefault(e => !string.IsNullOrWhiteSpace(e.Content));
+}
+
+@if (word != null || Model.WordCount > 0)
+{
+    <section class="wotd-section">
+        <div class="container wotd-row">
+            @if (word != null)
+            {
+                <div class="wotd">
+                    <h2 class="wotd-label">@Localizer["home.word-of-the-day"]</h2>
+                    <p class="wotd-word" lang="yo">@word.Word</p>
+                    <p class="wotd-definition" lang="yo">@word.Definition.Content</p>
+                    @if (!string.IsNullOrWhiteSpace(word.Definition.EnglishTranslation))
+                    {
+                        <p class="wotd-translation" lang="en">@word.Definition.EnglishTranslation</p>
+                    }
+                    @if (example != null)
+                    {
+                        <p class="wotd-example">
+                            <span lang="yo">@example.Content</span>
+                            @if (!string.IsNullOrWhiteSpace(example.EnglishTranslation))
+                            {
+                                <em lang="en">@example.EnglishTranslation</em>
+                            }
+                        </p>
+                    }
+                    <a class="wotd-link" href="/entries/@Uri.EscapeDataString(word.Word)">@Localizer["home.see-entry"]</a>
+                </div>
+            }
+            @if (Model.WordCount > 0)
+            {
+                <div class="word-counter">
+                    <p class="word-counter-total"><strong>@Model.WordCount.ToString("N0")</strong> @Localizer["home.word-count"]</p>
+                    @if (Model.NewWordsThisWeek > 0)
+                    {
+                        <p class="word-counter-new"><span>@Localizer["home.new-this-week"]</span> <strong>@Model.NewWordsThisWeek.ToString("N0")</strong></p>
+                    }
+                    @if (Model.NewWordsToday > 0)
+                    {
+                        <p class="word-counter-new"><span>@Localizer["home.new-today"]</span> <strong>@Model.NewWordsToday.ToString("N0")</strong></p>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+}
