@@ -1,14 +1,14 @@
-// Festive snowfall, drawn on a full-page canvas that ignores clicks.
+// Festive season: a Yorùbá greeting on the home page, and snowfall on a full-page canvas that ignores clicks.
 // The period is set on the script tag, both days included, and repeats every year:
-//   <script src="~/js/snow.js" data-from="12-01" data-to="01-06" defer></script>
+//   <script src="~/js/festive.js" data-from="12-01" data-to="01-06" defer></script>
 // Website and Words.Website each carry a copy of this file: keep them identical.
 (function () {
     'use strict';
 
     var script = document.currentScript;
+    var now = new Date();
 
     function isInPeriod(from, to) {
-        var now = new Date();
         var today = ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
         // A period such as 12-01 to 01-06 runs over the new year.
         return from <= to ? today >= from && today <= to : today >= from || today <= to;
@@ -19,6 +19,15 @@
     var to = script && script.getAttribute('data-to');
     if (!monthDay.test(from) || !monthDay.test(to) || !isInPeriod(from, to)) {
         return;
+    }
+
+    // The page renders the greeting hidden, with the Christmas text; January shows the new year text.
+    var greeting = document.getElementById('festive-greeting');
+    if (greeting) {
+        if (now.getMonth() === 0) {
+            greeting.textContent = greeting.getAttribute('data-new-year');
+        }
+        greeting.hidden = false;
     }
 
     if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -38,7 +47,9 @@
 
     var MAX_FLAKES = 80;
     var PIXELS_PER_FLAKE = 14000; // fewer flakes on smaller screens
-    var width, height, flakes = [], lastTime = null;
+    var POINTER_REACH = 110; // pixels around the mouse pointer where flakes drift away
+    var POINTER_PUSH = 700; // pixels per second squared, right at the pointer
+    var width, height, flakes = [], lastTime = null, pointer = null;
 
     function createFlake(y) {
         return {
@@ -47,8 +58,28 @@
             radius: 1.5 + Math.random() * 2.5,
             speed: 25 + Math.random() * 45, // pixels per second
             sway: 8 + Math.random() * 16,
-            phase: Math.random() * Math.PI * 2
+            phase: Math.random() * Math.PI * 2,
+            pushX: 0, // extra speed from the pointer, which fades out
+            pushY: 0
         };
+    }
+
+    function pushFromPointer(flake, seconds) {
+        if (pointer) {
+            var dx = flake.x + Math.sin(flake.phase) * flake.sway - pointer.x;
+            var dy = flake.y - pointer.y;
+            var distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance > 0 && distance < POINTER_REACH) {
+                var push = POINTER_PUSH * (1 - distance / POINTER_REACH) * seconds / distance;
+                flake.pushX += dx * push;
+                flake.pushY += dy * push;
+            }
+        }
+        var fade = Math.exp(-3 * seconds);
+        flake.pushX *= fade;
+        flake.pushY *= fade;
+        flake.x += flake.pushX * seconds;
+        flake.y += flake.pushY * seconds;
     }
 
     function resize() {
@@ -79,7 +110,8 @@
             var flake = flakes[i];
             flake.y += flake.speed * seconds;
             flake.phase += seconds;
-            if (flake.y - flake.radius > height || flake.x > width) {
+            pushFromPointer(flake, seconds);
+            if (flake.y - flake.radius > height || flake.x > width + 30 || flake.x < -30) {
                 flake = flakes[i] = createFlake(-5);
             }
             context.beginPath();
@@ -92,5 +124,12 @@
     document.body.appendChild(canvas);
     resize();
     window.addEventListener('resize', resize);
+    // Mouse only: flakes moving under a thumb while scrolling would distract.
+    document.addEventListener('pointermove', function (event) {
+        pointer = event.pointerType === 'mouse' ? { x: event.clientX, y: event.clientY } : null;
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () {
+        pointer = null;
+    });
     window.requestAnimationFrame(draw);
 })();
