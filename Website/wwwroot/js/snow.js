@@ -59,9 +59,8 @@
         canvas.height = height * ratio;
         context.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-        // White with a blue-grey edge shows on both the white and the dark parts of the pages.
-        context.fillStyle = 'rgba(255, 255, 255, 0.9)';
-        context.strokeStyle = 'rgba(110, 145, 185, 0.7)';
+        // Solid pale blue shows on both the white and the dark parts of the pages.
+        context.fillStyle = 'rgba(178, 205, 234, 0.9)';
 
         var count = Math.min(MAX_FLAKES, Math.round(width * height / PIXELS_PER_FLAKE));
         flakes.length = Math.min(flakes.length, count);
@@ -86,7 +85,6 @@
             context.beginPath();
             context.arc(flake.x + Math.sin(flake.phase) * flake.sway, flake.y, flake.radius, 0, Math.PI * 2);
             context.fill();
-            context.stroke();
         }
         window.requestAnimationFrame(draw);
     }
