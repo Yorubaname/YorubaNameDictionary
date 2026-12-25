@@ -1,4 +1,19 @@
+/* Lato 2, trimmed to the characters Yoruba and English need. Google Fonts serves Lato 1, which has no
+   e/o with a dot below and no combining tone marks, so browsers drew those letters in another font.
+   Both weights are needed: without a real bold, browsers fake one and letters stop matching. */
+@font-face {
+	font-family: 'Lato';
+	font-weight: 400;
+	font-display: swap;
+	src: url('../fonts/yorubaword-sans-regular.woff2') format('woff2');
+}
 
+@font-face {
+	font-family: 'Lato';
+	font-weight: 700;
+	font-display: swap;
+	src: url('../fonts/yorubaword-sans-bold.woff2') format('woff2');
+}
 
 /* =========== SECTION 1: Bootstrap Override =============== */
 
