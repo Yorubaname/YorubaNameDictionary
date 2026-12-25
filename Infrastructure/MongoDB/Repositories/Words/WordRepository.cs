@@ -177,6 +177,26 @@ namespace Infrastructure.MongoDB.Repositories.Words
             public Definition Definitions { get; set; } = null!;
         }
 
+        public async Task<List<DateTime>> GetFirstPublishDatesSinceAsync(DateTime sinceUtc)
+        {
+            var filter = Builders<WordEntry>.Filter.Eq(word => word.State, State.PUBLISHED)
+                & Builders<WordEntry>.Filter.ElemMatch(word => word.Publishers, stamp => stamp.At >= sinceUtc);
+
+            var histories = await RepoCollection.Find(filter)
+                .Project(word => new { word.Publishers, word.Unpublishers })
+                .ToListAsync();
+
+            return [.. histories
+                .Select(history => new
+                {
+                    FirstPublished = history.Publishers.Min(stamp => stamp.At),
+                    // Unpublished before its first recorded publish means it was already on the website.
+                    WasPublishedBefore = (history.Unpublishers ?? []).Any(stamp => stamp.At < history.Publishers.Min(p => p.At))
+                })
+                .Where(word => word.FirstPublished >= sinceUtc && !word.WasPublishedBefore)
+                .Select(word => word.FirstPublished)];
+        }
+
         public async Task<int> CountByStateAsync(State state)
         {
             var filter = Builders<WordEntry>.Filter.Eq(ne => ne.State, state);

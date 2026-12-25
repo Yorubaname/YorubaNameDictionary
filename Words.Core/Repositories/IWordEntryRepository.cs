@@ -13,6 +13,12 @@ namespace Words.Core.Repositories
         Task<IDictionary<string, string>> AddEnglishDefinitionsAsync(IDictionary<string, string> definitionsByWord, string? currentUser = null);
         Task<IDictionary<string, string>> AddEnglishDefinitionsAsync(IDictionary<string, string[]> definitionsByWord, string? currentUser = null);
         Task<WordDefinitionsNeedingReviewPageDto> GetWordsWithDefinitionsNeedingReviewAsync(int page, int count);
+        /// <summary>
+        /// When each currently published word was first published, for those first published at or after
+        /// <paramref name="sinceUtc"/>. Skips words whose history shows they were on the website before publish
+        /// dates were recorded (November 2026).
+        /// </summary>
+        Task<List<DateTime>> GetFirstPublishDatesSinceAsync(DateTime sinceUtc);
         Task<int> CountByStateAsync(State state);
         Task<List<WordEntry>> FindByStateAsync(State state);
         /// <summary>

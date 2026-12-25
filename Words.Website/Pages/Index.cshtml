@@ -18,6 +18,8 @@ Letters = Model.Letters // Make sure IndexModel exposes Letters
 
 @await Html.PartialAsync("Partials/_Blogs")
 
+@await Html.PartialAsync("Partials/_WordOfTheDay", Model)
+
 <!-- middle section -->
 <section>
     <div class="container">

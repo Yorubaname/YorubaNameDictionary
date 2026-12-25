@@ -1695,3 +1695,30 @@ ul.alphabets li:hover {
 #media-modal .media-stage audio { width: 100%; }
 #media-modal .modal-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 #media-modal .modal-footer .media-modal-open { margin-left: auto; }
+
+/* ============ Home page: word of the day and word counter ============ */
+.wotd-section { background: #e6eef7; padding: 56px 0; color: #333; }
+.wotd-section p { margin: 0; }
+.wotd-row { display: flex; flex-wrap: wrap; gap: 40px 80px; align-items: center; }
+/* Bootstrap's clearfix would count as flex items. */
+.wotd-row:before, .wotd-row:after { display: none; }
+.wotd { flex: 1 1 480px; min-width: 0; }
+.wotd-label { margin: 0 0 12px; font-size: 17px; font-weight: 700; color: #20538d; }
+.wotd-section .wotd-word { margin-bottom: 14px; font-size: 60px; font-weight: 700; line-height: 1.15; color: #20538d; overflow-wrap: anywhere; }
+.wotd-definition, .wotd-translation { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; white-space: pre-line; }
+.wotd-definition { font-size: 20px; line-height: 1.45; }
+.wotd-section .wotd-translation, .wotd-section .wotd-example { margin-top: 12px; font-size: 17px; line-height: 1.5; color: #444; }
+.wotd-example em { display: block; }
+.wotd-link { display: inline-block; margin-top: 14px; font-weight: 700; color: #20538d; text-decoration: underline; }
+.word-counter { flex: 0 1 300px; min-width: 0; }
+.word-counter-total { font-size: 17px; }
+.word-counter-total strong { display: block; font-size: 68px; line-height: 1.05; color: #20538d; }
+.word-counter-new { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-top: 1px solid #a9bfd6; font-size: 16px; }
+.word-counter-total + .word-counter-new { margin-top: 20px; }
+.word-counter-new strong { font-size: 22px; color: #20538d; }
+@media (max-width: 767px) {
+	.wotd-section { padding: 40px 0; }
+	.wotd, .word-counter { flex-basis: 100%; }
+	.wotd-section .wotd-word { font-size: 44px; }
+	.word-counter-total strong { font-size: 56px; }
+}

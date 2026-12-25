@@ -29,6 +29,7 @@ namespace Api.Controllers.Words
         private readonly WordEntryService wordEntryService;
         private readonly ILanguageService languageService;
         private readonly GeoLocationsService geoLocationsService;
+        private readonly NewWordsService newWordsService;
 
         public SearchController(
             WordSearchService searchService,
@@ -37,7 +38,8 @@ namespace Api.Controllers.Words
             IRecentIndexesCache recentIndexesCache,
             WordEntryService wordEntryService,
             ILanguageService languageService,
-            GeoLocationsService geoLocationsService)
+            GeoLocationsService geoLocationsService,
+            NewWordsService newWordsService)
         {
             this.searchService = searchService;
             this.eventPubService = eventPubService;
@@ -46,14 +48,16 @@ namespace Api.Controllers.Words
             this.wordEntryService = wordEntryService;
             this.languageService = languageService;
             this.geoLocationsService = geoLocationsService;
+            this.newWordsService = newWordsService;
         }
 
         [HttpGet("meta")]
-        [ProducesResponseType(typeof(SearchMetadataDto[]), (int)HttpStatusCode.OK)]
+        [ProducesResponseType(typeof(WordsMetadataDto), (int)HttpStatusCode.OK)]
         public async Task<IActionResult> GetMetadata()
         {
             var metadata = await searchService.GetWordsMetadata();
-            return Ok(metadata);
+            var newWords = await newWordsService.GetCounts(DateTime.UtcNow);
+            return Ok(metadata with { NewWordsToday = newWords.Today, NewWordsThisWeek = newWords.ThisWeek });
         }
 
         [HttpGet]
