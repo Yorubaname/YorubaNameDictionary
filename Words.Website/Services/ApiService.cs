@@ -76,6 +76,21 @@ namespace Words.Website.Services
             return GetApiResponse<WordsMetadataDto>("/words/search/meta");
         }
 
+        /// <summary>
+        /// Today's word, or null when there is none. Never throws: the home page works without it.
+        /// </summary>
+        public async Task<WordOfTheDayDto?> GetWordOfTheDay()
+        {
+            try
+            {
+                return await GetApiResponse<WordOfTheDayDto>("/words/word-of-the-day");
+            }
+            catch (Exception)
+            {
+                return null; // Already logged by GetApiResponse.
+            }
+        }
+
         public Task<RecentStats?> GetRecentStats()
         {
             return GetApiResponse<RecentStats>("/words/search/activity/all");

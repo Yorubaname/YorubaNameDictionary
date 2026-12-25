@@ -30,7 +30,8 @@ namespace Infrastructure.MongoDB
             services
                 .AddScoped<IWordEntryRepository, WordRepository>()
                 .AddScoped<IEntryFeedbackRepository<WordEntry>, WordFeedbackRepository>()
-                .AddScoped<IMediaThumbnailRepository, MediaThumbnailRepository>();
+                .AddScoped<IMediaThumbnailRepository, MediaThumbnailRepository>()
+                .AddScoped<IWordOfTheDayRepository, WordOfTheDayRepository>();
             // I decided to use the same Users table for the Names repository and the Words repository.
             // I also decided to use the same GeoLocationsRepository
         }

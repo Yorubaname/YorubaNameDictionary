@@ -22,7 +22,7 @@ namespace Api.Controllers.Words
     [Route("api/v1/[controller]")]
     [ApiController]
     [Authorize(Policy = "AdminAndLexicographers")]
-    public class WordsController(WordEntryService entryService, IValidator<WordDto> createWordValidator, IValidator<MediaLinkDto> mediaLinkValidator, IOptions<WordsConfig> wordsConfig, GeoLocationsService geoLocationsService, IBackgroundJobClientV2 backgroundJobs) : ControllerBase
+    public class WordsController(WordEntryService entryService, IValidator<WordDto> createWordValidator, IValidator<MediaLinkDto> mediaLinkValidator, IOptions<WordsConfig> wordsConfig, GeoLocationsService geoLocationsService, IBackgroundJobClientV2 backgroundJobs, NewWordsService newWordsService) : ControllerBase
     {
         private const int DefaultPage = 1;
         private const int DefaultListCount = 50;
@@ -64,12 +64,15 @@ namespace Api.Controllers.Words
         public async Task<IActionResult> GetMetaData()
         {
             var metaData = await entryService.GetMetadata();
+            var newWords = await newWordsService.GetCounts(DateTime.UtcNow);
             return Ok(new WordsMetadataDto(
                 metaData.TotalEntries,
                 metaData.TotalNewEntries,
                 metaData.TotalModifiedEntries,
                 metaData.TotalPublishedEntries,
-                metaData.TotalUnpublishedEntries
+                metaData.TotalUnpublishedEntries,
+                newWords.Today,
+                newWords.ThisWeek
             ));
         }
 
