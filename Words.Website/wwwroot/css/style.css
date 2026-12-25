@@ -1415,6 +1415,13 @@ h6 {
 		height: 30px;
 	}
 
+	/* Below 480px .navbar spans the full width and lies over the floated logo;
+	   keep the logo on top so taps reach its home link (YDICT-31) */
+	.navbar-brand {
+		position: relative;
+		z-index: 1;
+	}
+
 	.navbar-toggle {
 		background-color: #20538d;
 		margin-right: 0;
