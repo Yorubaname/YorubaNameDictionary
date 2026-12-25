@@ -24,6 +24,13 @@
 
 <section class="hero-section" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('@bgImagePath'); background-size: cover; background-position: center;">
     <div class="container">
+        @if (LanguageService.IsYoruba)
+        {
+            @* Shown by festive.js during the festive season. The empty wrapper takes no space, so nothing moves. *@
+            <div style="position:relative;height:0">
+                <p id="festive-greeting" lang="yo" data-new-year="Ẹ kú ọdún tuntun!" style="position:absolute;left:0;right:0;bottom:12px;margin:0;color:#ffd479;font-size:1.5rem;font-weight:bold" hidden>Ẹ kú ọdún Kérésìmesì!</p>
+            </div>
+        }
         <h1 class="display-4 fw-bold mb-4">@Localizer["jumbotron1"] @Localizer["jumbotron2", Model.NameCount, LanguageService.LanguageDisplay]</h1>
         @await Html.PartialAsync("Partials/_SearchComponent")
         <div class="mb-5">

@@ -64,7 +64,10 @@
     <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/typeahead.js/0.11.1/typeahead.bundle.min.js" defer></script>
 
     <script src="~/js/scripts.js" defer></script>
-    <script src="~/js/snow.js" asp-append-version="true" data-from="12-01" data-to="01-06" defer></script>
+    @if (LanguageService.IsYoruba)
+    {
+        <script src="~/js/festive.js" asp-append-version="true" data-from="12-01" data-to="01-06" defer></script>
+    }
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9086385957783523"
             crossorigin="anonymous"></script>
 </head>
