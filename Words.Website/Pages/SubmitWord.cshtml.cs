@@ -29,8 +29,9 @@ namespace Words.Website.Pages
         [FromQuery(Name = "meaning")]
         public string? SuggestedMeaning { get; set; }
 
-        [BindProperty(SupportsGet = true)]
-        [FromQuery(Name = "email")]
+        // Personal data: carried across the redirect in TempData, never in the page address,
+        // which ends up in analytics, server logs and browser history.
+        [TempData]
         public string? SuggestedEmail { get; set; }
 
         [BindProperty(SupportsGet = true)]
@@ -64,27 +65,13 @@ namespace Words.Website.Pages
             if (!ModelState.IsValid)
             {
                 ErrorMessage = _localizer["submit.error-required"];
-                return RedirectToPage(new
-                {
-                    missing = word,
-                    meaning = suggestedMeaning,
-                    email = suggestedEmail,
-                    pos = partOfSpeech,
-                    geo = suggestedGeoLocation
-                });
+                return RedirectToRefilledForm();
             }
 
             if (!Enum.IsDefined(typeof(PartOfSpeech), partOfSpeech))
             {
                 ErrorMessage = _localizer["submit.error-part-of-speech"];
-                return RedirectToPage(new
-                {
-                    missing = word,
-                    meaning = suggestedMeaning,
-                    email = suggestedEmail,
-                    pos = partOfSpeech,
-                    geo = suggestedGeoLocation
-                });
+                return RedirectToRefilledForm();
             }
 
             try
@@ -116,24 +103,22 @@ namespace Words.Website.Pages
             catch (WordAlreadyExistsException)
             {
                 ErrorMessage = _localizer["submit.error-duplicate", word];
-                return RedirectToPage(new
-                {
-                    missing = word,
-                    meaning = suggestedMeaning,
-                    email = suggestedEmail,
-                    pos = partOfSpeech,
-                    geo = suggestedGeoLocation
-                });
+                return RedirectToRefilledForm();
             }
             catch(Exception ex)
             {
                 ErrorMessage = _localizer["submit.error-generic"];
                 logger.LogError(ex, "Submitting word {Word} failed", word);
+                return RedirectToRefilledForm();
+            }
+
+            RedirectToPageResult RedirectToRefilledForm()
+            {
+                SuggestedEmail = suggestedEmail;
                 return RedirectToPage(new
                 {
                     missing = word,
                     meaning = suggestedMeaning,
-                    email = suggestedEmail,
                     pos = partOfSpeech,
                     geo = suggestedGeoLocation
                 });
