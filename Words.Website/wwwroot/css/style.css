@@ -1722,3 +1722,25 @@ ul.alphabets li:hover {
 	.wotd-section .wotd-word { font-size: 44px; }
 	.word-counter-total strong { font-size: 56px; }
 }
+
+/* Error page */
+.error-message {
+    padding: 50px 0 10px;
+    text-align: center;
+}
+
+.error-message .error-code {
+    font-size: 90px;
+    font-weight: 700;
+    line-height: 1;
+    opacity: .25;
+}
+
+.error-message h1 {
+    font-size: 30px;
+}
+
+.error-home {
+    padding: 25px;
+    text-align: center;
+}

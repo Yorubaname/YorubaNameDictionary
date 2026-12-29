@@ -1,43 +1,12 @@
 @page "/entries"
-@using Application.Services.MultiLanguage
+@using Words.Website.Pages.Shared.Partials
 @using Words.Website.Resources
-@using Words.Core.Dto.Response
 @model Words.Website.Pages.SearchResultsModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
 @{
     ViewData["Title"] = Localizer["search.title"];
+    // Anything can be searched for, so there is no end to these near-empty pages.
+    ViewData["Robots"] = "noindex";
 }
 
-@inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
-@inject ILanguageService LanguageService
-
-@await Html.PartialAsync("Partials/_MiniSearchForm")
-
-<!-- main-content -->
-<section id="content">
-    <div class="container">
-        <div class="row">
-            
-            <div class="col-sm-7 search-results">
-                <h4>@Localizer["entry-not-found-no-match"] <strong class="intonation"><i>@Model.Query</i></strong><br/>
-                    @Localizer["entry-not-found-suggest-pretext"]
-                    <a class="important-blue-link" style="text-decoration: underline; font-weight: 700;" href="/submit-word?missing=@Model.Query">@Localizer["go-to-suggest-linktext"]</a>
-                </h4>
-
-                @if (Model.Words != null && Model.Words.Length > 0)
-                {
-                    <p>@Localizer["entry-not-found-similar-names"]</p>
-                    @foreach (var word in Model.Words)
-                    {
-                        <hr>
-                        <h4 class="strong-text intonation"><a href="/entries/@word.Word">@word.Word</a></h4>
-
-                        <p><strong>@Localizer["search.brief-meaning"] </strong> @(word.Definitions?.FirstOrDefault()?.Content ?? "") </p>
-                    }
-                }
-            </div>
-            @await Html.PartialAsync("Partials/_Alphabets", Model.Letters)
-        </div>
-    </div>
-</section>
-
-<!-- /main-content -->
+@await Html.PartialAsync("Partials/_NoMatch", new NoMatchModel(Model.Query, Model.Words, Model.Letters))
