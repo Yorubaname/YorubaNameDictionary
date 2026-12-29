@@ -7,6 +7,12 @@
 @using Microsoft.AspNetCore.Html
 @using System.Text.Encodings.Web
 @model SingleEntryModel
+@if (Model.NoMatch is not null)
+{
+    ViewData["Title"] = Localizer["search.title"].Value;
+    @await Html.PartialAsync("Partials/_NoMatch", Model.NoMatch)
+    return;
+}
 @{
     ViewData["Title"] = Localizer["entry.title", Model.Word.Word].Value;
 

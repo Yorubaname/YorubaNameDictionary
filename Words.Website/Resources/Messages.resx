@@ -717,4 +717,24 @@
     <value>Link</value>
     <comment>Word page, media sidebar: label of a web link with no caption.</comment>
   </data>
+  <data name="error.not-found-title" xml:space="preserve">
+    <value>We couldn't find that page</value>
+    <comment>Error page, address that does not exist: heading and page title.</comment>
+  </data>
+  <data name="error.not-found-text" xml:space="preserve">
+    <value>The address may be mistyped, or the page may have moved.</value>
+    <comment>Error page, address that does not exist: explanation.</comment>
+  </data>
+  <data name="error.system-title" xml:space="preserve">
+    <value>Something went wrong</value>
+    <comment>Error page, site failure: heading and page title.</comment>
+  </data>
+  <data name="error.system-text" xml:space="preserve">
+    <value>The problem is on our side. Please try again in a few minutes.</value>
+    <comment>Error page, site failure: explanation.</comment>
+  </data>
+  <data name="error.go-home" xml:space="preserve">
+    <value>Go to the home page</value>
+    <comment>Error page: button.</comment>
+  </data>
 </root>

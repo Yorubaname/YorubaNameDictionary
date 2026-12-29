@@ -4,6 +4,7 @@ using Microsoft.Extensions.Localization;
 using System.Web;
 using Words.Core.Dto.Response;
 using Words.Website.Pages.Shared;
+using Words.Website.Pages.Shared.Partials;
 using Words.Website.Resources;
 using Words.Website.Services;
 using YorubaOrganization.Application.Services;
@@ -18,18 +19,28 @@ namespace Words.Website.Pages
         private readonly ApiService _apiService = apiService;
 
         public WordEntryDto Word { get; set; } = new();
+        /// <summary>Set when there is no such word; the page then shows this instead of an entry.</summary>
+        public NoMatchModel? NoMatch { get; private set; }
         public List<string> Letters { get; private set; } = [];
         public string[] MostPopular { get; set; } = [];
         public IReadOnlyList<MediaTile> Media { get; private set; } = [];
 
         public async Task<IActionResult> OnGet(string wordEntry)
         {
+            if (string.IsNullOrWhiteSpace(wordEntry))
+            {
+                return RedirectToPage("Index");
+            }
+
             // Try to get word from API
             var matches = await _apiService.GetWordsByTitle(wordEntry) ?? [];
 
             if (matches.Length == 0)
             {
-                return Redirect($"/entries?q={HttpUtility.UrlEncode(wordEntry)}");
+                // Answer "not found" here rather than redirecting to the search page, which returns 200.
+                NoMatch = new(wordEntry, await _apiService.SearchWordAsync(wordEntry) ?? [], YorubaAlphabetService.YorubaAlphabet);
+                Response.StatusCode = StatusCodes.Status404NotFound;
+                return Page();
             }
 
             if (matches.Length > 1)
