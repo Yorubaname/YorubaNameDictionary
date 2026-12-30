@@ -36,6 +36,10 @@ namespace Words.Website
                 // The browser's Accept-Language is deliberately not used, so every first visit gets the default.
                 options.RequestCultureProviders =
                 [
+                    // First, because re-executing a failed request for the error page drops its query string.
+                    new CustomRequestCultureProvider(context => Task.FromResult(LanguageLinks.FailedRequestLanguage(context) is { } lang
+                        ? new ProviderCultureResult(lang)
+                        : null)),
                     new QueryStringRequestCultureProvider { QueryStringKey = LanguageLinks.QueryKey },
                     new CookieRequestCultureProvider { CookieName = LocalizationCookieMiddleware.CookieName },
                 ];

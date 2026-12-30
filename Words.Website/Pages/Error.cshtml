@@ -1,0 +1,22 @@
+@page "/Error/{code:int}"
+@using Words.Website.Resources
+@model Words.Website.Pages.ErrorModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<Messages> Localizer
+@{
+    var text = Model.IsNotFound ? "error.not-found" : "error.system";
+    ViewData["Title"] = Localizer[$"{text}-title"].Value;
+}
+
+<section class="error-message">
+    <div class="container">
+        <div class="error-code" aria-hidden="true">@Model.Code</div>
+        <h1>@Localizer[$"{text}-title"]</h1>
+        <p>@Localizer[$"{text}-text"]</p>
+    </div>
+</section>
+
+@await Html.PartialAsync("Partials/_MiniSearchForm")
+
+<div class="error-home">
+    <a class="btn btn-default" href="/">@Localizer["error.go-home"]</a>
+</div>
