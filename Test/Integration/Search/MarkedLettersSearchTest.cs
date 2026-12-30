@@ -123,6 +123,18 @@ namespace Test.Integration.Search
                 .Should().Contain(title, "the word is stored in {0}", form);
         }
 
+        [Theory]
+        [InlineData("zqǎtǎ", "zqàtá")]
+        [InlineData("zqǎtǎ", "zqata")]
+        [InlineData("ṣẹ̌zqộ", "sézqò")]
+        [InlineData("ṣẹ̌zqộ", "ṣẹ́zqọ̀")]
+        public async Task Autocomplete_finds_a_word_typed_with_different_marks(string title, string search)
+        {
+            await InsertWord(title);
+
+            (await Suggestions("/api/v1/words/search/autocomplete", DictionaryHost, search)).Should().Equal([title]);
+        }
+
         [Fact]
         public async Task Different_letters_still_do_not_match()
         {
