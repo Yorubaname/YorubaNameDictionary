@@ -755,31 +755,31 @@
       },
       "YorubaOrganization.Application": {
         "type": "Transitive",
-        "resolved": "7.6.0",
-        "contentHash": "MzX1srcYiqoWiIrBHhWtIyZfSmENBDxVX3/4ArMKSDo17FEpYwI59Cyv8AgDRoui59GLn0ActlAKKVj2GoDSkQ==",
+        "resolved": "7.6.1",
+        "contentHash": "fuhxcE2d86uYdSGzN6wJcpurFzsfcdCjGMs4RJCw2BqMQY6Tk915R3mclJ8tmdf8sPPESwi6vS6EDTLRFsEpDw==",
         "dependencies": {
           "Ardalis.GuardClauses": "5.0.0",
           "BCrypt.Net-Next": "4.2.0",
           "MediatR": "12.5.0",
-          "YorubaOrganization.Core": "7.6.0"
+          "YorubaOrganization.Core": "7.6.1"
         }
       },
       "YorubaOrganization.Core": {
         "type": "Transitive",
-        "resolved": "7.6.0",
-        "contentHash": "wwDFphvj8R/SBzamQWjPFisBRkA+dhQyfzMt8b6/iz+Ev4au+VI2lAi7o5L2dkSV/SV8WpxGhogLz8+ZbgB9xg==",
+        "resolved": "7.6.1",
+        "contentHash": "zcetPHNquL6lY/XsIsAOiE17aybxjpufWnDgdfvASPfZk3EJX7gZ6sMuGO5+IO+TDPZPUPQRdxXy6BpVL7i1WA==",
         "dependencies": {
           "MediatR.Contracts": "2.0.1"
         }
       },
       "YorubaOrganization.Infrastructure": {
         "type": "Transitive",
-        "resolved": "7.6.0",
-        "contentHash": "Kgg9E0R3nTWDmPLhisyqcaWK3ZyKZeBujQkXqUy+N1n/9sSg+B+bqMDf25y6riz6ir+hLcE9X399IDkPtri6Lw==",
+        "resolved": "7.6.1",
+        "contentHash": "HNgdt98JGW3zsvMtLHKhxWcMThCqlEeE6/bGBmJIph6oQzFiNVxtddNCgpplMK1MBtY5QL75E/wm0nZ75NvHJg==",
         "dependencies": {
           "Microsoft.Extensions.Options": "10.0.14",
           "MongoDB.Driver": "3.14.2",
-          "YorubaOrganization.Core": "7.6.0"
+          "YorubaOrganization.Core": "7.6.1"
         }
       },
       "ZstdSharp.Port": {
@@ -805,14 +805,14 @@
           "FluentValidation": "[11.9.1, )",
           "MongoDB.Driver": "[3.13.0, )",
           "Words.Core": "[1.0.0, )",
-          "YorubaOrganization.Application": "[7.6.0, )"
+          "YorubaOrganization.Application": "[7.6.1, )"
         }
       },
       "core": {
         "type": "Project",
         "dependencies": {
           "Words.Core": "[1.0.0, )",
-          "YorubaOrganization.Core": "[7.6.0, )"
+          "YorubaOrganization.Core": "[7.6.1, )"
         }
       },
       "infrastructure": {
@@ -829,13 +829,13 @@
           "StackExchange.Redis": "[2.8.16, )",
           "TweetinviAPI": "[5.0.4, )",
           "Words.Core": "[1.0.0, )",
-          "YorubaOrganization.Infrastructure": "[7.6.0, )"
+          "YorubaOrganization.Infrastructure": "[7.6.1, )"
         }
       },
       "words.core": {
         "type": "Project",
         "dependencies": {
-          "YorubaOrganization.Core": "[7.6.0, )"
+          "YorubaOrganization.Core": "[7.6.1, )"
         }
       }
     }
