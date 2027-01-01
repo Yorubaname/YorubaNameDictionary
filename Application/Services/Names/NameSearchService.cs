@@ -1,12 +1,17 @@
-﻿using Core.Entities;
+﻿using Application.Services.Search;
+using Core.Entities;
 using Core.Repositories;
+using Microsoft.Extensions.Options;
 using YorubaOrganization.Application.Services;
 using YorubaOrganization.Core.Dto.Response;
 using YorubaOrganization.Core.Enums;
 
 namespace Application.Services.Names
 {
-    public class NameSearchService(INameEntryRepository namesRepository) : SearchService<NameEntry>(namesRepository)
+    public class NameSearchService(
+        INameEntryRepository namesRepository,
+        IEnglishTextSearch<NameEntry> englishSearch,
+        IOptions<EnglishSearchSettings<NameEntry>> settings) : SearchService<NameEntry>(namesRepository)
     {
         /// <summary>
         /// Return number of published names
@@ -17,29 +22,28 @@ namespace Application.Services.Names
             return new SearchMetadataDto { TotalPublishedNames = await GetTotalEntriesPublished() };
         }
 
-        public async Task<IEnumerable<NameEntry>> Search(string searchTerm)
+        /// <summary>
+        /// An exact title match alone, or else the matches ordered by <see cref="SearchResultMerger"/>.
+        /// </summary>
+        public async Task<IReadOnlyList<NameEntry>> Search(string searchTerm)
         {
-            var nameEntryRepository = (INameEntryRepository)EntryRepository;
             var exactFound = await EntryRepository.FindByTitleAndState(searchTerm, State.PUBLISHED);
             if (exactFound != null)
             {
                 return [exactFound];
             }
 
-            var startingWithSearchTerm = await EntryRepository.FindByTitleStartingWithAndState(searchTerm, State.PUBLISHED);
-            if (startingWithSearchTerm.Count != 0)
-            {
-                return startingWithSearchTerm;
-            }
+            var startingWith = await EntryRepository.FindByTitleStartingWithAndState(searchTerm, State.PUBLISHED);
+            var containing = startingWith.Count == 0 ? await FindContaining(searchTerm) : [];
+            var english = await englishSearch.SearchPublishedAsync(searchTerm);
+            return SearchResultMerger.Merge(startingWith, english, containing, settings.Value.MaxResults);
+        }
 
-            var possibleFound = new HashSet<NameEntry>();
-            possibleFound.UnionWith(await EntryRepository.FindEntryByTitleContainingAndState(searchTerm, State.PUBLISHED));
-            possibleFound.UnionWith(await EntryRepository.FindEntryByVariantsContainingAndState(searchTerm, State.PUBLISHED));
-            possibleFound.UnionWith(await nameEntryRepository.FindEntryByMeaningContainingAndState(searchTerm, State.PUBLISHED));
-            possibleFound.UnionWith(await nameEntryRepository.FindEntryByExtendedMeaningContainingAndState(searchTerm, State.PUBLISHED));
-
-            return possibleFound;
-
+        private async Task<HashSet<NameEntry>> FindContaining(string searchTerm)
+        {
+            var found = await EntryRepository.FindEntryByTitleContainingAndState(searchTerm, State.PUBLISHED);
+            found.UnionWith(await EntryRepository.FindEntryByVariantsContainingAndState(searchTerm, State.PUBLISHED));
+            return found;
         }
     }
 }
