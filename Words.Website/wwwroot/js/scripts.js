@@ -139,19 +139,26 @@ $(function () {
         <!-- Typeahead -->
 
         var maxSuggestions = 4;
+        var searchInputs = $('#search-tph .th');
+
+        function englishFromMatch(text, query) {
+            var typed = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            var match = new RegExp('(^|[^\\p{L}\\p{M}\\p{N}])' + typed, 'iu').exec(text);
+            var start = match ? match.index + match[1].length : 0;
+            // A match far into the text could be cut off at the end of the line, so the text then starts at the match.
+            var longestLeadIn = searchInputs.width() > 500 ? 45 : 18;
+            return start > longestLeadIn ? '\u2026' + text.slice(start) : text;
+        }
+
         var names = new Bloodhound({
             datumTokenizer: Bloodhound.tokenizers.whitespace,
             queryTokenizer: Bloodhound.tokenizers.whitespace,
             remote: {
-                url: '/api/v1/words/search/autocomplete?q=%QUERY',
-                wildcard: '%QUERY',
-                transform: function (suggestions) {
-                    return suggestions.slice(0, maxSuggestions);
-                }
+                url: '/api/v1/words/search/suggest?q=%QUERY',
+                wildcard: '%QUERY'
             }
         });
 
-        var searchInputs = $('#search-tph .th');
         searchInputs.typeahead({
                 hint: true,
                 highlight: true,
@@ -160,12 +167,23 @@ $(function () {
             {
                 name: 'searchname',
                 source: names,
+                display: 'word',
+                templates: {
+                    suggestion: function (entry) {
+                        var $suggestion = $('<div>').append($('<span>').text(entry.word));
+                        if (entry.english) {
+                            $suggestion.addClass('english-suggestion')
+                                .append($('<small>').text(englishFromMatch(entry.english, entry._query)));
+                        }
+                        return $suggestion;
+                    }
+                },
                 // Typeahead 0.11.1 drops async results when the dataset limit equals the result count.
                 limit: maxSuggestions * 2
             }
         );
         searchInputs.on('typeahead:select', function (event, entry) {
-            window.location.href = '/entries/' + encodeURIComponent(entry);
+            window.location.href = '/entries/' + encodeURIComponent(entry.word);
         });
 
     });

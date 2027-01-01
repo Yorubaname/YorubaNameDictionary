@@ -86,6 +86,14 @@ namespace Api.Controllers.Words
             return Ok(await searchService.AutoComplete(searchTerm));
         }
 
+        /// <summary>Like autocomplete, but also matches English meanings and says which meaning matched.</summary>
+        [HttpGet("suggest")]
+        [ProducesResponseType(typeof(WordSuggestionDto[]), (int)HttpStatusCode.OK)]
+        public async Task<IActionResult> Suggest([FromQuery(Name = "q")] string? typed = null)
+        {
+            return Ok(await searchService.Suggest(typed ?? string.Empty));
+        }
+
         [HttpGet("alphabet/{searchTerm}")]
         [ProducesResponseType(typeof(IEnumerable<WordEntryDto>), (int)HttpStatusCode.OK)]
         public async Task<IActionResult> SearchByStartsWith(string searchTerm)
