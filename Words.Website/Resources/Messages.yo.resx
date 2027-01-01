@@ -325,6 +325,18 @@
     <value>Search Results</value>
     <comment>Search results page (/entries?q=…): browser tab title.</comment>
   </data>
+  <data name="search.results-for" xml:space="preserve">
+    <value>Àbájáde àwárí fún</value>
+    <comment>Search results page, heading when something was found; followed by the searched word.</comment>
+  </data>
+  <data name="search.match-from-gloss" xml:space="preserve">
+    <value>(láti inú ìtumọ̀ ẹyọ-ẹyọ)</value>
+    <comment>Search results page: after the English text that matched, when it is part of the word's gloss.</comment>
+  </data>
+  <data name="search.match-from-example" xml:space="preserve">
+    <value>(láti inú àpẹẹrẹ)</value>
+    <comment>Search results page: after the English text that matched, when it is an example sentence.</comment>
+  </data>
   <data name="search.brief-meaning" xml:space="preserve">
     <value>Brief Meaning:</value>
     <comment>Search results page: label before each similar word's short meaning.</comment>
@@ -402,7 +414,7 @@
     <comment>Word page: section heading.</comment>
   </data>
   <data name="entry.gloss" xml:space="preserve">
-    <value>Gloss</value>
+    <value>Ìtumọ̀ ẹyọ-ẹyọ</value>
     <comment>Word page: section heading for the word's parts and their meanings.</comment>
   </data>
   <data name="entry.variants" xml:space="preserve">
