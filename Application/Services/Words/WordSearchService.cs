@@ -13,6 +13,8 @@ namespace Application.Services.Words
         IEnglishTextSearch<WordEntry> englishSearch,
         IOptions<EnglishSearchSettings<WordEntry>> settings) : SearchService<WordEntry>(wordsRepository)
     {
+        private const int MaxSuggestions = 4, ShortestTitleSearch = 2, ShortestEnglishSearch = 3;
+
         /// <summary>
         /// Return number of published words
         /// </summary>
@@ -48,6 +50,37 @@ namespace Application.Services.Words
             return [.. SearchResultMerger
                 .Merge(startingWith, english.Select(hit => hit.Entry), containing, settings.Value.MaxResults)
                 .Select(entry => new WordSearchHit(entry, englishMatches.GetValueOrDefault(entry.Id)))];
+        }
+
+        /// <summary>
+        /// What to suggest while someone types, in the order of <see cref="Search"/>: titles starting with the typed
+        /// text, then words whose English meaning matches, then titles that merely contain it.
+        /// </summary>
+        public async Task<IReadOnlyList<WordSuggestionDto>> Suggest(string typed)
+        {
+            typed = typed.Trim();
+            if (typed.Length < ShortestTitleSearch)
+            {
+                return [];
+            }
+
+            var startingWith = await EntryRepository.FindByTitleStartingWithAndState(typed, State.PUBLISHED);
+            var suggestions = startingWith.Select(entry => new WordSuggestionDto(entry.Title)).Take(MaxSuggestions).ToList();
+
+            if (suggestions.Count < MaxSuggestions)
+            {
+                var english = typed.Length < ShortestEnglishSearch
+                    ? []
+                    : await wordsRepository.SuggestByEnglishDefinitionAsync(typed);
+                var containing = await EntryRepository.FindEntryByTitleContainingAndState(typed, State.PUBLISHED);
+                suggestions = [.. suggestions
+                    .Concat(english)
+                    .Concat(containing.Select(entry => new WordSuggestionDto(entry.Title)))
+                    .DistinctBy(suggestion => suggestion.Word)
+                    .Take(MaxSuggestions)];
+            }
+
+            return suggestions;
         }
 
         private async Task<HashSet<WordEntry>> FindContaining(string searchTerm)

@@ -393,6 +393,28 @@ ul.alphasearch li {
 	margin: 0;
 }
 
+.english-suggestion {
+	display: flex;
+	align-items: baseline;
+}
+
+.english-suggestion span {
+	flex: none;
+	margin-right: 14px;
+}
+
+.english-suggestion small {
+	font-size: 16px;
+	color: #6b6b6b;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.english-suggestion strong {
+	color: #333333;
+}
+
 .search-input .fa-keyboard-o {
   	position: absolute;
 	top: 20px;
@@ -1743,4 +1765,69 @@ ul.alphabets li:hover {
 .error-home {
     padding: 25px;
     text-align: center;
+}
+
+.search-results {
+	margin-bottom: 20px;
+}
+
+.search-results > h4 {
+	margin: 20px 0 14px;
+}
+
+.result-row {
+	border-top: 1px solid #e6e6e6;
+	padding: 12px 0;
+}
+
+.result-row h4, .result-row p {
+	margin: 0;
+}
+
+.result-row h4 a {
+	color: #20538d;
+}
+
+.suggest-word {
+	color: #6b6b6b;
+	font-size: 15px;
+	margin: 0;
+}
+
+.suggest-word a {
+	color: #20538d;
+	text-decoration: underline;
+}
+
+.result-row + .suggest-word {
+	border-top: 1px solid #e6e6e6;
+	padding-top: 14px;
+}
+
+@media (min-width: 768px) {
+	.result-row {
+		display: grid;
+		grid-template-columns: 220px minmax(0, 1fr);
+		column-gap: 24px;
+		align-items: baseline;
+	}
+
+	.result-row h4 {
+		overflow-wrap: anywhere;
+	}
+}
+
+@media (max-width: 767px) {
+	.search-input, .search-input .twitter-typeahead {
+		display: block !important;
+	}
+
+	.search-background .search-input {
+		margin-left: 15px;
+		margin-right: 15px;
+	}
+
+	.tt-menu {
+		width: 100%;
+	}
 }

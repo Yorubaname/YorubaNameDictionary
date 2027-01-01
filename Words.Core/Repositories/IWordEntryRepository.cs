@@ -33,6 +33,11 @@ namespace Words.Core.Repositories
         /// </summary>
         Task<List<WordEntry>> ListSoftDeletedAsync(bool dismissed, int pageNumber, int pageSize);
         Task<long> CountSoftDeletedAsync(bool dismissed);
+        /// <summary>
+        /// Published words with an English definition in which some word starts with <paramref name="start"/>, each
+        /// with its shortest such definition, shortest first. Definitions that still need review don't count.
+        /// </summary>
+        Task<List<WordSuggestionDto>> SuggestByEnglishDefinitionAsync(string start);
         Task<WordEntry?> GetByIdAsync(string id);
         Task<WordEntry?> AcceptSuggestionAsync(string id, string? acceptedBy = null);
         Task<bool> DeleteAsync(string id);

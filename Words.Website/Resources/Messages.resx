@@ -181,17 +181,9 @@
     <value>Oops! No match found for</value>
     <comment>Search results, shown when nothing matches; followed by the searched word</comment>
   </data>
-  <data name="entry-not-found-suggest-pretext" xml:space="preserve">
-    <value>Would you like to submit the word to our database?</value>
-    <comment>Search results, no match: question before the submission link</comment>
-  </data>
   <data name="entry-not-found-similar-names" xml:space="preserve">
     <value>Find below words that could be similar</value>
     <comment>Search results, no match: heading of the similar words list</comment>
-  </data>
-  <data name="go-to-suggest-linktext" xml:space="preserve">
-    <value>Kindly go to the word submission page.</value>
-    <comment>Search results, no match: link to the submit page</comment>
   </data>
   <data name="entry-not-found-minikeyb-text" xml:space="preserve">
     <value>Please use the Yorùbá mini keyboard for characters with tonal marks.</value>
@@ -337,9 +329,17 @@
     <value>(from example)</value>
     <comment>Search results page: after the English text that matched, when it is an example sentence.</comment>
   </data>
-  <data name="search.brief-meaning" xml:space="preserve">
-    <value>Brief Meaning:</value>
-    <comment>Search results page: label before each similar word's short meaning.</comment>
+  <data name="search.suggest-this-word" xml:space="preserve">
+    <value>Suggest this word</value>
+    <comment>Search page when nothing was found: link to the submit page, with the searched word filled in.</comment>
+  </data>
+  <data name="search.cant-find-word" xml:space="preserve">
+    <value>Can't find your word?</value>
+    <comment>Search results page, below the results: question before the link to the submit page.</comment>
+  </data>
+  <data name="search.suggest-it" xml:space="preserve">
+    <value>Suggest it</value>
+    <comment>Search results page, below the results: link to the submit page, after search.cant-find-word.</comment>
   </data>
   <data name="search.multiple-title" xml:space="preserve">
     <value>Multiple Entries Found</value>

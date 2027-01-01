@@ -1,4 +1,5 @@
-﻿using MongoDB.Driver;
+﻿using System.Text.RegularExpressions;
+using MongoDB.Driver;
 using YorubaOrganization.Core.Events;
 using YorubaOrganization.Core.Tenants;
 using YorubaOrganization.Infrastructure.Repositories;
@@ -69,6 +70,32 @@ namespace Infrastructure.MongoDB.Repositories.Words
         public Task<long> CountWordsAsync(State[]? states, string? submittedBy, string? lastUpdatedBy)
         {
             return RepoCollection.CountDocumentsAsync(CreateWordsListFilter(states, submittedBy, lastUpdatedBy));
+        }
+
+        public async Task<List<WordSuggestionDto>> SuggestByEnglishDefinitionAsync(string start)
+        {
+            // MongoDB and .NET both understand this pattern: the text, where no letter, mark or digit comes before it.
+            var wordStart = $@"(?<![\p{{L}}\p{{M}}\p{{N}}]){Regex.Escape(start)}";
+            var definitionFilter = Builders<Definition>.Filter;
+            var matchingDefinition =
+                definitionFilter.Regex(definition => definition.EnglishTranslation, new BsonRegularExpression(wordStart, "i"))
+                & definitionFilter.Ne(definition => definition.NeedsReview, true);
+
+            var words = await RepoCollection
+                .Find(Builders<WordEntry>.Filter.Eq(word => word.State, State.PUBLISHED)
+                    & Builders<WordEntry>.Filter.ElemMatch(word => word.Definitions, matchingDefinition))
+                .Project(word => new { word.Title, word.Definitions })
+                .ToListAsync();
+
+            return [.. words
+                .Select(word => new WordSuggestionDto(word.Title, word.Definitions
+                    .Where(definition => definition.NeedsReview != true && definition.EnglishTranslation != null
+                        && Regex.IsMatch(definition.EnglishTranslation, wordStart, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+                    .Select(definition => definition.EnglishTranslation!.Trim())
+                    .MinBy(text => text.Length)))
+                .Where(suggestion => suggestion.English != null)
+                .OrderBy(suggestion => suggestion.English!.Length)
+                .ThenBy(suggestion => suggestion.Word, StringComparer.Ordinal)];
         }
 
         public Task<List<WordEntry>> ListSoftDeletedAsync(bool dismissed, int pageNumber, int pageSize)
