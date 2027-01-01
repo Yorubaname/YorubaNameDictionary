@@ -329,9 +329,9 @@
     <value>Results for</value>
     <comment>Search results page, heading when something was found; followed by the searched word.</comment>
   </data>
-  <data name="search.match-from-etymology" xml:space="preserve">
-    <value>(from etymology)</value>
-    <comment>Search results page: after the English text that matched, when it is part of the word's etymology.</comment>
+  <data name="search.match-from-gloss" xml:space="preserve">
+    <value>(from gloss)</value>
+    <comment>Search results page: after the English text that matched, when it is part of the word's gloss.</comment>
   </data>
   <data name="search.match-from-example" xml:space="preserve">
     <value>(from example)</value>
