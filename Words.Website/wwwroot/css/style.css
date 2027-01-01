@@ -1767,6 +1767,10 @@ ul.alphabets li:hover {
     text-align: center;
 }
 
+.search-results {
+	margin-bottom: 20px;
+}
+
 .search-results > h4 {
 	margin: 20px 0 14px;
 }
@@ -1816,6 +1820,11 @@ ul.alphabets li:hover {
 @media (max-width: 767px) {
 	.search-input, .search-input .twitter-typeahead {
 		display: block !important;
+	}
+
+	.search-background .search-input {
+		margin-left: 15px;
+		margin-right: 15px;
 	}
 
 	.tt-menu {

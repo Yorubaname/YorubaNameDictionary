@@ -139,13 +139,14 @@ $(function () {
         <!-- Typeahead -->
 
         var maxSuggestions = 4;
-        // An English match further into the text than this could be cut off, so the text then starts at the match.
-        var longestLeadIn = 15;
+        var searchInputs = $('#search-tph .th');
 
         function englishFromMatch(text, query) {
             var typed = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             var match = new RegExp('(^|[^\\p{L}\\p{M}\\p{N}])' + typed, 'iu').exec(text);
             var start = match ? match.index + match[1].length : 0;
+            // A match far into the text could be cut off at the end of the line, so the text then starts at the match.
+            var longestLeadIn = searchInputs.width() > 500 ? 45 : 18;
             return start > longestLeadIn ? '\u2026' + text.slice(start) : text;
         }
 
@@ -158,7 +159,6 @@ $(function () {
             }
         });
 
-        var searchInputs = $('#search-tph .th');
         searchInputs.typeahead({
                 hint: true,
                 highlight: true,
