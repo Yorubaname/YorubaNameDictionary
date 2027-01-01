@@ -34,6 +34,9 @@ namespace Words.Core.Dto.Response
         public List<AuditStamp> Modifiers { get; set; } = [];
         public List<AuditStamp> Unpublishers { get; set; } = [];
 
+        /// <summary>Set only on search results found through their English text.</summary>
+        public EnglishMatchDto? EnglishMatch { get; set; }
+
         /// <summary>Set only on soft-deleted words, which only admins can read.</summary>
         public SoftDeletion? SoftDeletion { get; set; }
     }

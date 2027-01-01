@@ -66,12 +66,12 @@ namespace Api.Controllers.Words
         {
             var matches = await searchService.Search(searchTerm);
 
-            if (matches.Count() == 1 && matches.First().Title.Equals(searchTerm, StringComparison.CurrentCultureIgnoreCase))
+            if (matches.Count == 1 && matches[0].Entry.Title.Equals(searchTerm, StringComparison.CurrentCultureIgnoreCase))
             {
-                await eventPubService.PublishEvent(new ExactEntrySearched(matches.First().Title, languageService.CurrentTenant));
+                await eventPubService.PublishEvent(new ExactEntrySearched(matches[0].Entry.Title, languageService.CurrentTenant));
             }
 
-            return Ok(matches.MapToDtoCollection());
+            return Ok(matches.Select(match => match.Entry.MapToDto() with { EnglishMatch = match.EnglishMatch }).ToArray());
         }
 
         [HttpGet("autocomplete")]

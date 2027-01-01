@@ -9,4 +9,4 @@
     ViewData["Robots"] = "noindex";
 }
 
-@await Html.PartialAsync("Partials/_NoMatch", new NoMatchModel(Model.Query, Model.Words, Model.Letters))
+@await Html.PartialAsync("Partials/_NoMatch", new NoMatchModel(Model.Query, Model.Words, Model.Letters, IsSearch: true))

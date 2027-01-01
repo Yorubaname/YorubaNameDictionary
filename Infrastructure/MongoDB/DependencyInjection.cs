@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Application.Services.Search;
+using Infrastructure.MongoDB.Search;
 using YorubaOrganization.Core.Repositories;
 using YorubaOrganization.Infrastructure;
 using Microsoft.Extensions.Configuration;
@@ -26,6 +28,12 @@ namespace Infrastructure.MongoDB
                 .AddScoped<ISuggestedNameRepository, SuggestedNameRepository>()
                 .AddScoped<IUserRepository, UserRepository>()
                 .AddScoped<IEtymologyRepository, NameEtymologyRepository>(); // TODO YDict: Figure out how this would work for the dictionary.
+
+            services
+                .Configure<EnglishSearchSettings<NameEntry>>(configuration.GetSection("Names:Search"))
+                .Configure<EnglishSearchSettings<WordEntry>>(configuration.GetSection("Words:Search"))
+                .AddScoped<IEnglishTextSearch<NameEntry>, NameEnglishTextSearch>()
+                .AddScoped<IEnglishTextSearch<WordEntry>, WordEnglishTextSearch>();
 
             services
                 .AddScoped<IWordEntryRepository, WordRepository>()
