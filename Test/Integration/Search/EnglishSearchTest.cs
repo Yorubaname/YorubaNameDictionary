@@ -66,7 +66,7 @@ namespace Test.Integration.Search
         }
 
         [Fact]
-        public async Task Words_matching_in_Yoruba_come_first_once_and_without_an_English_match()
+        public async Task Words_starting_with_the_search_come_first_once_and_without_an_English_match()
         {
             await InsertWord("english", $"{Prefix}yoruba");
             await InsertWord("yoruba-and-english", $"{Prefix}yoruba");
@@ -77,6 +77,18 @@ namespace Test.Integration.Search
                 .Should().Equal($"{Prefix}yoruba-and-english", $"{Prefix}english");
             words[0].TryGetProperty("englishMatch", out var match);
             match.ValueKind.Should().BeOneOf(JsonValueKind.Null, JsonValueKind.Undefined);
+        }
+
+        [Fact]
+        public async Task Entries_merely_containing_the_search_come_after_English_matches()
+        {
+            await InsertWord("-wombat", "Tool");
+            await InsertWord("english", "Wombat");
+            await InsertName("-wombat", "Wealth");
+            await InsertName("english", "Wombat");
+
+            (await Titles(WordsUrl, WordsHost, "wombat")).Should().Equal($"{Prefix}english", $"{Prefix}-wombat");
+            (await Titles(NamesUrl, NamesHost, "wombat")).Should().Equal($"{Prefix}english", $"{Prefix}-wombat");
         }
 
         [Fact]

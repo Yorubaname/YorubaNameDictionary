@@ -23,7 +23,7 @@ namespace Application.Services.Names
         }
 
         /// <summary>
-        /// An exact title match alone, or else Yoruba matches followed by English ones, best first.
+        /// An exact title match alone, or else the matches ordered by <see cref="SearchResultMerger"/>.
         /// </summary>
         public async Task<IReadOnlyList<NameEntry>> Search(string searchTerm)
         {
@@ -33,22 +33,17 @@ namespace Application.Services.Names
                 return [exactFound];
             }
 
-            var yoruba = await FindByTitleOrVariant(searchTerm);
+            var startingWith = await EntryRepository.FindByTitleStartingWithAndState(searchTerm, State.PUBLISHED);
+            var containing = startingWith.Count == 0 ? await FindContaining(searchTerm) : [];
             var english = await englishSearch.SearchPublishedAsync(searchTerm);
-            return SearchResultMerger.Merge(yoruba, english, settings.Value.MaxResults);
+            return SearchResultMerger.Merge(startingWith, english, containing, settings.Value.MaxResults);
         }
 
-        private async Task<HashSet<NameEntry>> FindByTitleOrVariant(string searchTerm)
+        private async Task<HashSet<NameEntry>> FindContaining(string searchTerm)
         {
-            var startingWithSearchTerm = await EntryRepository.FindByTitleStartingWithAndState(searchTerm, State.PUBLISHED);
-            if (startingWithSearchTerm.Count != 0)
-            {
-                return startingWithSearchTerm;
-            }
-
-            var possibleFound = await EntryRepository.FindEntryByTitleContainingAndState(searchTerm, State.PUBLISHED);
-            possibleFound.UnionWith(await EntryRepository.FindEntryByVariantsContainingAndState(searchTerm, State.PUBLISHED));
-            return possibleFound;
+            var found = await EntryRepository.FindEntryByTitleContainingAndState(searchTerm, State.PUBLISHED);
+            found.UnionWith(await EntryRepository.FindEntryByVariantsContainingAndState(searchTerm, State.PUBLISHED));
+            return found;
         }
     }
 }

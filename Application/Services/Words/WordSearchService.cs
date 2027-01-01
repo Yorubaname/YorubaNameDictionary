@@ -23,7 +23,7 @@ namespace Application.Services.Words
         }
 
         /// <summary>
-        /// An exact title match alone, or else Yoruba matches followed by English ones, best first.
+        /// An exact title match alone, or else the matches ordered by <see cref="SearchResultMerger"/>.
         /// </summary>
         public async Task<IReadOnlyList<WordSearchHit>> Search(string searchTerm)
         {
@@ -33,31 +33,28 @@ namespace Application.Services.Words
                 return [new WordSearchHit(exactFound)];
             }
 
-            var yoruba = await FindByTitleOrVariant(searchTerm);
+            var startingWith = await EntryRepository.FindByTitleStartingWithAndState(searchTerm, State.PUBLISHED);
+            var containing = startingWith.Count == 0 ? await FindContaining(searchTerm) : [];
             var english = (await englishSearch.SearchPublishedAsync(searchTerm))
-                .Select(entry => (Entry: entry, Match: EnglishMatchLocator.Locate(entry, searchTerm)))
-                .Where(found => found.Match != null)
+                .Select(entry => new WordSearchHit(entry, EnglishMatchLocator.Locate(entry, searchTerm)))
+                .Where(hit => hit.EnglishMatch != null)
                 .ToList();
 
-            var yorubaIds = yoruba.Select(entry => entry.Id).ToHashSet();
-            var englishMatches = english.ToDictionary(found => found.Entry.Id, found => found.Match);
+            var startingIds = startingWith.Select(entry => entry.Id).ToHashSet();
+            var englishMatches = english
+                .Where(hit => !startingIds.Contains(hit.Entry.Id))
+                .ToDictionary(hit => hit.Entry.Id, hit => hit.EnglishMatch);
 
             return [.. SearchResultMerger
-                .Merge(yoruba, english.Select(found => found.Entry), settings.Value.MaxResults)
-                .Select(entry => new WordSearchHit(entry, yorubaIds.Contains(entry.Id) ? null : englishMatches[entry.Id]))];
+                .Merge(startingWith, english.Select(hit => hit.Entry), containing, settings.Value.MaxResults)
+                .Select(entry => new WordSearchHit(entry, englishMatches.GetValueOrDefault(entry.Id)))];
         }
 
-        private async Task<HashSet<WordEntry>> FindByTitleOrVariant(string searchTerm)
+        private async Task<HashSet<WordEntry>> FindContaining(string searchTerm)
         {
-            var startingWithSearchTerm = await EntryRepository.FindByTitleStartingWithAndState(searchTerm, State.PUBLISHED);
-            if (startingWithSearchTerm.Count != 0)
-            {
-                return startingWithSearchTerm;
-            }
-
-            var possibleFound = await EntryRepository.FindEntryByTitleContainingAndState(searchTerm, State.PUBLISHED);
-            possibleFound.UnionWith(await EntryRepository.FindEntryByVariantsContainingAndState(searchTerm, State.PUBLISHED));
-            return possibleFound;
+            var found = await EntryRepository.FindEntryByTitleContainingAndState(searchTerm, State.PUBLISHED);
+            found.UnionWith(await EntryRepository.FindEntryByVariantsContainingAndState(searchTerm, State.PUBLISHED));
+            return found;
         }
     }
 }

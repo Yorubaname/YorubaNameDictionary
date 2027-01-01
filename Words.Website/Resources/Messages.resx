@@ -130,7 +130,7 @@
     <comment>Top menu, link to the Contact page</comment>
   </data>
   <data name="search-plchol" xml:space="preserve">
-    <value>Type any Yorùbá word here and press "Enter"...</value>
+    <value>Type any Yorùbá or English word here and press "Enter"...</value>
     <comment>Search box placeholder (home and search pages)</comment>
   </data>
   <data name="latest-search" xml:space="preserve">
