@@ -7,6 +7,7 @@ namespace Api.Controllers.Names
 {
     [Route("api/v1/[controller]")]
     [ApiController]
+    [Authorize(Policy = "AdminAndLexicographers")]
     public class EtymologyController : ControllerBase
     {
         private const string WordsDefinitionsInEnglishPath = "/api/v1/words/definitions/in-english";
@@ -72,7 +73,6 @@ namespace Api.Controllers.Names
         }
 
         [HttpPost("meanings")]
-        [Authorize(Policy = "AdminAndLexicographers")]
         public async Task<IActionResult> AddMeanings([FromBody] IDictionary<string, string>? payload)
         {
             if (payload == null || payload.Count == 0)

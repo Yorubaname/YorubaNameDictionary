@@ -58,7 +58,6 @@ namespace Api.Controllers.Names
         /// <returns></returns>
         [HttpGet("meta")]
         [ProducesResponseType(typeof(NamesMetadataDto), (int)HttpStatusCode.OK)]
-        [AllowAnonymous]
         public async Task<IActionResult> GetMetaData()
         {
             var metaData = await entryService.GetMetadata();
@@ -83,7 +82,6 @@ namespace Api.Controllers.Names
         [HttpGet]
         [ProducesResponseType(typeof(NameEntryDto[]), (int)HttpStatusCode.OK)]
         [ProducesResponseType(typeof(NameEntryMiniDto[]), (int)HttpStatusCode.OK)]
-        [AllowAnonymous]
         public async Task<IActionResult> GetAllNames(
         [FromQuery] int? page,
         [FromQuery] int? count,
@@ -91,11 +89,6 @@ namespace Api.Controllers.Names
         [FromQuery] string? submittedBy,
         [FromQuery] State? state)
         {
-            if (AnonymousFilterGuard.IsBlocked(User, submittedBy))
-            {
-                return Unauthorized();
-            }
-
             // TODO: Eventually create different endpoints for this to eliminate the IF statements.
             IEnumerable<NameEntry> names;
             if (all.HasValue && all.Value)
@@ -117,7 +110,6 @@ namespace Api.Controllers.Names
         /// <returns></returns>
         [HttpGet("{name}")]
         [ProducesResponseType(typeof(NameEntryDto), (int)HttpStatusCode.OK)]
-        [AllowAnonymous]
         public async Task<IActionResult> GetName([FromRoute] string name)
         {
             var nameEntry = await entryService.LoadEntry(name);

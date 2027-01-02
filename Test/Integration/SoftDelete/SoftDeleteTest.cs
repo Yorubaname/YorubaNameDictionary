@@ -199,8 +199,8 @@ namespace Test.Integration.SoftDelete
         // ---------- Hiding Deleted words ----------
 
         [Theory]
+        [InlineData(SignedInUser.BasicLexicographer)]
         [InlineData(SignedInUser.ProLexicographer)]
-        [InlineData(Anonymous)]
         public async Task Deleted_words_are_left_out_of_unfiltered_lists(string user)
         {
             await Seed($"{Prefix}hidden-Deleted", State.DELETED);
@@ -232,7 +232,7 @@ namespace Test.Integration.SoftDelete
 
         [Theory]
         [InlineData(SignedInUser.ProLexicographer, HttpStatusCode.NotFound)]
-        [InlineData(Anonymous, HttpStatusCode.NotFound)]
+        [InlineData(Anonymous, HttpStatusCode.Unauthorized)]
         [InlineData(Admin, HttpStatusCode.OK)]
         public async Task Only_admins_can_open_a_deleted_word(string user, HttpStatusCode expected)
         {

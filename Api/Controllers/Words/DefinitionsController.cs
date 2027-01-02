@@ -19,7 +19,6 @@ namespace Api.Controllers.Words
         /// Returns English definitions for each requested word, irrespective of review status.
         /// </summary>
         [HttpGet("in-english")]
-        [AllowAnonymous]
         [ProducesResponseType(typeof(IDictionary<string, string[]>), (int)HttpStatusCode.OK)]
         public async Task<IActionResult> GetEnglishDefinitions([FromQuery] string words)
         {
