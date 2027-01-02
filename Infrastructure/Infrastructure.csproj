@@ -15,7 +15,6 @@
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.14" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="StackExchange.Redis" Version="2.8.16" />
-    <PackageReference Include="TweetinviAPI" Version="5.0.4" />
     <PackageReference Include="YorubaOrganization.Infrastructure" Version="7.6.1" />
   </ItemGroup>
 

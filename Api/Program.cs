@@ -1,7 +1,6 @@
 ﻿using Application.Validation;
 using Core.StringObjectConverters;
 using FluentValidation;
-using Infrastructure.Twitter;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.OpenApi.Models;
 using System.Text.Json.Serialization;
@@ -185,13 +184,9 @@ services.AddValidatorsFromAssemblyContaining<CreateUserValidator>();
 
 services.AddMediatR(cfg =>
 {
-    cfg.RegisterServicesFromAssembly(typeof(PostPublishedNameCommandHandler).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(NameIndexedEventHandler).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(ExactEntrySearchedEventHandler).Assembly);
 });
-
-// Twitter integration configuration
-services.AddSingleton<ITwitterService, TwitterService>();
-services.AddTwitterClient(configuration);
 
 services.SetupHangfire(Guard.Against.NullOrEmpty(configuration.GetRequiredSection("MongoDB:Default").Value));
 services.SetupRedis(configuration);
