@@ -22,6 +22,8 @@ namespace Api.Controllers.Words
     public class SearchController : ControllerBase
     {
         private const string SearchActivity = "search", IndexActivity = "index", PopularActivity = "popular";
+        // As many as the websites show. Without a limit, a few short searches would return every title.
+        private const int MaxAutocompleteResults = 5;
         private readonly WordSearchService searchService;
         private readonly IEventPubService eventPubService;
         private readonly IRecentSearchesCache recentSearchesCache;
@@ -83,7 +85,7 @@ namespace Api.Controllers.Words
                 return Ok(Enumerable.Empty<string>());
             }
 
-            return Ok(await searchService.AutoComplete(searchTerm));
+            return Ok((await searchService.AutoComplete(searchTerm)).Take(MaxAutocompleteResults));
         }
 
         /// <summary>Like autocomplete, but also matches English meanings and says which meaning matched.</summary>
