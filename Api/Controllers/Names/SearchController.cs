@@ -29,6 +29,8 @@ namespace Api.Controllers.Names
         GeoLocationsService geoLocationsService) : ControllerBase
     {
         private const string SearchActivity = "search", IndexActivity = "index", PopularActivity = "popular";
+        // As many as the websites show. Without a limit, a few short searches would return every title.
+        private const int MaxAutocompleteResults = 5;
 
         [HttpGet("meta")]
         [ProducesResponseType(typeof(SearchMetadataDto[]), (int)HttpStatusCode.OK)]
@@ -62,7 +64,7 @@ namespace Api.Controllers.Names
                 return Ok(Enumerable.Empty<string>());
             }
 
-            return Ok(await searchService.AutoComplete(searchTerm));
+            return Ok((await searchService.AutoComplete(searchTerm)).Take(MaxAutocompleteResults));
         }
 
         [HttpGet("alphabet/{searchTerm}")]
