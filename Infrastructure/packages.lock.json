@@ -79,17 +79,6 @@
           "Pipelines.Sockets.Unofficial": "2.2.8"
         }
       },
-      "TweetinviAPI": {
-        "type": "Direct",
-        "requested": "[5.0.4, )",
-        "resolved": "5.0.4",
-        "contentHash": "YMKsU1+lt88yICPPFiYpyDDTyNXdaJ5IPugs2eqtZCJnuxZ3Al/6Hs+0Tui93FXsQXA5vDS0S/dNgqNJ56QJUA==",
-        "dependencies": {
-          "Autofac": "4.9.4",
-          "Newtonsoft.Json": "12.0.3",
-          "System.Reflection.TypeExtensions": "4.5.1"
-        }
-      },
       "YorubaOrganization.Infrastructure": {
         "type": "Direct",
         "requested": "[7.6.1, )",
@@ -100,11 +89,6 @@
           "MongoDB.Driver": "3.14.2",
           "YorubaOrganization.Core": "7.6.1"
         }
-      },
-      "Autofac": {
-        "type": "Transitive",
-        "resolved": "4.9.4",
-        "contentHash": "dYiDG4yoV7GDCoOc66d1sqMmg2gwDyomHKgATuMfhFzYxVpWEltToHVHXI3I9vOEvIXE55S4OZPY0ldiZmZtpA=="
       },
       "BCrypt.Net-Next": {
         "type": "Transitive",
@@ -247,11 +231,6 @@
         "type": "Transitive",
         "resolved": "1.3.1",
         "contentHash": "DOdDQiO8YZ5rBtVLY+6CmR1yp9WYoJRgEEktPBrR0tEj9QO2djA/zv0O3DX0OZpEAfosbY8pytQ9tQUogwQsEA=="
-      },
-      "System.Reflection.TypeExtensions": {
-        "type": "Transitive",
-        "resolved": "4.5.1",
-        "contentHash": "fO8GMEkgoKioJ7cglZbhcnBgkCWWn9poS3G2jevS+fuwW9xJXMx7/1kr7dkwOJfo0pWqxLFWVcxlOr+WeK5ipA=="
       },
       "YorubaOrganization.Application": {
         "type": "Transitive",
