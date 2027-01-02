@@ -129,12 +129,17 @@ $(function(){
 
     <!-- Typeahead -->
 
+    var maxSuggestions = 5;
     var names = new Bloodhound({
       datumTokenizer: Bloodhound.tokenizers.whitespace,
       queryTokenizer: Bloodhound.tokenizers.whitespace,
       remote: {
         url: '/api/v1/search/autocomplete?q=%QUERY',
-        wildcard: '%QUERY'
+        wildcard: '%QUERY',
+        // The API returns every match.
+        transform: function (matches) {
+          return matches.slice(0, maxSuggestions);
+        }
       }
     });
 
@@ -146,7 +151,9 @@ $(function(){
       },
       {
         name: 'searchname',
-        source: names
+        source: names,
+        // Typeahead 0.11.1 drops async results once there are more than half as many as the limit.
+        limit: maxSuggestions * 2
       }
     );
     searchInputs.on('typeahead:select', function (event, entry) {
