@@ -60,7 +60,6 @@ namespace Api.Controllers.Words
         /// </summary>
         [HttpGet("meta")]
         [ProducesResponseType(typeof(WordsMetadataDto), (int)HttpStatusCode.OK)]
-        [AllowAnonymous]
         public async Task<IActionResult> GetMetaData()
         {
             var metaData = await entryService.GetMetadata();
@@ -82,7 +81,6 @@ namespace Api.Controllers.Words
         [HttpGet]
         [ProducesResponseType(typeof(WordEntryDto[]), (int)HttpStatusCode.OK)]
         [ProducesResponseType(typeof(WordEntryMiniDto[]), (int)HttpStatusCode.OK)]
-        [AllowAnonymous]
         public async Task<IActionResult> GetAllWords(
             [FromQuery] int? page,
             [FromQuery] int? count,
@@ -92,11 +90,6 @@ namespace Api.Controllers.Words
             [FromQuery] string? orderBy,
             [FromQuery] State[]? state)
         {
-            if (AnonymousFilterGuard.IsBlocked(User, submittedBy, lastUpdatedBy))
-            {
-                return Unauthorized();
-            }
-
             if (DeniedSoftDeletedWords(state) is { } denied)
             {
                 return denied;
@@ -124,17 +117,11 @@ namespace Api.Controllers.Words
 
         [HttpGet("count")]
         [ProducesResponseType(typeof(object), (int)HttpStatusCode.OK)]
-        [AllowAnonymous]
         public async Task<IActionResult> CountWords(
             [FromQuery] string? submittedBy,
             [FromQuery] string? lastUpdatedBy,
             [FromQuery] State[]? state)
         {
-            if (AnonymousFilterGuard.IsBlocked(User, submittedBy, lastUpdatedBy))
-            {
-                return Unauthorized();
-            }
-
             if (DeniedSoftDeletedWords(state) is { } denied)
             {
                 return denied;
@@ -149,7 +136,6 @@ namespace Api.Controllers.Words
         /// </summary>
         [HttpGet("{word}")]
         [ProducesResponseType(typeof(WordEntryDto), (int)HttpStatusCode.OK)]
-        [AllowAnonymous]
         public async Task<IActionResult> GetWord([FromRoute] string word)
         {
             var wordEntry = await entryService.LoadEntry(word);
@@ -294,7 +280,7 @@ namespace Api.Controllers.Words
         private bool IsAdmin => User.IsInRole(Role.ADMIN.ToString());
 
         /// <summary>
-        /// Listing by the DELETED state is for admins only: 401 for anonymous callers, 403 for other users.
+        /// Listing by the DELETED state is for admins only: other users get a 403.
         /// </summary>
         private IActionResult? DeniedSoftDeletedWords(State[]? states)
         {
@@ -302,7 +288,7 @@ namespace Api.Controllers.Words
             {
                 return null;
             }
-            return User.Identity?.IsAuthenticated == true ? Forbid() : Unauthorized();
+            return Forbid();
         }
 
         [HttpDelete("{word}")]
