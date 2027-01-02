@@ -1804,10 +1804,57 @@ ul.alphabets li:hover {
 	padding-top: 14px;
 }
 
+.letter-panel {
+	border-top: 1px solid #e6e6e6;
+	margin-top: 22px;
+	padding-top: 12px;
+}
+
+.letter-panel h5 {
+	font-size: 16px;
+	font-weight: 700;
+	margin: 0 0 8px;
+}
+
+.letter-panel ul.alphasearch {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	margin: 0;
+	padding: 0;
+}
+
+.letter-panel ul.alphasearch li {
+	display: block;
+	font-size: 18px;
+	padding: 9px 0;
+}
+
+.letter-panel ul.alphasearch a:hover, .letter-panel ul.alphasearch a:focus {
+	background-color: #eee;
+	text-decoration: none;
+}
+
+@media (min-width: 992px) {
+	.results-and-letters {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 270px;
+		column-gap: 48px;
+		align-items: start;
+	}
+
+	.letter-panel {
+		margin-top: 0;
+	}
+
+	.letter-panel ul.alphasearch {
+		grid-template-columns: repeat(5, 1fr);
+	}
+}
+
 @media (min-width: 768px) {
 	.result-row {
 		display: grid;
-		grid-template-columns: 220px minmax(0, 1fr);
+		grid-template-columns: 170px minmax(0, 1fr);
 		column-gap: 24px;
 		align-items: baseline;
 	}
