@@ -43,13 +43,6 @@ body {
     flex-wrap: nowrap;
 }
 
-@media (max-width: 991px) {
-    .universal-nav .container {
-        justify-content: flex-start;
-        padding-left: 15px;
-    }
-}
-
 .universal-nav a {
     color: #888;
     text-decoration: none;
@@ -58,13 +51,71 @@ body {
     transition: color 0.2s;
 }
 
-.universal-nav a:hover,
-.universal-nav a.current-site {
+.universal-nav a:hover {
     color: white;
 }
 
-.universal-nav a.current-site {
-    border-bottom: 2px solid var(--brand-gold);
+/* Phones and small tablets: the other sites fold behind a button (YDICT-165) */
+.universal-nav-toggle {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    /* The strip is taller here, so the fixed header needs more room. */
+    body {
+        padding-top: 124px;
+    }
+
+    .universal-nav {
+        padding: 0;
+    }
+
+    .universal-nav .container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        overflow: visible;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .universal-nav-toggle:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0;
+        background: none;
+        border: 0;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .universal-nav-toggle[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+    }
+
+    .universal-nav-links {
+        order: 1;
+        flex: 0 0 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 15px;
+        padding-bottom: 8px;
+    }
+
+    .universal-nav.is-folded .universal-nav-links {
+        display: none;
+    }
+
+    .universal-nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        margin-right: 0;
+        color: #c4c4c4;
+        font-size: 13px;
+    }
 }
 
 /* --- MAIN NAVBAR --- */

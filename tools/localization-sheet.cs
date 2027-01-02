@@ -317,6 +317,7 @@ static class Commands
     static readonly HashSet<string> Allowed = new(StringComparer.Ordinal)
     {
         "YorubaWord", "YorubaWord.com", "YorubaName.com", "IgboNames.com", "TTSYoruba.com", "WriteYoruba.com",
+        "YorubaLyrics.com", "YorubaMelody",
         "English", "Yorùbá", "EN", "YOR",
     };
 

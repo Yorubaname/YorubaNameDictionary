@@ -21,7 +21,7 @@ namespace Words.Website.Pages.Shared
             ViewData["BaseURL"] = host;
             ViewData["SocialPath"] = string.Empty;
             ViewData["SocialTitle"] = "YorubaWord";
-            ViewData["SocialDescription"] = _localizer["word-count-tagline", 10000, _languageService.LanguageDisplay];
+            ViewData["SocialDescription"] = _localizer["home.tagline"].Value;
         }
     }
 }

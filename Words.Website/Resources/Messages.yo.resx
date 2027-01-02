@@ -237,9 +237,9 @@
     <value>Terms of Use</value>
     <comment>Footer, link to the Terms of Use page</comment>
   </data>
-  <data name="word-count-tagline" xml:space="preserve">
-    <value>Over {0} {1} words and growing...</value>
-    <comment>Social preview description (og/twitter), {0} = word count, {1} = language name</comment>
+  <data name="layout.our-other-sites" xml:space="preserve">
+    <value>Àwọn ìkànnì wa yòókù</value>
+    <comment>Top of every page on phones: button that opens the list of our other websites</comment>
   </data>
   <data name="layout.language" xml:space="preserve">
     <value>Language</value>
