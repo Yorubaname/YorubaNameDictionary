@@ -6,8 +6,7 @@
 @inject Microsoft.Extensions.Options.IOptions<Words.Website.Config.ApiSettings> ApiSettingsOptions
 
 @{
-    string smallLogoUrl = $"{ViewData["BaseURL"]}/img/yw-logo-small.png";
-    string logoUrl = $"{ViewData["BaseURL"]}/img/yw-logo.png";
+    string socialCardUrl = $"{ViewData["BaseURL"]}/img/yorubaword-card.png";
     // Load Google Tag Manager only on the production site, so staging, local and test
     // traffic never reaches analytics. Staging also runs as ASPNETCORE_ENVIRONMENT=Production,
     // so the environment name can't tell them apart; the host can (nginx forwards it).
@@ -40,15 +39,18 @@
     <meta property="og:url" content="@ViewData["BaseURL"]@ViewData["SocialPath"]">
     <meta property="og:description" content="@ViewData["SocialDescription"]">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="@smallLogoUrl">
+    <meta property="og:image" content="@socialCardUrl">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="YorubaWord: @Localizer["home.tagline"]">
 
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@ViewData["SocialTitle"]">
     <meta name="twitter:url" content="@ViewData["BaseURL"]@ViewData["SocialPath"]">
     <meta name="twitter:description" content="@ViewData["SocialDescription"]">
     <meta name="twitter:site" content="@@YorubaNames">
     <meta name="twitter:creator" content="@@YorubaNames">
-    <meta name="twitter:image" content="@smallLogoUrl">
+    <meta name="twitter:image" content="@socialCardUrl">
 
     <link href="~/img/favicon.png" rel="shortcut icon">
     <link href="~/css/bootstrap.min.css" rel="stylesheet" asp-append-version="true">
@@ -100,12 +102,17 @@
     <header>
         <div class="universal-nav">
             <div class="container">
-                <div class="universal-nav-links">
-                    <a href="https://www.yorubaword.com">YorubaWord.com</a>
+                <button type="button" class="universal-nav-toggle" aria-expanded="true" aria-controls="other-sites" hidden>
+                    @Localizer["layout.our-other-sites"]
+                    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4" /></svg>
+                </button>
+                <div class="universal-nav-links" id="other-sites">
                     <a href="https://www.yorubaname.com">YorubaName.com</a>
                     <a href="https://www.igbonames.com">IgboNames.com</a>
                     <a href="https://www.ttsyoruba.com">TTSYoruba.com</a>
                     <a href="https://www.writeyoruba.com">WriteYoruba.com</a>
+                    <a href="https://www.yorubalyrics.com">YorubaLyrics.com</a>
+                    <a href="https://soundcloud.com/yorubamelody">YorubaMelody</a>
                 </div>
                 @await Html.PartialAsync("Partials/_LanguageSelector")
             </div>
@@ -201,21 +208,18 @@
         </div>
     </footer>
     <script>
+        // Phones: fold the other sites behind a button. Without JavaScript the list stays open.
         (function () {
-            var normalizeHost = function (host) {
-                return host.replace(/^www\./i, '').toLowerCase();
+            var nav = document.querySelector('.universal-nav');
+            var toggle = nav.querySelector('.universal-nav-toggle');
+            var setOpen = function (open) {
+                toggle.setAttribute('aria-expanded', open);
+                nav.classList.toggle('is-folded', !open);
             };
-            var currentHost = normalizeHost(window.location.hostname);
-            document.querySelectorAll('.universal-nav .universal-nav-links a').forEach(function (link) {
-                var linkHost = '';
-                try {
-                    linkHost = normalizeHost(new URL(link.href).hostname);
-                } catch (error) {
-                    console.warn('Skipping universal-nav link with invalid URL', link.href, error);
-                    return;
-                }
-                var isCurrentSite = currentHost === linkHost || currentHost.endsWith('.' + linkHost);
-                link.classList.toggle('current-site', isCurrentSite);
+            toggle.hidden = false;
+            setOpen(false);
+            toggle.addEventListener('click', function () {
+                setOpen(toggle.getAttribute('aria-expanded') !== 'true');
             });
         })();
     </script>
