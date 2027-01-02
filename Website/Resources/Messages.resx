@@ -390,4 +390,7 @@
   <data name="terms" xml:space="preserve">
     <value>Terms</value>
   </data>
+  <data name="our-other-sites" xml:space="preserve">
+    <value>Our other sites</value>
+  </data>
 </root>
