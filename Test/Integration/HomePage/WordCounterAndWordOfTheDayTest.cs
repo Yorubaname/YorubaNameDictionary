@@ -28,22 +28,30 @@ namespace Test.Integration.HomePage
         private readonly HttpClient _client;
         private readonly IMongoCollection<WordEntry> _words;
         private readonly IMongoCollection<WordOfTheDay> _days;
+        private readonly IMongoDatabase _database;
         private readonly DateTime _todayStart = LagosTime.StartOfDayUtc(LagosTime.DateOf(DateTime.UtcNow));
 
         public WordCounterAndWordOfTheDayTest(BootStrappedApiFactory factory)
         {
             _client = factory.HttpClient;
             var database = factory.Services.GetRequiredService<IMongoDatabaseFactory>().GetDatabaseForTenant(Tenants.YorubaWord);
+            _database = database;
             _words = database.GetCollection<WordEntry>("Words");
             _days = database.GetCollection<WordOfTheDay>("WordsOfTheDay");
         }
 
-        public Task InitializeAsync() => DisposeAsync();
+        // The full counts (/words/meta) are for signed-in users only.
+        public async Task InitializeAsync()
+        {
+            await DisposeAsync();
+            await SignedInAdmin.SeedAsync(_database);
+        }
 
         public async Task DisposeAsync()
         {
             await _words.DeleteManyAsync(w => w.Title.StartsWith(TitlePrefix));
             await _days.DeleteManyAsync(Builders<WordOfTheDay>.Filter.Empty);
+            await SignedInAdmin.RemoveAsync(_database);
         }
 
         [Theory]
@@ -115,14 +123,18 @@ namespace Test.Integration.HomePage
 
         private async Task<(long Today, long Week)> Counts(string url)
         {
-            using var json = JsonDocument.Parse(await (await Get(url)).Content.ReadAsStringAsync());
+            using var json = JsonDocument.Parse(await (await Get(url, signedIn: url.EndsWith("/words/meta"))).Content.ReadAsStringAsync());
             return (json.RootElement.GetProperty("newWordsToday").GetInt64(), json.RootElement.GetProperty("newWordsThisWeek").GetInt64());
         }
 
-        private Task<HttpResponseMessage> Get(string url)
+        private Task<HttpResponseMessage> Get(string url, bool signedIn = false)
         {
             var request = new HttpRequestMessage(HttpMethod.Get, url);
             request.Headers.Host = DictionaryHost;
+            if (signedIn)
+            {
+                request.SignIn();
+            }
             return _client.SendAsync(request);
         }
     }

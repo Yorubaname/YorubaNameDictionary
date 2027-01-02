@@ -48,7 +48,7 @@ namespace Test.Integration.NameController
             var url = "/api/v1/Names?all=true";
 
             // Act
-            var result = await _client.GetAsync(url);
+            var result = await _client.SendAsync(new HttpRequestMessage(HttpMethod.Get, url).SignIn());
             var responseContent = await result.Content.ReadAsStringAsync();
             var nameEntryDtos = JsonSerializer.Deserialize<NameEntryDto[]>(responseContent, _jsonSerializerOptions);
 
@@ -71,7 +71,7 @@ namespace Test.Integration.NameController
             var url = $"/api/v1/Names?state={state}";
 
             // Act
-            var result = await _client.GetAsync(url);
+            var result = await _client.SendAsync(new HttpRequestMessage(HttpMethod.Get, url).SignIn());
             var responseContent = await result.Content.ReadAsStringAsync();
             var nameEntryDtos = JsonSerializer.Deserialize<NameEntryDto[]>(responseContent, _jsonSerializerOptions);
 
@@ -93,7 +93,7 @@ namespace Test.Integration.NameController
             var url = $"/api/v1/Names?count={count}";
 
             // Act
-            var result = await _client.GetAsync(url);
+            var result = await _client.SendAsync(new HttpRequestMessage(HttpMethod.Get, url).SignIn());
             var responseContent = await result.Content.ReadAsStringAsync();
             var namesResponse = JsonSerializer.Deserialize<NameEntryDto[]>(responseContent, _jsonSerializerOptions);
 
@@ -140,7 +140,7 @@ namespace Test.Integration.NameController
             var url = $"/api/v1/Names?state={state}&count={count}";
 
             // Act
-            var result = await _client.GetAsync(url);
+            var result = await _client.SendAsync(new HttpRequestMessage(HttpMethod.Get, url).SignIn());
             var responseContent = await result.Content.ReadAsStringAsync();
             var namesResponse = JsonSerializer.Deserialize<NameEntryDto[]>(responseContent, _jsonSerializerOptions);
 
@@ -224,7 +224,7 @@ namespace Test.Integration.NameController
                 .BeEquivalentTo(filteredSeed.Select(s => s.Title));
         }
 
-        // Filtering by submitter needs a signed-in caller (YDICT-103).
+        // The names list needs a signed-in caller (YDICT-107).
         public Task InitializeAsync()
         {
             return SignedInAdmin.SeedAsync(_namesDb);

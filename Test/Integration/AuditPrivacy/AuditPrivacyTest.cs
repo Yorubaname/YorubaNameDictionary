@@ -88,15 +88,7 @@ namespace Test.Integration.AuditPrivacy
             await SignedInAdmin.RemoveAsync(_namesDb);
         }
 
-        [Fact]
-        public async Task Anonymous_word_list_has_no_email()
-        {
-            await AssertNoEmail(await Get("/api/v1/words", DictionaryHost));
-        }
-
         [Theory]
-        [InlineData("/api/v1/words/" + WordTitle)]
-        [InlineData("/api/v1/words?all=true")]
         [InlineData("/api/v1/words/search/" + WordTitle)]
         [InlineData("/api/v1/words/search?q=" + WordTitle)]
         [InlineData("/api/v1/words/search/alphabet/ydict")]
@@ -106,9 +98,6 @@ namespace Test.Integration.AuditPrivacy
         }
 
         [Theory]
-        [InlineData("/api/v1/names")]
-        [InlineData("/api/v1/names?all=true")]
-        [InlineData("/api/v1/names/" + NameTitle)]
         [InlineData("/api/v1/search/" + NameTitle)]
         [InlineData("/api/v1/search/alphabet/ydict")]
         public async Task Anonymous_name_endpoints_have_no_email(string url)
@@ -127,13 +116,6 @@ namespace Test.Integration.AuditPrivacy
         {
             var response = await Get(url, host);
             response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
-        }
-
-        [Fact]
-        public async Task Anonymous_blank_filter_is_ignored()
-        {
-            var response = await Get("/api/v1/words?submittedBy=%20", DictionaryHost);
-            response.StatusCode.Should().Be(HttpStatusCode.OK);
         }
 
         [Fact]
