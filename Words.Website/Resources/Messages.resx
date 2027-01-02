@@ -297,6 +297,10 @@
     <value>Words listed alphabetically:</value>
     <comment>Home and alphabet pages: heading above the row of letters in the blue banner.</comment>
   </data>
+  <data name="alphabet.browse" xml:space="preserve">
+    <value>Browse by letter</value>
+    <comment>Search results and missing word pages: heading above the panel of letters.</comment>
+  </data>
   <data name="alphabet.count" xml:space="preserve">
     <value>Words starting with '{0}': {1}</value>
     <comment>Alphabet page (/alphabet/a): {0} is the letter, {1} the number of words.</comment>
